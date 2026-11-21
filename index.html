@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBS Pathophysiology Study Tools</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>MBS <span>Pathophysiology</span></h1>
+      <button class="themebtn" id="themeBtn">☀ Light</button>
+    </div>
+    <nav class="main" id="mainNav">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#quiz" data-view="quiz">Practice quiz</a>
+      <a href="#pituitary-lab" data-view="pituitary-lab">Pituitary &amp; GH</a>
+      <a href="#thyroid-lab" data-view="thyroid-lab">Thyroid &amp; receptors</a>
+      <a href="#adrenal-lab" data-view="adrenal-lab">Adrenal &amp; steroids</a>
+      <a href="#calcium-lab" data-view="calcium-lab">Calcium &amp; pancreas</a>
+      <a href="#sexdev-lab" data-view="sexdev-lab">Sex development</a>
+      <a href="#cycle-lab" data-view="cycle-lab">Cycles &amp; gametes</a>
+      <a href="#hormone-sort" data-view="hormone-sort">Hormone sort</a>
+      <a href="#summary" data-view="summary">Summary sheets</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" id="view-home">
+    <div class="eyebrow">MBS-5160 · Pathophysiology · Dr. Maiyon Park</div>
+    <h2 class="title">Pathophysiology Study Tools</h2>
+    <p class="lede">Clinical-vignette practice questions, interactive models of the key mechanisms, and condensed summary sheets for the endocrine and reproductive lectures. Covering all seven lectures: the four endocrine ones and all three reproductive ones.</p>
+    <div class="card" id="homeCov" style="margin-bottom:18px"></div>
+    <div class="grid g2">
+      <div class="card feature">
+        <h3>📝 Practice Quiz</h3>
+        <p><span id="homeQCount">0</span> application-level vignettes, each with a full explanation of the answer and every distractor, tied to a lecture learning objective.</p>
+        <ul><li>Filter by lecture, priority, figure and status</li><li>Graphs, lab panels and data tables to interpret</li><li>Question map, flags and option cross-out</li><li>Progress saved in this browser</li></ul>
+        <a class="btn primary" href="#quiz">Open the quiz →</a>
+      </div>
+      <div class="card feature">
+        <h3>📋 Summary Sheets</h3>
+        <p>High-yield tables built from the slides: the hypothalamic–pituitary map, GH and the posterior pituitary (Endo 1); thyroid synthesis, TBG, Graves' vs Hashimoto's and receptor signaling (Endo 2); the GFR zones, the steroid pathway and both adrenal tests (Endo 3); calcium, PTH, vitamin D, insulin and the two types of diabetes (Endo 4).</p>
+        <ul><li>One section per lecture</li><li>Side-by-side comparisons of look-alikes</li><li>A lesion → hormone-arrows table for reading any axis</li></ul>
+        <a class="btn primary" href="#summary">Open the sheets →</a>
+      </div>
+      <div class="card feature">
+        <h3>🧪 Pituitary &amp; GH Lab <span class="chip n1">Endo 1</span></h3>
+        <p>Break the hypothalamic–pituitary system one piece at a time and predict what happens before you look.</p>
+        <ul><li>Axis lab: thyroid, adrenal or GH axis × lesion level, with a predict-first mode</li><li>Posterior pituitary: knock out ADH/neurophysin II, the stalk, V2, aquaporin 2 or V1 and run water restriction, an ADH injection or a hemorrhage</li><li>GH growth &amp; timing: excess or deficiency with epiphyses open or closed, on a height curve</li><li>GH pulses: 24-hour trace by life stage, sleep, somatostatin and adenoma; draw random samples against IGF-1</li></ul>
+        <a class="btn primary" href="#pituitary-lab">Enter the lab →</a>
+      </div>
+      <div class="card feature">
+        <h3>🦋 Thyroid &amp; Receptor Lab <span class="chip n2">Endo 2</span></h3>
+        <p>Run a thyroid follicle, watch binding protein change over time, and take the receptor pathways apart.</p>
+        <ul><li>Follicle: block NIS, pendrin, TPO or thyroglobulin, change dietary iodine, add TSI or anti-TPO — and see where the iodide piles up</li><li>TBG time-lapse: play pregnancy or hepatic failure day by day and watch total and free hormone come apart</li><li>Receptor lab: seven hormones across four receptor classes, with any step breakable</li></ul>
+        <a class="btn primary" href="#thyroid-lab">Enter the lab →</a>
+      </div>
+      <div class="card feature">
+        <h3>⚗️ Adrenal &amp; Steroid Lab <span class="chip n3">Endo 3</span></h3>
+        <p>Block the steroid pathway enzyme by enzyme, then work up a patient the way the lecture does.</p>
+        <ul><li>Steroid pathway: switch off any enzyme and see which products vanish, which precursor builds up, and the phenotype by karyotype</li><li>Test simulator: pick one of nine patients, then run low- or high-dose dexamethasone or ACTH stimulation on them and read the hormone panel</li><li>Medulla: PNMT, cortisol's role, epinephrine vs norepinephrine, medullectomy and pheochromocytoma</li></ul>
+        <a class="btn primary" href="#adrenal-lab">Enter the lab →</a>
+      </div>
+      <div class="card feature">
+        <h3>🩸 Calcium &amp; Pancreas Lab <span class="chip n4">Endo 4</span></h3>
+        <p>Run calcium homeostasis, then step through insulin secretion and the fed-to-fasted switch.</p>
+        <ul><li>Calcium: set vitamin D and the parathyroid glands, break 1α-hydroxylase or calcitonin, and watch calcium, phosphate, urine and bone</li><li>Inside the β cell: the five-step secretion chain animated, with sulfonylurea and diazoxide, and a patient switch for type 1, early and late type 2, injected insulin and insulinoma</li><li>Fed vs fasted: 120 minutes in motion — carbohydrate meal, protein meal, fasting or exercise, with what each tissue is doing</li></ul>
+        <a class="btn primary" href="#calcium-lab">Enter the lab →</a>
+      </div>
+      <div class="card feature">
+        <h3>⚧ Sex Development &amp; Puberty Lab <span class="chip r1">Repro 1</span></h3>
+        <p>Build a fetus one hormone at a time, then play the axis that starts puberty.</p>
+        <ul><li>Differentiation: karyotype × SRY/SOX9 × AMH × testosterone × 5α-reductase × receptor → gonad, both duct systems and the external genitalia</li><li>Puberty time-lapse: birth to 18 years in motion, with the pulsatile-vs-continuous GnRH switch</li></ul>
+        <a class="btn primary" href="#sexdev-lab">Enter the lab →</a>
+      </div>
+      <div class="card feature">
+        <h3>🎞 Cycles &amp; Gametes Lab <span class="chip r2">Repro 2</span></h3>
+        <p>Three animations. Press play and watch the process run.</p>
+        <ul><li><b>Menstrual cycle:</b> 28 days in motion — the four hormone curves drawing themselves, the follicle growing and rupturing, the corpus luteum forming and regressing, the endometrium thickening and shedding</li><li><b>Spermatogenesis:</b> one cell travelling from the basal lamina to the lumen, dividing as it goes</li><li><b>Oocyte lifespan:</b> the germ-cell pool falling from 7 million to near zero, with the count ticking down as it plays</li></ul>
+        <a class="btn primary" href="#cycle-lab">Enter the lab →</a>
+      </div>
+      <div class="card feature">
+        <h3>🧩 Hormone Sort</h3>
+        <p>Matching drill: sort hormones by structure, solubility, where they're made, anterior pituitary family or receptor mechanism.</p>
+        <ul><li>Five sorting modes</li><li>Rounds of 8, 12 or all</li><li>Full reference table underneath</li></ul>
+        <a class="btn primary" href="#hormone-sort">Start sorting →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="view" id="view-quiz">
+    <div class="eyebrow">Practice quiz</div>
+    <h2 class="title">Practice questions</h2>
+    <div class="filters">
+      <label>Lecture <select id="fLecture"></select></label>
+      <label>Status <select id="fStatus"><option value="all">All</option><option value="un">Unanswered</option><option value="w">Incorrect</option><option value="f">Flagged</option></select></label>
+      <label>Priority <select id="fPriority"><option value="all">All</option><option value="must">Must know</option><option value="should">Should know</option><option value="nice">Nice to know</option></select></label>
+      <label>Figure <select id="fFig"><option value="all">All</option><option value="fig">Figure-based only</option><option value="nofig">Text only</option></select></label>
+      <label>Difficulty <select id="fDiff"><option value="all">All</option><option value="medium">Medium</option><option value="hard">Hard (vignette)</option></select></label>
+      <label>Order <select id="fOrder"><option value="shuffle">Shuffled</option><option value="seq">In order</option><option value="prio">Must know first</option></select></label>
+      <button class="btn" id="clearFilters">Clear filters</button>
+    </div>
+    <div class="qlayout">
+      <div class="card" id="qCard"></div>
+      <aside class="card qside">
+        <h3>Progress</h3>
+        <div class="progress"><div id="qProg"></div></div>
+        <div class="stat"><span>Answered</span><b id="sAns">0/0</b></div>
+        <div class="stat"><span>Correct</span><b id="sCor">0 (0%)</b></div>
+        <div class="map" id="qMap"></div>
+        <div class="key"><span><i style="background:var(--okbg);border-color:var(--ok)"></i>correct</span><span><i style="background:var(--badbg);border-color:var(--bad)"></i>incorrect</span><span><i style="background:var(--warn)"></i>flagged</span><span><i></i>unanswered</span></div>
+        <p class="note" style="margin-top:12px"><span class="kbd">1–5</span> answer · <span class="kbd">←</span><span class="kbd">→</span> move · <span class="kbd">F</span> flag · <span class="kbd">R</span> retry · <span class="kbd">Shift</span>+click cross out</p>
+        <button class="btn" id="clearAll" style="width:100%;justify-content:center;margin-top:6px">Clear all answers &amp; flags</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= PITUITARY & GH LAB ================= -->
+  <section class="view" id="view-pituitary-lab">
+    <div class="eyebrow">Interactive models · Endo 1 · Hypothalamus &amp; pituitary</div>
+    <h2 class="title">Pituitary &amp; GH Lab</h2>
+    <p class="lede">Set a lesion or knock out a component, predict the result, then check it. Each model is built from the Endo 1 learning objectives.</p>
+    <div class="subnav" data-group="n1">
+      <button data-model="n-axis" class="on">① Axis lab</button>
+      <button data-model="n-post">② Posterior pituitary</button>
+      <button data-model="n-gh">③ GH: growth &amp; timing</button>
+      <button data-model="n-pulse">④ A day of GH</button>
+    </div>
+    <div class="model on" id="m-n-axis"></div>
+    <div class="model" id="m-n-post"></div>
+    <div class="model" id="m-n-gh"></div>
+    <div class="model" id="m-n-pulse"></div>
+  </section>
+
+  <!-- ================= THYROID & RECEPTOR LAB ================= -->
+  <section class="view" id="view-thyroid-lab">
+    <div class="eyebrow">Interactive models · Endo 2 · Thyroid &amp; hormone receptors</div>
+    <h2 class="title">Thyroid &amp; Receptor Lab</h2>
+    <p class="lede">Break one component at a time and watch the whole axis respond. Every model is built from the Endo 2 learning objectives.</p>
+    <div class="subnav" data-group="n2">
+      <button data-model="t-foll" class="on">① Follicle: making the hormone</button>
+      <button data-model="t-tbg">② TBG time-lapse</button>
+      <button data-model="t-rec">③ Receptor lab</button>
+    </div>
+    <div class="model on" id="m-t-foll"></div>
+    <div class="model" id="m-t-tbg"></div>
+    <div class="model" id="m-t-rec"></div>
+  </section>
+
+  <!-- ================= ADRENAL & STEROID LAB ================= -->
+  <section class="view" id="view-adrenal-lab">
+    <div class="eyebrow">Interactive models · Endo 3 · Adrenal cortex &amp; medulla</div>
+    <h2 class="title">Adrenal &amp; Steroid Lab</h2>
+    <p class="lede">Break the synthesis pathway, read a patient's whole axis, then run the test that would actually settle the diagnosis. The clinic and the test simulator share one patient.</p>
+    <div class="subnav" data-group="n3">
+      <button data-model="a-path" class="on">① Steroid pathway</button>
+      <button data-model="a-test">② Test simulator</button>
+      <button data-model="a-med">③ Medulla &amp; catecholamines</button>
+    </div>
+    <div class="model on" id="m-a-path"></div>
+    <div class="model" id="m-a-test"></div>
+    <div class="model" id="m-a-med"></div>
+  </section>
+
+  <!-- ================= CALCIUM & PANCREAS LAB ================= -->
+  <section class="view" id="view-calcium-lab">
+    <div class="eyebrow">Interactive models · Endo 4 · Calcium, phosphate &amp; the endocrine pancreas</div>
+    <h2 class="title">Calcium &amp; Pancreas Lab</h2>
+    <p class="lede">Break calcium homeostasis one component at a time, then follow a glucose load through the β cell. The β-cell lab and the diabetes clinic share one patient.</p>
+    <div class="subnav" data-group="n4">
+      <button data-model="c-ca" class="on">① Calcium &amp; phosphate</button>
+      <button data-model="c-beta">② Inside the β cell</button>
+      <button data-model="c-meal">③ Fed vs fasted</button>
+    </div>
+    <div class="model on" id="m-c-ca"></div>
+    <div class="model" id="m-c-beta"></div>
+    <div class="model" id="m-c-meal"></div>
+  </section>
+
+  <!-- ================= SEX DEVELOPMENT LAB ================= -->
+  <section class="view" id="view-sexdev-lab">
+    <div class="eyebrow">Interactive models · Repro 1 · Sexual differentiation, HPG axis &amp; puberty</div>
+    <h2 class="title">Sex Development &amp; Puberty Lab</h2>
+    <p class="lede">Each hormone acts on a different structure, so breaking one at a time separates them cleanly. Start with the fetus, then follow the axis that restarts at puberty.</p>
+    <div class="subnav" data-group="r1">
+      <button data-model="s-diff" class="on">① Differentiation</button>
+      <button data-model="s-hpg">② Puberty time-lapse</button>
+    </div>
+    <div class="model on" id="m-s-diff"></div>
+    <div class="model" id="m-s-hpg"></div>
+  </section>
+
+  <!-- ================= CYCLES & GAMETES LAB ================= -->
+  <section class="view" id="view-cycle-lab">
+    <div class="eyebrow">Animated models · Repro 2 · Gametes and the ovarian cycle</div>
+    <h2 class="title">Cycles &amp; Gametes Lab</h2>
+    <p class="lede">These three run as time-lapses. Press play, or drag the scrubber to any point and read what is happening at that moment.</p>
+    <div class="subnav" data-group="r2">
+      <button data-model="y-cyc" class="on">① Menstrual cycle</button>
+      <button data-model="y-sperm">② Spermatogenesis</button>
+      <button data-model="y-life">③ Oocyte lifespan</button>
+    </div>
+    <div class="model on" id="m-y-cyc"></div>
+    <div class="model" id="m-y-sperm"></div>
+    <div class="model" id="m-y-life"></div>
+  </section>
+
+  <!-- ================= HORMONE SORT ================= -->
+  <section class="view" id="view-hormone-sort">
+    <div class="eyebrow">Mix &amp; match</div>
+    <h2 class="title">Hormone Sort</h2>
+    <p class="lede">Click a hormone on the left, then its category on the right. Several hormones can share a category. Wrong pairs flash red and count as a miss.</p>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+          <div><div class="note" style="margin-bottom:4px">Sort by</div><div class="seg" id="sMode"></div></div>
+          <div><div class="note" style="margin-bottom:4px">Round size</div><div class="seg" id="sSize"><button data-v="8" class="on">8</button><button data-v="12">12</button><button data-v="all">All</button></div></div>
+        </div>
+        <div style="display:flex;gap:8px"><button class="btn" id="sReveal">Reveal</button><button class="btn primary" id="sNew">New round</button></div>
+      </div>
+      <div class="progress" style="margin-top:14px"><div id="sProg"></div></div>
+      <div class="note" id="sScore"></div>
+    </div>
+    <div class="matchgrid"><div id="sLeft" class="mcol"></div><div id="sRight" class="mcol"></div></div>
+    <div id="sDone" class="callout" style="display:none;margin-top:14px"></div>
+    <details class="card" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700">Reference: all hormones (hidden so it doesn't give answers away; click to open)</summary><div class="tablewrap" style="margin-top:10px"><table class="sheet" id="sTable"></table></div></details>
+  </section>
+
+  <!-- ================= SUMMARY ================= -->
+  <section class="view" id="view-summary">
+    <div class="eyebrow">Summary sheets</div>
+    <h2 class="title">High-yield tables</h2>
+    <p class="lede">Condensed from Dr. Park's slides. Use these to check yourself after the quiz.</p>
+    <div class="grid" style="gap:18px">
+      <h3 class="sumhead" style="grid-column:1/-1">Endo 1 · Hypothalamus, anterior &amp; posterior pituitary</h3>
+
+      <div class="card"><h3>Classifying hormones <span class="chip n1">Endo 1 · LO1</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Water soluble</th><th>Lipid soluble</th></tr>
+        <tr><td><b>Built from</b></td><td>Amino acids: peptides, proteins, amino acid derivatives</td><td>Cholesterol (steroids: gonadal, adrenocortical) — <i>plus</i> thyroid hormones and vitamin D₃</td></tr>
+        <tr><td><b>Receptor</b></td><td>Cell surface</td><td>Inside the cell or in the nucleus</td></tr>
+        <tr><td><b>Examples</b></td><td>Hypothalamic releasing hormones, all anterior pituitary hormones, ADH, oxytocin</td><td>Cortisol, sex steroids, T₃/T₄, vitamin D₃</td></tr>
+      </table></div><p class="note"><b>Trap:</b> thyroid hormone is amino acid-<i>based</i> by structure but lipid-<i>soluble</i> with an intracellular receptor. Structure and solubility are two separate classifications.</p></div>
+
+      <div class="card"><h3>Release, response &amp; feedback <span class="chip n1">Endo 1 · LO1</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Release mechanism</th><th>Trigger</th><th>Example</th></tr>
+        <tr><td><b>Hormonal</b></td><td>Another hormone</td><td>H-P-T and H-P-A axes</td></tr>
+        <tr><td><b>Neural</b></td><td>Nerve impulse</td><td>ADH and oxytocin from the posterior pituitary</td></tr>
+        <tr><td><b>Humoral</b></td><td>Blood level of an ion or nutrient</td><td>Ca²⁺ → parathyroid gland</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Feedback</th><th>Logic</th><th>Example</th></tr>
+        <tr><td><b>Negative</b> (most common)</td><td>High final hormone inhibits the pituitary and/or hypothalamus: self-limiting</td><td>Cortisol ⊣ CRH/ACTH; IGF-1 ⊣ GHRH/GH</td></tr>
+        <tr><td><b>Positive</b> (uncommon)</td><td>The hormone's action drives more of its own secretion: self-augmenting</td><td>Estrogen → LH/FSH surge in the menstrual cycle</td></tr>
+      </table></div><p class="note">Target-cell response depends on hormone level, receptor number and receptor affinity. <b>Up-regulation</b> adds receptors; <b>down-regulation</b> removes them. Hormones are cleared by enzymes in the liver and kidney. Autocrines (same cell) and paracrines (neighbors) are local, not endocrine.</p></div>
+
+      <div class="card"><h3>Hypothalamus → anterior pituitary <span class="chip n1">Endo 1 · LO2</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Hypothalamic hormone</th><th>Effect</th><th>Pituitary cell (% of gland)</th><th>Pituitary hormone</th></tr>
+        <tr><td>TRH</td><td>Stimulates</td><td>Thyrotrophs (10%)</td><td>TSH (thyrotropin)</td></tr>
+        <tr><td>CRH</td><td>Stimulates</td><td>Corticotrophs (10–25%)</td><td>ACTH &amp; MSH</td></tr>
+        <tr><td>GnRH</td><td>Stimulates</td><td>Gonadotrophs (10–15%)</td><td>LH, FSH</td></tr>
+        <tr><td>GHRH</td><td>Stimulates</td><td rowspan="2">Somatotrophs (50%, most abundant)</td><td rowspan="2">GH (somatotropin)</td></tr>
+        <tr><td>Somatostatin</td><td><b>Inhibits</b></td></tr>
+        <tr><td>PRH</td><td>Stimulates</td><td rowspan="2">Lactotrophs (10–15%)</td><td rowspan="2">Prolactin</td></tr>
+        <tr><td>Dopamine (PIH)</td><td><b>Inhibits</b> — the dominant control</td></tr>
+      </table></div><p class="note"><b>Two routes through the stalk (infundibulum):</b> releasing/inhibiting hormones → primary capillary plexus → <b>portal veins</b> → anterior pituitary (hormonal). ADH/oxytocin made in hypothalamic neurons → <b>axons</b> → stored in posterior pituitary (neural). Cut the stalk: all anterior hormones fall <i>except prolactin, which rises</i>, and ADH is lost. Anterior pituitary: <b>FLAGTOP</b> (FSH, LH, ACTH, GH, TSH, MSH, Prolactin).</p></div>
+
+      <div class="card"><h3>Three families of anterior pituitary hormones <span class="chip n1">Endo 1 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Family</th><th>Members</th><th>Structural key</th><th>Clinical hook</th></tr>
+        <tr><td><b>Glycoprotein</b></td><td>TSH, FSH, LH (+ placental hCG is structurally related)</td><td>Identical α subunit (same mRNA); β subunit differs and gives specificity</td><td>Anything detecting α alone can't tell them apart</td></tr>
+        <tr><td><b>POMC</b></td><td>ACTH, β- and γ-lipotropin, β-endorphin, MSH</td><td>Endopeptidases cleave one precursor (prepro-opiomelanocortin → POMC)</td><td>Addison disease: ↓cortisol → ↑POMC/ACTH → MSH activity → hyperpigmentation (knuckles, creases, scars, gums)</td></tr>
+        <tr><td><b>GH / prolactin</b></td><td>GH, prolactin</td><td>Structurally similar single-chain proteins</td><td>Prolactin: milk secretion, mammary growth; dopamine keeps it off outside pregnancy</td></tr>
+      </table></div><p class="note"><b>Trophic vs tropic:</b> tropic hormones are anterior pituitary hormones that control other endocrine glands; TSH, ACTH, FSH and LH are also <i>trophic</i> — they have a growth effect on their target tissue.</p></div>
+
+      <div class="card"><h3>Growth hormone &amp; IGF-1 <span class="chip n1">Endo 1 · LO4</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Direct (GH itself)</th><th>Indirect (via IGF-1 / somatomedin)</th></tr>
+        <tr><td><b>Source</b></td><td>Somatotrophs, anterior pituitary</td><td>Liver, in response to GH; receptor resembles the insulin receptor</td></tr>
+        <tr><td><b>Actions</b></td><td>Metabolic: ↓ glucose utilization, ↑ fat use for fuel, ↑ blood glucose</td><td>Growth: cartilage, bone and tissue growth; protein synthesis; cell proliferation</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Regulation</th><th>Secretion pattern</th></tr>
+        <tr><td>GHRH stimulates; somatostatin inhibits; GH and IGF-1 feed back negatively on GHRH and GH</td><td>Pulses about every 2 h; largest in the first 2 h of deep sleep. Rises from birth, stable in childhood, <b>surges at puberty</b> (estrogen/testosterone), declines after, lowest in old age</td></tr>
+      </table></div><p class="note">Because GH is pulsatile, a random GH is unreliable: <b>elevated IGF-1 is the diagnostic marker for acromegaly.</b></p></div>
+
+      <div class="card"><h3>Too much or too little GH <span class="chip n1">Endo 1 · LO4</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Before epiphyseal closure (child)</th><th>After epiphyseal closure (adult)</th></tr>
+        <tr><td><b>Excess</b></td><td><b>Gigantism</b>: linear growth</td><td><b>Acromegaly</b>: periosteal bone growth, large hands/feet, enlarged tongue and organs, wide tooth spaces, coarse features, insulin resistance and glucose intolerance; bitemporal hemianopia from chiasm compression</td></tr>
+        <tr><td><b>Deficiency</b></td><td><b>Dwarfism</b> (treated with GH replacement)</td><td>Loss of muscle and bone strength; possible cognitive changes</td></tr>
+      </table></div><p class="note"><b>Acromegaly causes:</b> &gt;95% benign pituitary adenoma or hyperplasia; less often ectopic GH or GHRH. Subtle onset, found in middle age, men and women equally.</p></div>
+
+      <div class="card"><h3>Posterior pituitary <span class="chip n1">Endo 1 · LO5</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Hormone</th><th>Carrier</th><th>Receptor → action</th><th>If it fails</th></tr>
+        <tr><td><b>ADH (vasopressin)</b></td><td>Neurophysin II</td><td><b>V2</b> on principal cells (late distal tubule, collecting duct) → aquaporin 2 into the <b>luminal</b> membrane → water reabsorption, concentrated urine<br><b>V1</b> on arteriolar smooth muscle → vasoconstriction, ↑TPR, ↑BP</td><td>Point mutation in ADH or NPII → <b>central diabetes insipidus</b>: dilute polyuria that corrects with injected ADH</td></tr>
+        <tr><td><b>Oxytocin</b></td><td>Neurophysin I</td><td>Breast → milk let-down; uterus → contraction</td><td>—</td></tr>
+      </table></div><p class="note">Both are <b>made in hypothalamic neurosecretory cells</b>, carried down axons and only <i>stored and released</i> by the posterior pituitary.</p></div>
+
+      <div class="card"><h3>Reading any axis: where is the lesion? <span class="chip n1">Endo 1 · LO1–2</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Lesion</th><th>Hypothalamic</th><th>Pituitary</th><th>Target hormone</th><th>Example</th></tr>
+        <tr><td><b>Primary</b> target-gland failure</td><td>↑</td><td>↑</td><td>↓</td><td>Addison disease (↑ACTH)</td></tr>
+        <tr><td><b>Secondary</b> (pituitary) failure</td><td>↑</td><td>↓</td><td>↓</td><td>Corticotroph destruction</td></tr>
+        <tr><td><b>Tertiary</b> (hypothalamic) failure</td><td>↓</td><td>↓</td><td>↓</td><td>Loss of GHRH</td></tr>
+        <tr><td>Pituitary <b>tumor</b> secreting the hormone</td><td>↓</td><td>↑</td><td>↑</td><td>GH adenoma → acromegaly</td></tr>
+        <tr><td><b>Ectopic</b> releasing hormone</td><td>↑ (plasma)</td><td>↑</td><td>↑</td><td>GHRH-secreting tumor</td></tr>
+        <tr><td><b>Exogenous</b> target hormone</td><td>↓</td><td>↓</td><td>endogenous ↓</td><td>Long-term glucocorticoid therapy</td></tr>
+      </table></div><p class="note">One rule generates every row: negative feedback makes the levels <i>above</i> the lesion move opposite to the hormone the lesion changes.</p></div>
+
+      <h3 class="sumhead" style="grid-column:1/-1">Endo 2 · Thyroid, HPT axis &amp; hormone receptors</h3>
+
+      <div class="card"><h3>Making thyroid hormone <span class="chip n2">Endo 2 · LO1</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Step</th><th>Where</th><th>Done by</th><th>Blocked by</th></tr>
+        <tr><td>① Iodide uptake from blood</td><td>Basolateral membrane of follicular cell</td><td><b>Na⁺/I⁻ symporter (NIS)</b></td><td>Thiocyanate, perchlorate</td></tr>
+        <tr><td>② Iodide into colloid</td><td>Apical membrane</td><td><b>Pendrin</b></td><td>—</td></tr>
+        <tr><td>③ Oxidation I⁻ → I₂</td><td rowspan="3">Colloid side, on thyroglobulin</td><td rowspan="3"><b>Thyroid peroxidase (TPO)</b></td><td rowspan="3">Propylthiouracil (PTU)</td></tr>
+        <tr><td>④ Organification onto tyrosines of thyroglobulin → MIT, DIT</td></tr>
+        <tr><td>⑤ Coupling MIT + DIT → T₃; DIT + DIT → T₄</td></tr>
+        <tr><td>Storage</td><td>Colloid in the follicle lumen</td><td>Thyroglobulin (made by the cuboidal follicular cells)</td><td>—</td></tr>
+      </table></div><p class="note">Thyroid hormones are <b>tyrosine derivatives</b> but <b>lipid soluble</b>. The gland secretes mostly T₄; <b>T₃ is made from T₄ in peripheral tissues</b> and is more active. Secretion is steady (compare GH's pulses).</p></div>
+
+      <div class="card"><h3>Thyroid hormone in the blood: TBG <span class="chip n2">Endo 2 · LO1</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>TBG</th><th>Total T₄/T₃</th><th>Free T₄/T₃</th><th>TSH</th><th>Why</th></tr>
+        <tr><td><b>Normal</b></td><td>nl</td><td>nl</td><td>nl</td><td>nl</td><td>Most hormone bound to TBG (an inactive reservoir); only the small free fraction acts and is sensed by feedback</td></tr>
+        <tr><td><b>Pregnancy</b></td><td>↑</td><td>↑</td><td>nl</td><td>nl</td><td>Estrogen slows hepatic TBG breakdown → more bound → feedback ↑ secretion until free is normal. <b>Clinically euthyroid.</b></td></tr>
+        <tr><td><b>Hepatic failure</b></td><td>↓</td><td>↓</td><td>nl</td><td>nl</td><td>↓ hepatic protein synthesis → less TBG → free rises → feedback ↓ synthesis</td></tr>
+      </table></div><p class="note">Half-life: T₃ ≈ 1 day, T₄ ≈ 6 days. Much more T₄ in the blood; T₃ is more active.</p></div>
+
+      <div class="card"><h3>What thyroid hormone does → hyper vs hypo <span class="chip n2">Endo 2 · LO1, LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Mechanism (T₃ → nuclear receptor → TRE → new proteins)</th><th>Too much</th><th>Too little</th></tr>
+        <tr><td>↑ Na⁺-K⁺ ATPase → ↑ BMR, O₂ use, heat</td><td>Heat intolerance, sweating, weight loss with big appetite</td><td>Cold sensitivity, ↓ BMR, weight gain</td></tr>
+        <tr><td>↑ Ca²⁺ ATPase and β₁-adrenergic receptors in the heart</td><td>Palpitations, ↑ HR, contractility and CO</td><td>↓ cardiac output</td></tr>
+        <tr><td>Catabolic: ↑ metabolic enzymes</td><td>Muscle wasting, tremor, fatigue</td><td>—</td></tr>
+        <tr><td>Vitamin A formation from carotene</td><td>—</td><td>Yellow skin, night blindness</td></tr>
+        <tr><td>Other</td><td>Irritability; Graves' adds exophthalmos</td><td>Hypoventilation, drooping eyelids, myxedema (thick non-pitting skin, expressionless face, alopecia); growth and mental retardation in children</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>HPT axis &amp; what TSH does <span class="chip n2">Endo 2 · LO2</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Link</th><th>Detail</th></tr>
+        <tr><td>TRH → TSH</td><td>Hypothalamic TRH (via portal veins) stimulates TSH from thyrotrophs</td></tr>
+        <tr><td>TSH → thyroid</td><td>Gs → adenylyl cyclase → cAMP. ↑ iodide uptake, ↑ TPO synthesis, ↑ T₄/T₃ release</td></tr>
+        <tr><td><b>TSH is trophic</b></td><td>↑ follicular cells in size and number; <b>prolonged TSH → goiter</b></td></tr>
+        <tr><td>Feedback</td><td>T₄/T₃ inhibit TRH (hypothalamus) and TSH (pituitary) and down-regulate the TRH receptor</td></tr>
+      </table></div><p class="note"><b>Goiter needs a trophic signal:</b> high TSH (iodine deficiency, Hashimoto's) or an antibody acting like TSH (Graves'). Secondary hypothyroidism (low TSH) gives <i>no</i> goiter.</p></div>
+
+      <div class="card"><h3>Hyperthyroidism: Graves' vs toxic nodular goiter <span class="chip n2">Endo 2 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Graves' disease</th><th>Toxic nodular goiter (TNG)</th></tr>
+        <tr><td><b>Mechanism</b></td><td>Autoimmune: <b>TSI</b> (IgG) binds the TSH receptor and mimics TSH (Gs/cAMP)</td><td>Multiple discrete nodules hypersecrete hormone</td></tr>
+        <tr><td><b>Labs</b></td><td>↑ T₄/T₃, <b>↓ TSH</b> (feedback), TSI &gt; 130% of control</td><td>↑ T₄/T₃, ↓ TSH, TSI normal</td></tr>
+        <tr><td><b>Gland</b></td><td>Diffuse goiter (hypertrophy + hyperplasia)</td><td>Enlarged, multinodular</td></tr>
+        <tr><td><b>Who</b></td><td>Most common cause of hyperthyroidism; F:M ≈ 5:1</td><td>Elderly; areas of endemic iodine deficiency</td></tr>
+        <tr><td><b>Unique</b></td><td>Exophthalmos (inflammation of muscle and fat behind the eye)</td><td>—</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Hypothyroidism: cause, age &amp; Hashimoto's <span class="chip n2">Endo 2 · LO3, LO4</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Level</th><th>Causes</th><th>TSH</th><th>Goiter</th></tr>
+        <tr><td><b>Primary</b> (thyroid)</td><td>Hashimoto's thyroiditis, treatment of toxic goiter, iodine deficiency or excessive iodine intake</td><td>↑</td><td>Often (TSH-driven)</td></tr>
+        <tr><td><b>Secondary</b> (pituitary)</td><td>Pituitary tumor, radiation, destruction — part of hypopituitarism</td><td>↓ / inappropriately normal</td><td>No</td></tr>
+        <tr><td><b>Tertiary</b> (rare)</td><td>Deficient TSH stimulation; pituitary stalk lesions</td><td>↓</td><td>No</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Hashimoto's thyroiditis</th><th>By age of onset</th></tr>
+        <tr><td>Most common cause of hypothyroidism; women 30–50. Antibodies to <b>TPO</b> (more common) and/or TBG. Non-tender goiter, often asymptomatic. ↓ T₄, ↑ TSH. <b>TPO Ab in pregnancy predicts postpartum thyroiditis.</b></td><td><b>Cretinism</b> (infant): mental and physical growth retardation. <b>Juvenile</b>: growth and sexual maturation affected. <b>Adult</b>: mostly women, rising at 40–50. Treatment: thyroid hormone replacement.</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>How hormone receptors signal <span class="chip n2">Endo 2 · LO5</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Receptor type</th><th>Location</th><th>Mechanism</th><th>Examples</th></tr>
+        <tr><td><b>G protein-coupled</b></td><td>Cell surface</td><td>Second messengers: cAMP, cGMP, IP₃. Fast</td><td>TSH (Gs → adenylyl cyclase → cAMP); TSI uses the same receptor</td></tr>
+        <tr><td><b>Tyrosine kinase</b></td><td>Cell surface</td><td><b>Intrinsic</b> kinase: binding → receptor dimerizes → tyrosine autophosphorylation</td><td>Insulin, IGF-1</td></tr>
+        <tr><td><b>Tyrosine kinase-associated</b></td><td>Cell surface</td><td>No intrinsic kinase; linked <b>JAK2</b> phosphorylates → <b>STAT</b> → nucleus → transcription</td><td>GH (→ IGF-1 transcription in liver)</td></tr>
+        <tr><td><b>Intracellular</b></td><td>Cytoplasm / nucleus</td><td>Hormone–receptor complex binds DNA → transcription → new protein. <b>Slow: hours</b></td><td>Aldosterone → ENaC; testosterone → muscle proteins; 1,25-(OH)₂D₃ → calbindin (Ca²⁺ absorption); T₃ → Na⁺-K⁺ ATPase, β₁ receptors</td></tr>
+      </table></div></div>
+
+      <h3 class="sumhead" style="grid-column:1/-1">Endo 3 · Adrenal cortex &amp; medulla</h3>
+
+      <div class="card"><h3>The three zones: GFR <span class="chip n3">Endo 3 · LO1</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Zone (outer → inner)</th><th>Share</th><th>Makes</th><th>Key enzyme / regulator</th><th>Memory</th></tr>
+        <tr><td><b>Glomerulosa</b></td><td>15%</td><td>Mineralocorticoids — <b>aldosterone</b></td><td>Aldosterone synthase (CYP11B2), activated by <b>angiotensin II</b>; serum K⁺ is the key trigger; only tonic low ACTH needed</td><td><b>S</b>alt</td></tr>
+        <tr><td><b>Fasciculata</b></td><td>78%</td><td>Glucocorticoids — <b>cortisol</b>, cortisone, corticosterone</td><td>ACTH</td><td><b>S</b>ugar</td></tr>
+        <tr><td><b>Reticularis</b></td><td>7%</td><td>Androgens — <b>DHEA</b>, androstenedione</td><td>ACTH</td><td><b>S</b>ex</td></tr>
+        <tr><td><b>Medulla</b> (inner ~20%)</td><td>—</td><td>Epinephrine (80% of chromaffin cells), norepinephrine (20%)</td><td>PNMT, stimulated by cortisol diffusing in from the cortex</td><td>—</td></tr>
+      </table></div><p class="note">Cortex is ~80% of the gland, from <b>mesoderm</b>, differentiated by 8 weeks' gestation; the fetal cortex involutes after birth and is replaced by the 3-layered adult cortex. Chromaffin cells are modified postganglionic sympathetic neurons with <b>no axons or dendrites</b>.</p></div>
+
+      <div class="card"><h3>Steroid synthesis &amp; the enzyme blocks <span class="chip n3">Endo 3 · LO1, LO2</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Direction</th><th>Enzymes</th><th>What a block does</th></tr>
+        <tr><td><b>First step</b></td><td>Cholesterol desmolase (CYP11A1), stimulated by <b>ACTH</b></td><td>Rate-limiting entry of cholesterol into the whole pathway</td></tr>
+        <tr><td><b>Vertical</b> (3→2→1→1→1)</td><td>3β-HSD, <b>21-hydroxylase</b>, <b>11β-hydroxylase</b></td><td>Blocks the mineralocorticoid and glucocorticoid limbs; precursors shunt <i>sideways</i> into androgens</td></tr>
+        <tr><td><b>Horizontal</b></td><td><b>17α-hydroxylase</b>, 17,20-lyase</td><td>Blocks the glucocorticoid and sex-steroid limbs; precursors stay in the mineralocorticoid limb</td></tr>
+      </table></div><p class="note">Mitochondrial enzymes: cholesterol desmolase (CYP11A1), 11β-hydroxylase (CYP11B1), aldosterone synthase (CYP11B2). <b>DOC</b> has mineralocorticoid activity and <b>corticosterone</b> has cortisol activity.</p></div>
+
+      <div class="card"><h3>Congenital defects compared <span class="chip n3">Endo 3 · LO2</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>21-hydroxylase deficiency</th><th>11β-hydroxylase deficiency</th><th>17α-hydroxylase deficiency</th></tr>
+        <tr><td><b>Frequency</b></td><td>Most common CAH</td><td>Less common</td><td>Rare form of CAH</td></tr>
+        <tr><td><b>Cortisol</b></td><td>↓</td><td>↓</td><td>↓ (corticosterone ↑)</td></tr>
+        <tr><td><b>Mineralocorticoid</b></td><td>↓ aldosterone — <b>salt wasting</b></td><td>↑ DOC</td><td>↑ DOC</td></tr>
+        <tr><td><b>Androgens</b></td><td>↑↑</td><td>↑</td><td><b>↓</b></td></tr>
+        <tr><td><b>Blood pressure / K⁺</b></td><td>↓ BP, ↑ K⁺</td><td>↑ BP, ↓ K⁺, alkalosis</td><td>↑ BP, ↓ K⁺, alkalosis</td></tr>
+        <tr><td><b>Genitalia</b></td><td>46,XX virilized: penis-like clitoris, scrotum-like labia</td><td>Virilization</td><td>46,XY undervirilized / ambiguous; 46,XX normal at birth, then delayed puberty &amp; primary amenorrhea</td></tr>
+        <tr><td><b>Marker</b></td><td>↑ 17α-hydroxyprogesterone; ↑ urinary 17-ketosteroids</td><td>↑ DOC</td><td>↓ sex steroids</td></tr>
+      </table></div><p class="note">All share the same engine: <b>↓cortisol → ↑ACTH → bilateral adrenal cortical hyperplasia</b> (the "H" of CAH) plus more cholesterol pushed into the pathway. Untreated androgen excess accelerates linear growth, brings early pubic and axillary hair, and suppresses gonadal function.</p></div>
+
+      <div class="card"><h3>HPA axis &amp; the rhythm of cortisol <span class="chip n3">Endo 3 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Step</th><th>Detail</th></tr>
+        <tr><td>CRH → ACTH → cortex</td><td>Hypothalamic CRH acts on corticotrophs; ACTH stimulates cholesterol desmolase and the release of cortisol, androgens and (tonically) aldosterone. Released in response to <b>stress</b>.</td></tr>
+        <tr><td><b>Pattern</b></td><td>ACTH is <b>pulsatile and diurnal</b> and sets the pattern for the steroids: about <b>10 bursts in 24 h</b>, <b>lowest at midnight</b>, <b>highest just before waking (~8 am)</b> — so cortisol is measured in the morning. Adrenal androgens follow the same bursts.</td></tr>
+        <tr><td><b>Feedback</b></td><td>Cortisol inhibits CRH and ACTH. In Addison disease the loss of that brake raises ACTH and lipotropin, whose α- and β-MSH activity darkens the skin.</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>What cortisol does <span class="chip n3">Endo 3 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>System</th><th>Action</th><th>Too little (hypocortisolism)</th><th>Too much (Cushing)</th></tr>
+        <tr><td><b>Metabolic</b></td><td>Catabolic and diabetogenic: ↑ gluconeogenesis and glycogen storage, ↑ protein catabolism, ↓ new protein synthesis, ↑ lipolysis, ↓ glucose utilization, ↓ insulin sensitivity of adipose tissue</td><td><b>Hypoglycemia</b>, anorexia, weight loss, weakness</td><td><b>Hyperglycemia</b>, muscle wasting, thin extremities with central obesity, moon face, buffalo hump, supraclavicular fat, poor wound healing, striae</td></tr>
+        <tr><td><b>Vascular</b></td><td>Maintains the vascular response to catecholamines by up-regulating <b>α₁-adrenergic receptors</b> on arterioles</td><td><b>Hypotension</b></td><td><b>Hypertension</b> (also from cortisol's mineralocorticoid activity)</td></tr>
+        <tr><td><b>Bone</b></td><td>↓ type I collagen, ↓ osteoblast proliferation/activity, ↑ osteoclast activity, ↓ intestinal Ca²⁺ absorption</td><td>—</td><td><b>Osteoporosis</b></td></tr>
+        <tr><td><b>Immune</b></td><td>Anti-inflammatory; suppresses the immune response</td><td>—</td><td>Poor healing, infection risk</td></tr>
+        <tr><td><b>Kidney / CNS / airway</b></td><td>Vasodilates the afferent arteriole → ↑ renal blood flow and <b>↑ GFR</b>; receptors in the limbic system — ↓ REM sleep, ↑ slow-wave sleep and awake time; opens airways and raises the pain threshold</td><td>—</td><td>—</td></tr>
+      </table></div><p class="note"><b>Glucocorticoids are essential for life:</b> if the cortex is removed or non-functioning, they must be replaced or death results. They are essential for surviving a fast, through those gluconeogenic routes.</p></div>
+
+      <div class="card"><h3>What aldosterone does <span class="chip n3">Endo 3 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Site</th><th>Action</th><th>Consequence</th></tr>
+        <tr><td><b>Principal cells</b>, collecting duct</td><td>Stimulates the epithelial Na⁺ channel (ENaC); ↑ Na⁺-K⁺ ATPase expression</td><td>Na⁺ (and water) reabsorption → ECF volume expansion; K⁺ excretion → hypokalemia</td></tr>
+        <tr><td><b>α-intercalated cells</b>, collecting duct</td><td>Promotes H⁺ excretion and HCO₃⁻ reabsorption</td><td>Metabolic alkalosis</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Regulator</th><th>Mechanism</th></tr>
+        <tr><td><b>Serum K⁺ — the key factor</b></td><td>↑ K⁺ <b>depolarizes</b> the glomerulosa cell → voltage-sensitive <b>Ca²⁺ channels open</b> → ↑ intracellular Ca²⁺ → aldosterone secretion</td></tr>
+        <tr><td><b>Angiotensin II</b></td><td>Activates aldosterone synthase</td></tr>
+      </table></div><p class="note"><b>Excess</b> (aldosterone-secreting tumor): ECF expansion, hypertension, hypokalemia, metabolic alkalosis. <b>Deficiency</b> (adrenal insufficiency): ECF contraction, hypotension, hyperkalemia, metabolic acidosis.</p></div>
+
+      <div class="card"><h3>Adrenal cortex pathology at a glance <span class="chip n3">Endo 3 · LO4</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Disease</th><th>ACTH</th><th>Cortisol</th><th>Aldosterone</th><th>Hallmarks</th></tr>
+        <tr><td><b>Addison disease</b><div class="note">primary; 80% autoimmune, rest TB, HIV, fungal, tumor, drugs. Manifests once ~90% destroyed</div></td><td>↑</td><td>↓</td><td>↓</td><td>Hypoglycemia, anorexia, weight loss, vomiting, weakness; hyperkalemia, metabolic acidosis, hypotension; ↓ pubic/axillary hair and libido in women; <b>hyperpigmentation</b> (elbows, knees, nail beds, nipples, areolae, recent scars). Replace glucocorticoid <i>and</i> mineralocorticoid</td></tr>
+        <tr><td><b>Secondary</b><div class="note">anterior pituitary fails to make ACTH</div></td><td>↓</td><td>↓</td><td><b>Normal</b></td><td>Same glucocorticoid symptoms, but <b>no</b> hyperkalemia, acidosis or volume contraction, and <b>no</b> hyperpigmentation</td></tr>
+        <tr><td><b>Tertiary</b> (rare)</td><td>↓ (CRH ↓ too)</td><td>↓</td><td>Normal</td><td>Hypothalamus makes too little CRH. Diagnosed with the ACTH stimulation test</td></tr>
+        <tr><td><b>Cushing disease</b><div class="note">pituitary tumor making ACTH — a type of Cushing syndrome</div></td><td>↑</td><td>↑</td><td>—</td><td>Hyperglycemia, hypertension, muscle wasting, central obesity, moon face, buffalo hump, osteoporosis, striae, poor healing; androgen excess → virilization and menstrual disorders in women</td></tr>
+        <tr><td><b>Cushing syndrome</b><div class="note">hypercortisolism of <i>any</i> origin, including glucocorticoid therapy</div></td><td>↓ if adrenal or exogenous; ↑ if ectopic</td><td>↑</td><td>—</td><td>Same clinical picture; the tests below locate the source</td></tr>
+        <tr><td><b>Conn syndrome</b><div class="note">aldosterone-producing adenoma, independent of RAAS</div></td><td>—</td><td>—</td><td>↑</td><td>Hypernatremia, ECF expansion, <b>hypertension</b>, hypokalemia, metabolic alkalosis, <b>low renin</b> (high perfusion pressure inhibits it). Spironolactone, then surgery</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>The two tests <span class="chip n3">Endo 3 · LO5</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Dexamethasone suppression</th><th>What it separates</th></tr>
+        <tr><td><b>Low dose (1 mg)</b></td><td>Normal (cortisol <b>suppressed</b>) vs hypercortisolism (<b>no suppression</b>)</td></tr>
+        <tr><td><b>High dose (8 mg)</b></td><td>Locates the source — see below</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>High-dose DXM</th><th>Cortisol</th><th>ACTH</th></tr>
+        <tr><td>Pituitary adenoma (<b>Cushing disease</b>)</td><td>Suppressed</td><td>Suppressed</td></tr>
+        <tr><td>Adrenal adenoma (adrenal Cushing)</td><td>Not suppressed</td><td>Suppressed</td></tr>
+        <tr><td>Ectopic ACTH (small-cell lung carcinoma)</td><td>Not suppressed</td><td>Not suppressed</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>ACTH stimulation (for hypocortisolism)</th><th>Cortisol response</th></tr>
+        <tr><td>Normal</td><td>Large rise</td></tr>
+        <tr><td>Hypopituitarism / hypothalamic dysfunction</td><td>Rises, but less than normal</td></tr>
+        <tr><td><b>Adrenal</b> hypofunction</td><td><b>No rise</b></td></tr>
+      </table></div><p class="note">Both tests work on the negative feedback of cortisol on the H–P–A axis. Approach any adrenal disorder with three questions: do the symptoms fit excess or deficiency; is the defect primary (adrenal), secondary (pituitary), tertiary (hypothalamic) or in the RAAS; and what do the CRH, ACTH and adrenocortical hormone levels say.</p></div>
+
+      <div class="card"><h3>Adrenal medulla &amp; pheochromocytoma <span class="chip n3">Endo 3 · LO6</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Point</th><th>Detail</th></tr>
+        <tr><td><b>Synthesis</b></td><td><b>PNMT</b> adds a methyl group to norepinephrine → epinephrine, in ~80% of chromaffin cells. <b>Cortisol diffuses in from the cortex and increases PNMT expression.</b> The other 20% release NE</td></tr>
+        <tr><td><b>Epinephrine's job</b></td><td>↑ HR, ↑ BP, more oxygen and blood sugar for <b>cardiac and skeletal muscle</b> — its main targets</td></tr>
+        <tr><td><b>If the medulla is removed</b></td><td>Plasma EP falls; <b>plasma NE unchanged</b>, because most circulating NE comes from postganglionic sympathetic neurons. So the medulla is <b>not essential for life</b></td></tr>
+        <tr><td><b>NE as a stress hormone</b></td><td>Rises rapidly with exercise, cold exposure, emergencies and hypoglycemia</td></tr>
+        <tr><td><b>Pheochromocytoma</b></td><td>Rare catecholamine-producing adrenal tumor, usually <b>unilateral and benign</b>. Triad: <b>headache (80%), hypertension (90%), palpitations (64%)</b>, with episodic sweating (71%). <b>↑ urinary VMA</b> (the metabolic end product) is the diagnostic marker</td></tr>
+      </table></div></div>
+
+      <h3 class="sumhead" style="grid-column:1/-1">Endo 4 · Calcium &amp; phosphate · Endocrine pancreas</h3>
+
+      <div class="card"><h3>The three calcium hormones <span class="chip n4">Endo 4 · LO1a, LO1b</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Hormone</th><th>From</th><th>Stimulus</th><th>Serum Ca²⁺</th><th>Serum PO₄³⁻</th></tr>
+        <tr><td><b>PTH</b></td><td>Chief cells of the 4 parathyroid glands (posterior thyroid or inside its parenchyma)</td><td><b>Low ionized</b> (free, unbound) calcium — responds in minutes</td><td><b>↑</b></td><td><b>↓</b></td></tr>
+        <tr><td><b>Calcitriol</b><div class="note">1,25-(OH)₂ cholecalciferol</div></td><td>Kidney (1α-hydroxylase), driven by PTH</td><td>PTH; low calcium</td><td><b>↑</b></td><td><b>↑</b></td></tr>
+        <tr><td><b>Calcitonin</b></td><td>Parafollicular <b>C cells of the thyroid</b></td><td><b>High</b> serum calcium</td><td><b>↓</b></td><td>↓ (↑ renal excretion)</td></tr>
+      </table></div><p class="note">Only <b>ionized</b> calcium is active and sensed by the gland. A low <i>total</i> calcium with a low albumin and a normal ionized calcium is not a calcium disorder — check the albumin first.</p></div>
+
+      <div class="card"><h3>What PTH does, organ by organ <span class="chip n4">Endo 4 · LO1a</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Organ</th><th>Action</th><th>Result</th></tr>
+        <tr><td rowspan="3"><b>Kidney</b></td><td>↑ calcium reabsorption</td><td>Less urinary Ca²⁺ loss</td></tr>
+        <tr><td><b>Inhibits the Na⁺-phosphate cotransporter</b> (proximal tubule)</td><td><b>Phosphaturia</b> → serum phosphate falls</td></tr>
+        <tr><td>↑ <b>1α-hydroxylase</b></td><td>25-OH → 1,25-(OH)₂ cholecalciferol → ↑ intestinal Ca²⁺ absorption</td></tr>
+        <tr><td rowspan="2"><b>Bone</b></td><td><b>Directly</b> stimulates osteoblasts</td><td>New bone formation</td></tr>
+        <tr><td>Signals osteoclasts <b>indirectly through RANKL</b> (osteoclasts have no PTH receptor)</td><td>Resorption → Ca²⁺ and phosphate into blood</td></tr>
+      </table></div><p class="note">PTH acts on bone and kidney <b>directly, via Gs protein and cAMP</b>. Net effect: <b>calcium up, phosphate down</b> — the renal phosphate leak outruns what bone and gut deliver.</p>
+      <p class="note"><b>Remodeling:</b> old bone replaced by new throughout life (~5–10%/year in adults). Resorption is <b>stimulated</b> by PTH and calcitriol, <b>inhibited</b> by calcitonin.</p></div>
+
+      <div class="card"><h3>Vitamin D: names &amp; activation <span class="chip n4">Endo 4 · LO1c</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Step</th><th>Where</th><th>Product</th></tr>
+        <tr><td>Diet, or made from <b>7-dehydrocholesterol</b></td><td>Skin</td><td><b>Cholecalciferol</b> (vitamin D₃, animal). Plant form = ergocalciferol, D₂</td></tr>
+        <tr><td>25-hydroxylation</td><td><b>Liver</b></td><td>25-hydroxycholecalciferol (inactive store)</td></tr>
+        <tr><td><b>1α-hydroxylation</b> (PTH-stimulated)</td><td><b>Kidney</b></td><td><b>1,25-dihydroxycholecalciferol = calcitriol</b></td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Calcitriol acts on</th><th>Effect</th></tr>
+        <tr><td><b>Intestine — the main site</b></td><td>↑ <b>calbindin D</b> (calcium-binding protein) → absorption of dietary Ca²⁺ <i>and</i> phosphate</td></tr>
+        <tr><td>Kidney</td><td>↑ reabsorption of calcium and phosphate</td></tr>
+        <tr><td>Bone</td><td>Stimulates resorption of old bone; promotes mineralization of new bone</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Calcium &amp; vitamin D pathology <span class="chip n4">Endo 4 · LO1d</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Disorder</th><th>PTH</th><th>Ca²⁺</th><th>PO₄³⁻</th><th>Key points</th></tr>
+        <tr><td><b>Primary hyperparathyroidism</b></td><td>↑</td><td>↑</td><td>↓</td><td>Usually a <b>parathyroid adenoma</b>. Hypercalcemia from bone, kidney and GI; hypophosphatemia from phosphaturia. <b>Kidney stones</b> (hypercalciuria), <b>osteoporosis</b>, pain, constipation</td></tr>
+        <tr><td><b>Secondary hyperparathyroidism</b></td><td>↑</td><td>↓</td><td>—</td><td><b>Normal glands</b> responding to hypocalcemia — vitamin D deficiency or chronic renal failure</td></tr>
+        <tr><td><b>Hypoparathyroidism</b></td><td>↓</td><td>↓</td><td><b>↑</b></td><td>Usually after <b>thyroid surgery</b> (cancer, Graves') or parathyroid surgery. Low Ca²⁺ <i>with high phosphate</i> — the mirror of primary hyperparathyroidism</td></tr>
+        <tr><td><b>Rickets</b> (children)</td><td>↑</td><td>↓</td><td>↓</td><td>Too little Ca²⁺ and phosphate to mineralize <b>growing</b> bone → growth failure, skeletal deformity, bowed legs</td></tr>
+        <tr><td><b>Osteomalacia</b> (adults)</td><td>↑</td><td>↓</td><td>↓</td><td>Poor mineralization of <b>newly formed</b> bone: soft weak bones, bending of weight-bearing bones, bone pain — with <b>normal total bone mass</b> (unlike osteoporosis)</td></tr>
+        <tr><td><b>Vitamin D resistance</b></td><td>↑</td><td>↓</td><td>↓</td><td>25-OH normal but calcitriol low: congenital absence of <b>1α-hydroxylase</b>, or — more commonly — chronic renal failure</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Islets of Langerhans &amp; insulin synthesis <span class="chip n4">Endo 4 · LO2a</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Cell</th><th>Share</th><th>Hormone</th></tr>
+        <tr><td><b>β</b></td><td>65%</td><td><b>Insulin</b></td></tr>
+        <tr><td><b>α</b></td><td>20%</td><td><b>Glucagon</b></td></tr>
+        <tr><td><b>δ</b></td><td>10%</td><td>Somatostatin</td></tr>
+        <tr><td>Other</td><td>—</td><td>Pancreatic polypeptide</td></tr>
+      </table></div><p class="note">Endocrine cells are only <b>1–2% of pancreatic mass</b>.</p>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Insulin synthesis</th><th>Why C peptide matters</th></tr>
+        <tr><td>Preproinsulin (signal peptide + A chain + B chain + C peptide) → remove signal peptide → <b>proinsulin</b> → cleaved to <b>insulin (A+B) + C peptide</b></td><td>Secreted in <b>equimolar</b> amounts with endogenous insulin and excreted unchanged in urine. <b>Absent from injected insulin</b>, so it tests β-cell function — and separates an insulinoma (both high) from exogenous insulin (insulin high, C peptide low)</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Insulin: secretion &amp; action <span class="chip n4">Endo 4 · LO2a, LO2b</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Secretion, step by step</th><th>Drugs acting here</th></tr>
+        <tr><td>① Glucose in via <b>GLUT-2</b> → ② metabolized to <b>ATP</b> → ③ ATP <b>closes the K⁺ channel</b> (less K⁺ efflux) → ④ <b>depolarization</b> → ⑤ voltage-gated <b>Ca²⁺</b> channels open → insulin released</td><td><b>Sulfonylurea</b> binds the sulfonylurea receptor and closes the channel like ATP → more insulin (type 2 DM).<br><b>Diazoxide</b> holds the channel open → no insulin (insulinoma)</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Action of insulin</th><th>Falls in blood</th></tr>
+        <tr><td>↑ glucose transport into muscle, adipose and liver by inserting <b>GLUT4</b>; ↑ glycogen formation, inhibits glycogenolysis; inhibits gluconeogenesis (↑ phosphofructokinase)</td><td>Glucose</td></tr>
+        <tr><td>↑ protein synthesis</td><td>Amino acids</td></tr>
+        <tr><td>↑ triglyceride synthesis and storage</td><td>Fatty acids, ketoacids</td></tr>
+        <tr><td>↑ K⁺ uptake into cells via <b>Na⁺/K⁺-ATPase</b></td><td><b>K⁺</b></td></tr>
+      </table></div><p class="note"><b>Receptor:</b> tyrosine kinase — 2 extracellular α subunits, 2 membrane-spanning β subunits with intrinsic kinase activity; the complex is then internalized for degradation, storage or recycling. <b>↑ secretion:</b> hyperglycemia, GH, cortisol. <b>↓ secretion:</b> hypoglycemia, somatostatin.</p></div>
+
+      <div class="card"><h3>Glucagon: the mirror image <span class="chip n4">Endo 4 · LO2c</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Insulin — "abundance"</th><th>Glucagon — "starvation"</th></tr>
+        <tr><td><b>Does</b></td><td>Stores metabolic fuels</td><td>Mobilizes and uses them: ↑ glycogenolysis, ↑ gluconeogenesis, ↑ lipolysis and ketoacid production; inhibits insulin release</td></tr>
+        <tr><td><b>Main target</b></td><td>Liver, adipose, muscle</td><td><b>Liver</b></td></tr>
+        <tr><td><b>Glucose</b></td><td>Stimulates</td><td><b>Inhibits</b></td></tr>
+        <tr><td><b>Amino acids / protein</b></td><td>Stimulates</td><td><b>Stimulates</b> — so a protein meal raises both, and glucagon prevents insulin-induced hypoglycemia</td></tr>
+        <tr><td><b>Other stimuli</b></td><td>—</td><td>Fasting, intense exercise, <b>CCK</b>, α-agonists</td></tr>
+        <tr><td><b>Inhibited by</b></td><td>—</td><td>Insulin, somatostatin, fatty acids and ketoacids</td></tr>
+      </table></div><p class="note">Glucagon belongs to the <b>secretin–glucagon family</b> with secretin and gastric inhibitory peptide (GIP).</p></div>
+
+      <div class="card"><h3>Type 1 vs type 2 diabetes <span class="chip n4">Endo 4 · LO2d</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Type 1 (10%)</th><th>Type 2 (90%)</th></tr>
+        <tr><td><b>Defect</b></td><td>Autoimmune β-cell destruction → near-absolute insulin <b>deficiency</b></td><td>Insulin <b>resistance</b>; receptor or signaling defects</td></tr>
+        <tr><td><b>C peptide</b></td><td>Low / undetectable</td><td><b>Elevated early</b> (resistance demands more insulin); falls as β cells fail</td></tr>
+        <tr><td><b>Ketoacidosis</b></td><td><b>Yes</b> — insulin deficiency → lipolysis → ketones; fruity acetone odor is often the first manifestation; high anion gap acidosis</td><td><b>Not early</b> — enough insulin to prevent extensive lipolysis; may appear later</td></tr>
+        <tr><td><b>Potassium</b></td><td><b>Hyperkalemia</b> — reduced cellular uptake of glucose <i>and</i> K⁺</td><td>Usually normal</td></tr>
+        <tr><td><b>Onset / risk</b></td><td>Younger; weight loss prominent</td><td>Age ≥ 45, <b>obesity</b>, gradual onset, strong family history; often asymptomatic, found on screening</td></tr>
+        <tr><td><b>Also</b></td><td>Severe hypovolemia from osmotic diuresis → can lead to heart failure. <b>Insulin-dependent</b></td><td>Blurry vision, candida infection, <b>acanthosis nigricans</b></td></tr>
+      </table></div><p class="note"><b>Shared symptoms:</b> polyuria (osmotic diuresis from glucose), polydipsia (fluid loss), polyphagia (impaired glucose utilization), weight loss (more in type 1). <b>Complications:</b> glove-and-stocking peripheral neuropathy, retinopathy → blindness, foot ulcers, and cardiovascular disease — diabetes is a major risk factor for MI.</p></div>
+      <h3 class="sumhead" style="grid-column:1/-1">Repro 1 · Sexual differentiation, HPG axis &amp; puberty</h3>
+
+      <div class="card"><h3>Three ways sex is determined <span class="chip r1">Repro 1 · LO1</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Level</th><th>Decided by</th><th>Timing</th></tr>
+        <tr><td><b>Genetic sex</b></td><td>XX or XY</td><td>Fertilization. Gonads are <b>bipotential for the first 5 weeks</b></td></tr>
+        <tr><td><b>Gonadal sex</b></td><td>Ovary or testis. <b>SRY → SOX9 → Sertoli cell differentiation</b> (SRY encodes testis-determining factor)</td><td><b>Testis 6–7 wGA</b>, slightly before <b>ovary 9 wGA</b></td></tr>
+        <tr><td><b>Phenotypic / genital sex</b></td><td>Internal genital tract and external genitalia</td><td>Follows what the gonad secretes</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Who makes what in each gonad <span class="chip r1">Repro 1 · LO1, LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Testis (XY)</th><th>Ovary (XX)</th></tr>
+        <tr><td><b>Germ cells</b> → sperm</td><td><b>Germ cells</b> → oogonia (immature, diploid), arrested in prophase I until ovulation</td></tr>
+        <tr><td><b>Sertoli cells</b> → anti-Müllerian hormone (a glycoprotein); also <b>inhibin</b>; FSH acts here for spermatogenesis</td><td><b>Theca cells</b> → androgens from cholesterol: androstenedione and, via 17β-HSD, testosterone; <b>LH</b> acts here</td></tr>
+        <tr><td><b>Leydig cells</b> → testosterone; <b>LH</b> acts here</td><td><b>Granulosa cells</b> → estrogens, by <b>aromatase</b> acting on the theca's androgens; <b>FSH</b> raises aromatase</td></tr>
+      </table></div><p class="note"><b>Two cells, two gonadotropins:</b> neither ovarian cell can make estrogen alone — LH supplies the substrate from the theca, FSH supplies the enzyme in the granulosa.</p></div>
+
+      <div class="card"><h3>The two duct systems <span class="chip r1">Repro 1 · LO1c</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Male (XY, testis present)</th><th>Female (no AMH, no testosterone)</th></tr>
+        <tr><td><b>Wolffian</b> (mesonephric)</td><td><b>Persists</b> under testosterone → <b>SEED</b>: Seminal vesicles, Epididymis, Ejaculatory duct, Ductus (vas) deferens</td><td>Regresses</td></tr>
+        <tr><td><b>Müllerian</b> (paramesonephric)</td><td><b>Regresses</b> under AMH from Sertoli cells</td><td><b>Persists</b>: upper ends → fallopian tubes; lower ends fuse → uterus, cervix, upper ⅓ of vagina</td></tr>
+        <tr><td><b>External genitalia</b></td><td>Genital tubercle → penis; plus scrotum. Requires <b>DHT</b></td><td>Clitoris, labia minora and majora, lower ⅔ of vagina. Estrogen and progesterone needed for normal growth</td></tr>
+      </table></div><p class="note"><b>Key independence:</b> the ovary comes from the <b>gonadal ridge</b>, not from the Müllerian ducts — so a duct failure removes the uterus while leaving ovarian function, and puberty, normal.</p></div>
+
+      <div class="card"><h3>HPG axis &amp; why pulses matter <span class="chip r1">Repro 1 · LO2</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Stage</th><th>GnRH</th><th>FSH / LH</th></tr>
+        <tr><td>Fetal</td><td>Begins ~<b>4 wGA</b></td><td>Begin <b>10–12 wGA</b></td></tr>
+        <tr><td>Pregnancy &amp; infancy</td><td>High</td><td>High</td></tr>
+        <tr><td><b>Childhood</b></td><td><b>Low</b></td><td><b>Low</b></td></tr>
+        <tr><td><b>Puberty</b></td><td><b>Increased pulsatile secretion — the primary event</b></td><td>Pulsatile secretion rises → sex hormones rise</td></tr>
+      </table></div><p class="note"><b>Clinical consequence:</b> a GnRH analogue for delayed puberty must be given <b>in pulses</b> to replicate the normal pattern. A <b>long-acting</b> analogue giving a continuous level <b>does not initiate puberty</b>. Pulsatility of the hypothalamic–pituitary axis is required for normal reproductive function.</p></div>
+
+      <div class="card"><h3>Gonadotropins: what each one does <span class="chip r1">Repro 1 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Male</th><th>Female</th></tr>
+        <tr><td><b>FSH</b></td><td>Stimulates <b>spermatogenesis</b> in Sertoli cells</td><td>Stimulates development of the <b>F</b>ollicle cells that secrete <b>ES</b>trogens; raises aromatase</td></tr>
+        <tr><td><b>LH</b></td><td>Promotes <b>T(L)estosterone</b> from Leydig cells</td><td>Stimulates ovu<b>L</b>ation; forms and maintains the corpus <b>L</b>uteum → progesterone (major) and estrogens</td></tr>
+        <tr><td><b>Negative feedback</b></td><td><b>Inhibin</b> (Sertoli cells) inhibits FSH and inhibits spermatogenesis; <b>testosterone</b> feeds back on the anterior pituitary</td><td>Sex steroids on the hypothalamus and pituitary</td></tr>
+      </table></div><p class="note">Because the two limbs are separate, Sertoli-cell damage gives a <b>selectively raised FSH</b> with a normal LH and testosterone.</p></div>
+
+      <div class="card"><h3>Actions of androgens <span class="chip r1">Repro 1 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Mediated by <b>testosterone</b></th><th>Mediated by <b>DHT</b> (5α-reductase, in target tissues)</th></tr>
+        <tr><td>Differentiation of epididymis, vas deferens, seminal vesicles</td><td>Differentiation of penis and scrotum</td></tr>
+        <tr><td>Increased muscle mass</td><td>Male hair pattern</td></tr>
+        <tr><td>Pubertal growth spurt</td><td>Male pattern baldness</td></tr>
+        <tr><td>Cessation of the growth spurt (epiphyseal closure)</td><td>Sebaceous gland activity</td></tr>
+        <tr><td>Growth of penis and seminal vesicles; deepening of voice</td><td>Differentiation and growth of the prostate</td></tr>
+        <tr><td>Spermatogenesis; libido; negative feedback on the anterior pituitary</td><td>—</td></tr>
+      </table></div><p class="note">Testosterone comes from androstenedione via <b>17β-HSD</b> in the testis; DHT comes from testosterone via <b>5α-reductase</b> in target tissues. A <b>5α-reductase inhibitor</b> treats benign prostatic hypertrophy and male hair loss, and leaves the testosterone column intact.</p></div>
+
+      <div class="card"><h3>Female sex hormones <span class="chip r1">Repro 1 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Hormone</th><th>Actions</th></tr>
+        <tr><td><b>Estrogens</b><div class="note">estradiol, estrone, estriol</div></td><td>Stimulate endometrial <b>proliferation</b>; initiate the secondary sexual characteristics; <b>inhibit</b> growth of facial hair</td></tr>
+        <tr><td><b>Progesterone</b><div class="note">major product of the corpus luteum</div></td><td><b>Inhibits ovulation</b>; inhibits uterine contraction; <b>firms the cervix</b>; stimulates the endometrium</td></tr>
+        <tr><td><b>Testosterone</b> (small amounts)</td><td>Muscle development, libido, red blood cell production, skin collagen, bone growth</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Puberty, male vs female <span class="chip r1">Repro 1 · LO4</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Male</th><th>Female</th></tr>
+        <tr><td>Leydig cell proliferation → testosterone synthesis rises</td><td><b>Breast budding — the first sign</b></td></tr>
+        <tr><td>Seminiferous tubule number increases → testis grows</td><td>Pubic and axillary hair, <b>dependent on adrenal androgens</b>, precedes menarche</td></tr>
+        <tr><td>Growth of accessory organs such as the prostate</td><td><b>Menarche, about 2 years after</b> breast budding</td></tr>
+        <tr><td>Plasma testosterone rises; pubic and axillary hair appears</td><td rowspan="2">Growth spurt and epiphyseal closure <b>begin and end earlier</b> than in boys</td></tr>
+        <tr><td>Penis grows, voice deepens, spermatogenesis begins</td></tr>
+        <tr><td>Linear growth spurt, then epiphyseal closure at adult height</td><td></td></tr>
+      </table></div><p class="note"><b>Primary</b> sexual characteristics = the internal and external sex organs present at birth, involved directly in reproduction. <b>Secondary</b> = the physical features that develop at puberty and distinguish the sexes. Puberty is initiated by the onset of <b>pulsatile</b> hypothalamic–anterior pituitary activity.</p></div>
+      <h3 class="sumhead" style="grid-column:1/-1">Repro 2 · Male &amp; female reproductive systems</h3>
+
+      <div class="card"><h3>Testis &amp; spermatogenesis <span class="chip r2">Repro 2 · LO1a</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Point</th><th>Detail</th></tr>
+        <tr><td><b>Why it sits outside</b></td><td>The scrotum keeps the testis at <b>35–36 °C</b>, a few degrees below body temperature and essential for spermatogenesis, by <b>counter-current</b> heat exchange between testicular arteries and veins</td></tr>
+        <tr><td><b>Seminiferous tubules</b></td><td>~80% of the adult testis; convoluted loops in lobules where sperm are made</td></tr>
+        <tr><td><b>Sertoli cells</b></td><td>① nutrients for developing sperm ② <b>tight junctions → blood–testis barrier</b>, selectively permeable (lets testosterone in, keeps noxious substances out) ③ secrete aqueous fluid to transport sperm into the epididymis. Also make <b>inhibin</b> and AMH</td></tr>
+        <tr><td><b>Normal count</b></td><td>~15 million sperm per millilitre</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Phase</th><th>What happens</th><th>Ploidy</th></tr>
+        <tr><td><b>Multiplication</b></td><td>Spermatogonia proliferate by <b>mitosis</b> at the basal lamina</td><td>2n2C (46)</td></tr>
+        <tr><td rowspan="3"><b>Growth</b></td><td>One daughter enters meiosis I → primary spermatocyte (prophase)</td><td>2n2C (46)</td></tr>
+        <tr><td>Meiosis I completes → 2 secondary spermatocytes</td><td>1n1C (23)</td></tr>
+        <tr><td>Meiosis II → <b>4 spermatids</b> per primary spermatocyte</td><td>1n1C (23)</td></tr>
+        <tr><td><b>Maturation<br>(spermiogenesis)</b></td><td>Spermatids differentiate into spermatozoa with a flagellum — <b>no further division</b></td><td>1n1C (23)</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Storage, ejaculation &amp; capacitation <span class="chip r2">Repro 2 · LO1b</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Stage</th><th>Detail</th></tr>
+        <tr><td><b>Route</b></td><td>Testis → <b>epididymis</b> → vas deferens → <b>ampulla</b> → ejaculatory duct → prostatic → membranous → spongy (penile) urethra → out</td></tr>
+        <tr><td><b>Epididymis</b></td><td>Primary site of <b>maturation and storage</b>; sperm viable for several months. <b>Sympathetic</b> stimulation contracts the duct at arousal</td></tr>
+        <tr><td><b>Ampulla of the vas</b></td><td>Secretes fluid rich in <b>citrate and fructose</b>; additional storage and nourishment</td></tr>
+        <tr><td><b>Capacitation</b></td><td><b>5–7 h in the female tract.</b> Seminal plasma proteins shed; membrane proteins and lipids reorganize with <b>cholesterol removed</b>; <b>Ca²⁺ influx, ↑cAMP, ↑intracellular pH</b>; motility becomes <b>whip-like</b>. Prepares the sperm for the acrosome reaction</td></tr>
+        <tr><td><b>Acrosome reaction</b></td><td>Outer acrosomal membrane fuses with the plasma membrane → vesicles and openings → <b>hydrolytic and proteolytic enzymes escape</b>, clearing a path through the oocyte's coverings</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Accessory glands <span class="chip r2">Repro 2 · LO1c</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>Seminal vesicles</th><th>Prostate</th></tr>
+        <tr><td><b>Contribution</b></td><td><b>~60% of semen</b> — alkaline, viscous</td><td>Milky, aqueous, slightly alkaline</td></tr>
+        <tr><td><b>Contains</b></td><td>Fructose, citrate, prostaglandins</td><td>Citrate, calcium, prostaglandins, enzymes</td></tr>
+        <tr><td><b>Does</b></td><td>Nutrition for sperm; prostaglandins aid transport</td><td>↑ motility; <b>neutralizes</b> acid from the vas deferens and the vagina; prostaglandins act on cervical mucus and drive peristalsis into the uterus and tubes</td></tr>
+      </table></div><p class="note">The accessory glands together supply about <b>90% of the liquid portion of semen</b>; sperm are the rest. <b>BPH</b> is hyperplasia of both glands and stroma, driven by <b>DHT</b> (hence no BPH after castration) — 20% of men over 40, up to 70% by 60 and 90% by 70; a large prostate compresses the urethra.</p></div>
+
+      <div class="card"><h3>Female tract &amp; follicle development <span class="chip r2">Repro 2 · LO2a, LO2b</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Part</th><th>Function</th></tr>
+        <tr><td><b>Ovary</b></td><td>Produces ova and the female hormones, estrogen and progesterone</td></tr>
+        <tr><td><b>Fallopian tube</b></td><td><b>Site of fertilization</b> (in the ampulla); catches the egg and transports it by <b>cilia and smooth muscle</b></td></tr>
+        <tr><td><b>Uterus</b></td><td><b>Site of implantation</b>; the endometrium is rich in blood vessels and becomes the <b>maternal portion of the placenta</b></td></tr>
+        <tr><td><b>Cervix</b></td><td>Connects uterus to vagina; produces mucus for sperm movement</td></tr>
+        <tr><td><b>Vagina</b></td><td>Entry of sperm, exit of the baby</td></tr>
+      </table></div>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Follicle stage</th><th>Follicular cells</th><th>The oocyte inside</th></tr>
+        <tr><td><b>Primordial</b></td><td>One layer of flattened cells</td><td>Primary oocyte, <b>prophase I</b> (for ~13–50 years)</td></tr>
+        <tr><td><b>Primary</b></td><td><b>Cuboidal granulosa</b>; zona pellucida forms</td><td>Primary oocyte, prophase I</td></tr>
+        <tr><td><b>Secondary / antral</b></td><td>Granulosa and theca proliferate; antrum</td><td>Primary oocyte, prophase I</td></tr>
+        <tr><td><b>Mature (Graafian)</b></td><td>Preovulatory</td><td><b>LH surge → meiosis I completes</b> → secondary oocyte + first polar body</td></tr>
+        <tr><td><b>Ovulation ~day 14</b></td><td>Follicle ruptures</td><td>Secondary oocyte, arrested in <b>metaphase II</b></td></tr>
+        <tr><td><b>Fertilization</b></td><td>In the fallopian tube</td><td>Meiosis II completes → ovum (n, 23) + second polar body → <b>zygote (2n, 46)</b></td></tr>
+      </table></div><p class="note">A cohort of ~10–20 antral follicles is recruited each cycle; the <b>dominant follicle is selected around days 5–7</b> and the rest undergo atresia. Early growing follicle → Graafian takes ~<b>70–85 days</b>.</p></div>
+
+      <div class="card"><h3>Attrition of oocytes &amp; ovarian steroids <span class="chip r2">Repro 2 · LO2c, LO2d</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Time point</th><th>Germ cells / oocytes</th></tr>
+        <tr><td>20–24 wGA</td><td><b>~6–7 million</b>, most lost to atresia over the next 2 months</td></tr>
+        <tr><td>Birth</td><td><b>1–2 million</b> primary oocytes; essentially no new ones form after this</td></tr>
+        <tr><td>Puberty</td><td><b>300,000–400,000</b></td></tr>
+        <tr><td>Reproductive lifetime</td><td>Only <b>~400–500</b> secondary oocytes ovulated; the rest undergo atresia</td></tr>
+        <tr><td>Menopause</td><td>Reserve nearly depleted</td></tr>
+      </table></div><p class="note"><b>The contrast:</b> males produce new spermatogonia continuously from spermatogonial stem cells after puberty; females form no new oogonia after birth.</p>
+      <div class="tablewrap" style="margin-top:10px"><table class="sheet">
+        <tr><th>Structure</th><th>Makes mainly</th></tr>
+        <tr><td>Primary follicle</td><td>Minimal estrogen</td></tr>
+        <tr><td>Secondary and mature Graafian follicle</td><td><b>Estrogen</b></td></tr>
+        <tr><td><b>Corpus luteum</b></td><td><b>Progesterone</b>, some estrogen. Supports implantation and the endometrium until the <b>placenta takes over at ~8–12 weeks</b>; without pregnancy it regresses over the ~14-day luteal phase into the <b>corpus albicans</b></td></tr>
+      </table></div><p class="note"><b>Synthesis:</b> LH → theca cells (cholesterol desmolase) → androstenedione and testosterone. FSH → granulosa aromatase → estrogens, mainly estradiol. Androstenedione diffuses to the granulosa cell, where 17β-HSD and aromatase complete the job.</p></div>
+
+      <h3 class="sumhead" style="grid-column:1/-1">Repro 3 · Disorders of sexual development</h3>
+
+      <div class="card"><h3>When the gonad does not match the karyotype <span class="chip r3">Repro 3 · LO1</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>46,XX male</th><th>Swyer syndrome (46,XY female)</th></tr>
+        <tr><td><b>Cause</b></td><td>Abnormal crossing-over between Xp and Yp in paternal meiosis translocates <b>SRY onto the X</b> (SRY-positive ~80%)</td><td><b>Mutation or deletion of SRY</b> (~20%) or of other genes; gonads form <b>streak</b> tissue</td></tr>
+        <tr><td><b>Gonad</b></td><td>Small, firm, atrophic testes</td><td>Streak gonads, non-functional fibrous tissue</td></tr>
+        <tr><td><b>Müllerian structures</b></td><td><b>Absent</b> — Sertoli cells made AMH</td><td><b>Present</b> (uterus, tubes, upper vagina) — no AMH</td></tr>
+        <tr><td><b>External genitalia</b></td><td>Male</td><td>Female — no Leydig cells, so insufficient testosterone</td></tr>
+        <tr><td><b>Hormones</b></td><td>Low testosterone, high FSH and LH</td><td>Low estrogen, high FSH and LH</td></tr>
+        <tr><td><b>Presentation</b></td><td>Adolescence or adulthood: azoospermia, infertility, gynecomastia</td><td>Primary amenorrhea, absent or delayed puberty, infertility; normal intelligence. <b>Pregnancy possible with donor oocytes</b></td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Sex chromosome number disorders <span class="chip r3">Repro 3 · LO2</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th></th><th>47,XYY (Jacobs)</th><th>47,XXY (Klinefelter)</th><th>45,X (Turner)</th></tr>
+        <tr><td><b>Origin</b></td><td>Paternal nondisjunction in <b>meiosis II</b> (YY sperm) or postzygotic mitotic nondisjunction</td><td>Paternal nondisjunction in meiosis I (XY sperm) or maternal in meiosis I or II (XX egg)</td><td>Complete or partial absence of one X</td></tr>
+        <tr><td><b>Frequency</b></td><td>1 per 1,000 male births</td><td>1–2.5 per 1,000 male births; most common sex chromosome disorder with primary testicular failure</td><td>1 in 2,000–2,500 live female births</td></tr>
+        <tr><td><b>Gonad</b></td><td>Normal</td><td><b>Hyalinization and fibrosis of seminiferous tubules</b></td><td>Gonadal dysgenesis → <b>streak ovaries</b></td></tr>
+        <tr><td><b>Hormones</b></td><td><b>Normal testosterone</b></td><td>↓ testosterone, ↓ inhibin B, ↑ FSH, ↑ LH</td><td>↓ estrogen, ↑ FSH, ↑ LH</td></tr>
+        <tr><td><b>Features</b></td><td>Tall, severe acne; ADHD and learning or behavioral difficulties</td><td>Tall with long extremities (no testosterone to close epiphyses), small firm testes, gynecomastia, female hair distribution, reduced muscle mass</td><td>Short stature, short webbed neck, low-set ears and hairline, cubitus valgus, shield chest with widely spaced nipples; normal intelligence in most</td></tr>
+        <tr><td><b>Fertility</b></td><td><b>Unaffected</b></td><td>Infertile</td><td>Amenorrhea, infertile</td></tr>
+        <tr><td><b>Also screen for</b></td><td>—</td><td>—</td><td><b>Bicuspid aortic valve</b> (normal is tricuspid), <b>coarctation of the aorta</b>, <b>horseshoe kidney</b></td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Kallmann syndrome <span class="chip r3">Repro 3 · LO3</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Point</th><th>Detail</th></tr>
+        <tr><td><b>Mechanism</b></td><td>GnRH-producing cells start in the <b>olfactory placode</b> and migrate to the hypothalamus at <b>6–8 wGA</b> along the olfactory tract. With abnormal olfactory bulb development they never arrive</td></tr>
+        <tr><td><b>Result</b></td><td>Congenital <b>hypogonadotropic</b> hypogonadism with <b>anosmia or hyposmia</b>: ↓GnRH → ↓FSH, ↓LH → ↓testosterone and spermatogenesis in males, ↓estrogen with impaired follicular maturation and ovulation in females</td></tr>
+        <tr><td><b>Presentation</b></td><td>Failure to start or complete puberty, poorly defined secondary sexual characteristics, small testes, primary amenorrhea and poor breast development, infertility. Affects both 46,XY and 46,XX</td></tr>
+      </table></div><p class="note">The low LH and FSH also <b>impair testicular descent</b>, which is why Kallmann syndrome is among the conditions associated with cryptorchidism.</p></div>
+
+      <div class="card"><h3>Congenital defects in sex hormone production <span class="chip r3">Repro 3 · LO4</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Disorder</th><th>Defect</th><th>Key findings</th></tr>
+        <tr><td><b>CAH — 21-hydroxylase</b></td><td rowspan="3">↓ cortisol → ↑ ACTH → adrenal hyperplasia</td><td><b>21 = low BP + high androgens.</b> Salt wasting in the severe form: ↓aldosterone, Na⁺ loss, hypovolemia, hypotension. <b>↑17-OHP</b> is characteristic. 46,XX fetuses have ovaries, uterus and tubes but ambiguous external genitalia and clitoromegaly; hirsutism later</td></tr>
+        <tr><td><b>CAH — 11β-hydroxylase</b></td><td><b>11 = high BP + high androgens</b>, from the mineralocorticoid activity of <b>DOC</b></td></tr>
+        <tr><td><b>CAH — 17α-hydroxylase</b></td><td><b>17 = high BP + low androgens.</b> ↑DOC and corticosterone; low renin and therefore low aldosterone; ↑CRH and ACTH</td></tr>
+        <tr><td><b>Androgen insensitivity (CAIS)</b></td><td>Androgen <b>receptor</b> gene mutation</td><td>46,XY, female appearance. Normal or high testosterone with <b>↑LH</b> (no feedback at the receptor). Uterus and tubes <b>absent</b> (AMH works); short blind-ending vagina; sparse pubic and axillary hair; primary amenorrhea; undescended testes. <b>Breasts develop</b> — adipose aromatase makes estradiol from testosterone</td></tr>
+        <tr><td><b>5α-reductase deficiency</b></td><td><b>SRD5A2</b> mutation, autosomal recessive</td><td>46,XY. Normal or ↑ testosterone, ↓DHT, <b>↑T:DHT ratio</b>. Male internal genitalia; female-appearing external genitalia at birth. <b>At puberty</b> rising testosterone brings voice deepening, muscle mass, phallic growth and testicular descent; fertility reduced or absent</td></tr>
+        <tr><td><b>Aromatase deficiency</b></td><td><b>CYP19A1</b> mutation, autosomal recessive</td><td>↓estrogen in both sexes. Shared: <b>tall stature from delayed epiphyseal closure</b>, delayed bone maturation, low bone density, insulin resistance → possible type 2 diabetes, hepatic steatosis. Female: ambiguous genitalia at birth, primary amenorrhea, no breast development, acne, hirsutism, ovarian cysts. Male: abnormal sperm production; virilization usually normal</td></tr>
+      </table></div></div>
+
+      <div class="card"><h3>Cryptorchidism <span class="chip r3">Repro 3 · LO5</span></h3><div class="tablewrap"><table class="sheet">
+        <tr><th>Point</th><th>Detail</th></tr>
+        <tr><td><b>Definition</b></td><td>Crypt (hidden) + orchis (testicle): failure of one or both testes to descend. Found anywhere along the normal path — abdomen, inguinal canal, prescrotal</td></tr>
+        <tr><td><b>Descent</b></td><td>Testes develop near the kidneys at ~7 weeks and pass through the inguinal canal. May descend spontaneously in the <b>first 3 months</b>; descent after <b>6 months is unlikely</b></td></tr>
+        <tr><td><b>Treatment</b></td><td>Still undescended at 6 months → <b>orchiopexy</b>, generally at 6–18 months, <b>ideally by 12 months</b></td></tr>
+        <tr><td><b>Hormones</b></td><td>Low sperm count, <b>low inhibin</b>, <b>high FSH</b> — the testis sits at the higher temperature inside the body</td></tr>
+        <tr><td><b>Complications</b></td><td>Testicular cancer and germ cell tumors; infertility, especially bilateral; torsion and associated inguinal hernia. <b>Orchiopexy reduces some risks but does not eliminate the cancer risk</b></td></tr>
+        <tr><td><b>Associations</b></td><td>Prematurity; <b>Kallmann syndrome</b> (low LH/FSH impair descent); <b>CAIS</b> (female external phenotype); cystic fibrosis reported</td></tr>
+      </table></div></div>
+
+
+    </div>
+  </section>
+</main>
+<footer>Built for MBS-5160 exam prep from Dr. Park's lecture slides. Answers and flags are saved only in this browser.</footer>
+
+<script src="js/core.js"></script>
+<script src="js/lec-endo1.js"></script>
+<script src="js/lec-endo2.js"></script>
+<script src="js/lec-endo3.js"></script>
+<script src="js/lec-endo4.js"></script>
+<script src="js/lec-repro1.js"></script>
+<script src="js/lec-repro2.js"></script>
+<script src="js/lec-repro3.js"></script>
+<script src="js/lec-endo1b.js"></script>
+<script src="js/lec-endo2b.js"></script>
+<script src="js/lec-endo3b.js"></script>
+<script src="js/lec-endo4b.js"></script>
+<script src="js/lec-repro1b.js"></script>
+<script src="js/lec-repro2b.js"></script>
+<script src="js/lec-repro3b.js"></script>
+<script src="js/lec-tbl8.js"></script>
+<script src="js/lec-tbl9.js"></script>
+<script src="js/lec-tbl10.js"></script>
+<script src="js/lab-pituitary.js"></script>
+<script src="js/lab-thyroid.js"></script>
+<script src="js/lab-adrenal.js"></script>
+<script src="js/lab-pancreas.js"></script>
+<script src="js/lab-sexdev.js"></script>
+<script src="js/lab-cycle.js"></script>
+<script src="js/sort.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
