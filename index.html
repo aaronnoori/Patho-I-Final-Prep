@@ -144,7 +144,11 @@
   <section class="view" id="view-hormone-sort">
     <div class="eyebrow">Mix &amp; match</div>
     <h2 class="title">Hormone Sort</h2>
-    <p class="lede">Click a hormone on the left, then its category on the right. Several hormones can share a category. Wrong pairs flash red and count as a miss.</p>
+    <p class="lede">Rebuild the five hypothalamic–pituitary axes from a tile bank, or sort hormones by category.</p>
+    <div class="subnav"><button data-model="axis-builder" class="on">Axis builder</button><button data-model="sort-drill">Hormone sort</button></div>
+    <div class="model on" id="m-axis-builder"><div id="axRoot"></div></div>
+    <div class="model" id="m-sort-drill">
+    <p class="note" style="margin:0 0 12px">Click a hormone on the left, then its category on the right. Several hormones can share a category. Wrong pairs flash red and count as a miss.</p>
     <div class="card" style="margin-bottom:16px">
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
         <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
@@ -159,6 +163,7 @@
     <div class="matchgrid"><div id="sLeft" class="mcol"></div><div id="sRight" class="mcol"></div></div>
     <div id="sDone" class="callout" style="display:none;margin-top:14px"></div>
     <details class="card" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700">Reference: all hormones (hidden so it doesn't give answers away; click to open)</summary><div class="tablewrap" style="margin-top:10px"><table class="sheet" id="sTable"></table></div></details>
+    </div>
   </section>
 
   <!-- ================= SUMMARY ================= -->
@@ -690,6 +695,7 @@
 <script src="js/anim-beta.js"></script>
 <script src="js/anim-hpa.js"></script>
 <script src="js/sort.js"></script>
+<script src="js/axis-builder.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/app.js"></script>
 </body>
