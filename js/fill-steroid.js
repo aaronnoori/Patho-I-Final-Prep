@@ -115,8 +115,10 @@ const SteroidFill = (() => {
     return { lead, m, words, letters };
   }
 
-  const norm = s => String(s).toLowerCase()
-    .replace(/α/g, "a").replace(/β/g, "b")
+  // Greek and plain-text spellings grade the same: α = alpha = a, β = beta = b
+  // (NFKC folds math-italic 𝛼/𝛽; ß and Latin ɑ are common keyboard stand-ins; a stray "\a"/"\b" loses its backslash below)
+  const norm = s => String(s).normalize("NFKC").toLowerCase()
+    .replace(/[αɑ]/g, "a").replace(/[βß]/g, "b")
     .replace(/alpha/g, "a").replace(/beta/g, "b")
     .replace(/\(.*?\)/g, m => /\((doc|dhea)\)/.test(m) ? "" : m) // "(DOC)" optional
     .replace(/[^a-z0-9]/g, "");
@@ -215,12 +217,12 @@ const SteroidFill = (() => {
         <div class="fx-score" id="fxScore">${score()}</div>
         ${st.bank && st.ans === "type" ? `<div class="fx-bank" id="fxBankList"><span class="note">Click a term to drop it into the blank you last clicked.</span>${bankItems.map(t => `<button class="fx-chip" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
       </div>
-      ${st.ans === "drag" ? `<div class="fx-dbank" id="fxDBank"></div>` : ""}
+      ${st.ans === "drag" ? `<div class="fx-dbank" id="fxDBank"></div>` : `<div class="fx-ins" id="fxIns" role="toolbar" aria-label="Insert Greek letter"><span class="fx-ins-l">Insert:</span>${GREEK.map(([ch, nm, k]) => `<button type="button" class="fx-gk" data-ch="${ch}" title="Insert ${nm} at the cursor (or type \\${k})" aria-label="Insert ${nm}">${ch}</button>`).join("")}<span class="fx-ins-tip">or type \\a · \\b</span></div>`}
       <div class="card fx-wrap"><div class="fx-grid">${ITEMS.map(cell).join("")}</div></div>
       <p class="note">Enzymes that act on more than one branch (17α-hydroxylase, 17,20 lyase, 3β-HSD, 21-hydroxylase and 11β-hydroxylase) appear once per arrow, and each copy is its own blank. The two unlabelled arrows in the androgen column (androstenedione → testosterone → estradiol) are left as they appear on the slide.</p>`;
     wire(root);
     markBank();
-    if (st.ans === "drag") { drawDBank(); wireDrag(root); }
+    if (st.ans === "drag") { drawDBank(); wireDrag(root); } else wireGreek(root);
     fitBoxes(root);
     root.querySelector(".fx-wrap").addEventListener("scroll", closeHint, { passive: true });
     if (keep) showHint(keep);
@@ -308,6 +310,43 @@ const SteroidFill = (() => {
     // keep the bank visible under the sticky header while scrolling the chart
     const hd = document.querySelector("header.top"); const b = $("fxDBank");
     if (hd && b) b.style.top = (hd.offsetHeight + 6) + "px";
+  }
+
+  // ---- Greek-letter insertion (Typing mode) ----
+  const GREEK = [["α", "alpha", "a"], ["β", "beta", "b"]];
+  // The blank that receives a letter: the last-focused one (survives re-renders by id), else the first open blank
+  function greekTarget() {
+    const all = inputs(), open = i => !i.readOnly && st.state[i.dataset.id] !== "rev";
+    const t = all.find(i => i.dataset.id === st.lastId);
+    return t && open(t) ? t : all.find(i => open(i) && st.state[i.dataset.id] !== "ok" && !i.value) || all.find(i => open(i) && st.state[i.dataset.id] !== "ok");
+  }
+  function insertGreek(ch) {
+    const inp = greekTarget(); if (!inp) return;
+    // Use the caret only if this is the very element the user was in; a re-rendered or fallback blank gets the letter at the end
+    const live = inp === st.last && inp.selectionStart != null, n = inp.value.length;
+    const s = live ? inp.selectionStart : n, e = live ? inp.selectionEnd : n;
+    if (document.activeElement !== inp) inp.focus({ preventScroll: true });
+    inp.setRangeText(ch, s, e, "end");                         // replaces any selection; caret lands after the letter
+    inp.dispatchEvent(new Event("input", { bubbles: true })); // live grading / hint-close / word bank update as if typed
+  }
+  // "\a" → α, "\b" → β as you type (or paste); only a backslash triggers it, so normal typing is untouched
+  function greekShortcut(inp) {
+    const v = inp.value; if (!/\\[ab]/i.test(v)) return;
+    const c = inp.selectionStart != null ? inp.selectionStart : v.length;
+    const sub = x => x.replace(/\\a/gi, "α").replace(/\\b/gi, "β");
+    const pre = sub(v.slice(0, c));
+    inp.value = pre + sub(v.slice(c)); inp.setSelectionRange(pre.length, pre.length);
+  }
+  function wireGreek(root) {
+    const bar = $("fxIns"); if (!bar) return;
+    bar.querySelectorAll(".fx-gk").forEach(b => {
+      // keep focus (and the caret) in the blank
+      b.addEventListener("pointerdown", e => e.preventDefault());
+      b.addEventListener("mousedown", e => e.preventDefault());
+      b.addEventListener("click", e => { e.preventDefault(); insertGreek(b.dataset.ch); });
+    });
+    const hd = document.querySelector("header.top");
+    if (hd) bar.style.top = (hd.offsetHeight + 6) + "px";
   }
 
   // Refine each blank's width to the measured width of its answer in the box's own font
@@ -409,8 +448,8 @@ const SteroidFill = (() => {
       const all = inputs(); const nx = all.slice(all.indexOf(t) + 1).find(i => !i.value); if (nx) { nx.focus(); st.last = nx; }
     });
     inputs().forEach((inp, k, all) => {
-      inp.addEventListener("focus", () => { st.last = inp; });
-      inp.addEventListener("input", () => { if (pop && pop.id === inp.dataset.id && exact(inp.dataset.id, inp.value)) closeHint(); st.vals[inp.dataset.id] = inp.value; if (st.state[inp.dataset.id] && st.state[inp.dataset.id] !== "rev") { setState(inp, ""); upd(); } });
+      inp.addEventListener("focus", () => { st.last = inp; st.lastId = inp.dataset.id; });
+      inp.addEventListener("input", () => { if (!inp.readOnly) greekShortcut(inp); if (pop && pop.id === inp.dataset.id && exact(inp.dataset.id, inp.value)) closeHint(); st.vals[inp.dataset.id] = inp.value; if (st.state[inp.dataset.id] && st.state[inp.dataset.id] !== "rev") { setState(inp, ""); upd(); } });
       inp.addEventListener("keydown", e => {
         if (e.key !== "Enter") return;
         e.preventDefault(); check(inp); upd();

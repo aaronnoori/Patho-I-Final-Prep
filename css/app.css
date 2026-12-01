@@ -701,6 +701,16 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px 0 40px}
 .fx-pans{font-weight:800;color:var(--warn);font-size:.95rem}
 .fx-pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;color:var(--muted);font-size:.74rem}
 .fx-pfoot .btn{padding:3px 10px;font-size:.76rem}
+/* fill-in: Greek-letter insert bar (α / β), sticky beside the chart while scrolling */
+.fx-ins{position:sticky;top:96px;z-index:6;display:flex;align-items:center;gap:6px;width:fit-content;margin:0 0 10px auto;padding:5px 6px 5px 12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.fx-ins .fx-ins-l{font-size:.78rem;color:var(--muted);font-weight:600}
+.fx-ins .fx-ins-tip{font-size:.72rem;color:var(--muted);margin:0 6px 0 2px}
+.fx-gk{min-width:34px;height:30px;padding:0 8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;font:600 1.02rem/1 inherit;cursor:pointer;touch-action:manipulation;user-select:none}
+.fx-gk:hover{border-color:var(--accent);color:var(--accent)}
+.fx-gk:active{background:color-mix(in srgb,var(--accent) 18%,var(--panel2))}
+.fx-gk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:520px){.fx-ins .fx-ins-tip{display:none}}
+
 /* ===== Summary: master pathology & DSD matrix (.mx-*) ===== */
 .mx-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 6px}
 .mx-q{flex:1 1 220px;min-width:180px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--ink);font:inherit;font-size:.88rem}
