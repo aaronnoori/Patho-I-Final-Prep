@@ -22,6 +22,8 @@ const BodyOrgans = (() => {
     hpth: [["p", "Primary", "Primary HyperPTH"], ["s", "Secondary (CKD)", "Secondary HyperPTH (CKD)"], ["hypo", "HypoPTH", "Hypoparathyroidism"],
       ["rick", "Rickets / osteomalacia", "Rickets / osteomalacia"]],
     addison: [["add", "Addison's", "Addison's disease"], ["conn", "Conn's", "Conn's syndrome"]],
+    cushing: [["pit", "Cushing's Disease (Pituitary)", "Cushing's disease (pituitary)"], ["adr", "Adrenal Adenoma (Primary)", "Adrenal adenoma (primary)"],
+      ["ect", "Ectopic ACTH (Lung)", "Ectopic ACTH (small-cell lung)"], ["exo", "Exogenous Steroids", "Exogenous glucocorticoids"]],
     dm: [["t1", "Type 1", "Type 1 diabetes"], ["t2", "Type 2", "Type 2 diabetes"]]
   };
   // whole-figure stature change [scaleX, scaleY] about the feet (callout targets follow it)
@@ -38,9 +40,9 @@ const BodyOrgans = (() => {
     hashi: { lec: ["n2", "Endo 2 · LO3–4"], shift: "↓T₄/T₃ · ↑TSH · anti-TPO",
       why: "Autoimmune destruction lowers T₄/T₃; with feedback lost, TSH rises and its trophic effect enlarges the gland.",
       clues: ["Non-tender goiter", "Cold intolerance, weight gain", "↓HR, ↓cardiac output", "Myxedema facies"] },
-    cushing: { lec: ["n3", "Endo 3 · LO4"], shift: "↑Cortisol · ACTH ↑ (pituitary/ectopic) or ↓ (adrenal/exogenous)",
-      why: "Cortisol is catabolic in muscle and bone and moves fat centrally, so the limbs thin while face, neck and trunk fill out.",
-      clues: ["Moon face, buffalo hump", "Purple striae", "Hyperglycemia, HTN", "Osteoporosis"] },
+    cushing: { lec: ["n3", "Endo 3 · LO4"], shift: "↓CRH · ↑ACTH · ↑Cortisol · High-Dose (8 mg) DXM: Suppresses cortisol",
+      why: "An ACTH-secreting pituitary adenoma drives bilateral adrenal hyperplasia and excess cortisol, but retains partial negative feedback to high-dose dexamethasone.",
+      clues: ["Most common endogenous cause", "Bilateral hyperplasia", "Suppresses on 8 mg DXM"] },
     addison: { lec: ["n3", "Endo 3 · LO4"], shift: "↓Cortisol · ↓Aldosterone · ↑ACTH (↑MSH)",
       why: "With the cortex destroyed, cortisol feedback is lost; excess POMC yields ACTH and MSH, which darken skin and mucosa.",
       clues: ["Hyperpigmentation", "Hypotension", "↑K⁺, metabolic acidosis", "Hypoglycemia, weight loss"] },
@@ -93,6 +95,15 @@ const BodyOrgans = (() => {
     "hpth:rick": { lec: ["n4", "Endo 4 · LO1d"], shift: "↓Vit D → ↓Ca²⁺ · ↓PO₄³⁻ · ↑PTH (2°)",
       why: "Too little Ca²⁺ and phosphate to mineralize new osteoid, so bone stays soft and bends — normal bone mass, unlike porous osteoporosis.",
       clues: ["Child: rickets, bowed legs", "Adult: osteomalacia", "Soft bone, bone pain", "vs osteoporosis: porous"] },
+    "cushing:adr": { lec: ["n3", "Endo 3 · LO4"], shift: "↓CRH · ↓ACTH · ↑Cortisol · High-Dose (8 mg) DXM: No suppression",
+      why: "An autonomous zona fasciculata tumor secretes cortisol independently, shutting off pituitary ACTH and causing atrophy of the healthy contralateral gland.",
+      clues: ["ACTH-independent", "Unilateral adrenal mass", "Contralateral atrophy"] },
+    "cushing:ect": { lec: ["n3", "Endo 3 · LO4"], shift: "↓CRH · ↑↑ACTH · ↑Cortisol · High-Dose (8 mg) DXM: No suppression",
+      why: "A non-pituitary tumor (classically small-cell lung carcinoma) secretes massive unregulated ACTH that ignores dexamethasone feedback.",
+      clues: ["Small-cell lung cancer", "Rapid onset", "Hyperpigmentation & hypokalemia"] },
+    "cushing:exo": { lec: ["n3", "Endo 3 · LO4"], shift: "↓CRH · ↓ACTH · ↓Endogenous Cortisol (mimics tertiary on labs)",
+      why: "Chronic high-dose glucocorticoids (e.g., prednisone) produce full Cushingoid features while suppressing the entire HPA axis and shrinking both adrenals.",
+      clues: ["Most common cause overall", "Bilateral adrenal atrophy", "Must taper slowly to avoid adrenal crisis"] },
     "addison:conn": { lec: ["n3", "Endo 3 · LO4"], shift: "↑Aldo · ↓Renin · ↓K⁺ · ↑BP",
       why: "An autonomous zona glomerulosa adenoma drives collecting-duct ENaC and the Na⁺/K⁺ pump, retaining Na⁺ and water and wasting K⁺; high pressure shuts off renin.",
       clues: ["Hypertension", "Hypokalemia", "Metabolic alkalosis", "Low renin"] }
@@ -474,6 +485,58 @@ const BodyOrgans = (() => {
       ${FX(324, 212, "↑ENaC → ↑Na⁺ in · ↑K⁺ out")}${HX(324, 232, "↑Aldo · ↓Renin · ↓K⁺ · ↑BP")}`;
   }
 
+  // Cushing's: source → adrenal strip under the profile/bone (y 250–344). v = pit | adr | ect | exo
+  function CUSH_SRC(v) {
+    const P = (n, p) => `class="bo-m" data-n="${n}" data-p="${p}"`;
+    const pulse = (cx, cy, r, col, dur) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="2">
+        <animate attributeName="r" values="${r};${r * 2.4}" dur="${dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="${dur}s" repeatCount="indefinite"/></circle>`;
+    const PIT = "M62 300 C110 320 180 318 222 304", ECT = "M146 292 C176 292 200 296 222 302", OUT = "M344 298 L412 298";
+    const adrD = "M-30 0 C-22 -16 -10 -32 0 -40 C10 -32 22 -16 30 0 C18 6 -18 6 -30 0 Z";
+    // adrenal on top of a small kidney; scale/opacity in the pathology state
+    const gland = (cx, sc, op, tumor) => {
+      const d = adrD.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => `${f1(+a * .72 + cx)} ${f1(+b * .72 + 306)}`);
+      return `${ORG(beanD(cx, 322, 17, 14, cx < 290 ? 1 : -1), "bo-kidF")}
+      <g class="bo-m" ${VB(cx, 306)} data-n="transform:scale(1);opacity:1" data-p="transform:scale(${sc});opacity:${op}">
+        <path d="${d}" class="bo-ol" style="fill:color-mix(in srgb,var(--apc) 80%,var(--panel2))"/>${SH(d)}</g>
+      ${tumor ? `<g ${P("opacity:0", "opacity:1")}>${pulse(cx, 296, 7, "var(--warn)", 1.3)}${ORG(ellD(cx, 296, 8, 7), "", 'style="fill:color-mix(in srgb,var(--warn) 80%,var(--bad))"', "boHot")}</g>` : ""}`;
+    };
+    const A = { pit: [1.32, 1, 1.32, 1], adr: [1, 1, .6, .5], ect: [1.4, 1, 1.4, 1], exo: [.6, .5, .6, .5] }[v];
+    const cap = { pit: "Bilateral hyperplasia", adr: "Tumor · contralateral atrophy", ect: "Bilateral hyperplasia", exo: "Bilateral atrophy" }[v];
+    const lung = `<path d="M122 266 L122 280 M122 280 L112 288 M122 280 L132 288" class="bo-lmln" style="stroke-width:2"/>
+      <path d="M110 276 C98 280 96 300 100 310 C104 316 114 314 116 306 L116 286 Z" class="bo-ol" style="fill:color-mix(in srgb,var(--bad) 22%,var(--panel2))"/>
+      <path d="M134 276 C146 280 148 300 144 310 C140 316 130 314 128 306 L128 286 Z" class="bo-ol" style="fill:color-mix(in srgb,var(--bad) 22%,var(--panel2))"/>
+      ${pulse(138, 294, 5, "var(--bad)", 1)}${ORG(ellD(138, 294, 5.5, 5), "", 'style="fill:color-mix(in srgb,var(--bad) 85%,#3a1010)"', "boHot")}`;
+    const pill = `<g transform="rotate(-30 122 292)"><rect x="104" y="284" width="36" height="16" rx="8" class="bo-ol" style="fill:var(--panel2)"/>
+      <path d="M122 284 L112 284 A8 8 0 0 0 112 300 L122 300 Z" style="fill:color-mix(in srgb,var(--warn) 85%,var(--panel2))"/>
+      <rect x="104" y="284" width="36" height="16" rx="8" fill="none" class="bo-lmln"/></g>`;
+    return `<line x1="10" y1="246" x2="410" y2="246" class="bo-div"/>
+      <path d="M44 262 L44 282" class="bo-stalk"/>
+      <g class="bo-m" ${VB(44, 292)} data-n="transform:scale(1);opacity:1" data-p="${v === "pit" ? "transform:scale(1.08);opacity:1" : "transform:scale(.8);opacity:.45"}">
+        ${ORG(ellD(44, 292, 18, 12), "", 'style="fill:color-mix(in srgb,var(--e) 80%,#7a3a6a)"')}</g>
+      ${v === "pit" ? `<g ${P("opacity:0", "opacity:1")}>${pulse(48, 293, 6, "var(--bad)", 1.4)}${ORG(ellD(48, 293, 7, 6), "", 'style="fill:color-mix(in srgb,var(--bad) 70%,var(--e))"', "boHot")}</g>` : ""}
+      ${LB(44, 334, "Pituitary", "middle", null)}
+      <path d="${PIT}" fill="none" stroke="var(--e)" stroke-width="2" ${P("opacity:.8;stroke-dasharray:none", v === "pit" ? "opacity:1;stroke-dasharray:none" : "opacity:.35;stroke-dasharray:4 4")} marker-end="url(#boArI)"/>
+      ${dots(PIT, 3, "var(--e)", 2.4, 1, 0)}${v === "pit" ? dots(PIT, 6, "var(--e)", 1.4, 0, 1) : ""}
+      <g ${P("opacity:1", "opacity:0")}>${T(150, 330, "ACTH")}</g>
+      ${v === "ect" ? `<g ${P("opacity:0", "opacity:1")}>${lung}
+        <path d="${ECT}" fill="none" stroke="var(--bad)" stroke-width="2.4" marker-end="url(#boArI)"/></g>
+        ${dots(ECT, 8, "var(--bad)", .9, 0, 1)}
+        ${FX(122, 324, "Small-cell|lung tumor")}
+        <g class="bo-fx bo-m" data-n="opacity:0" data-p="opacity:1"><rect x="72" y="252" width="108" height="17" rx="8.5" style="fill:color-mix(in srgb,#7a4a2e 22%,var(--panel2));stroke:#7a4a2e;stroke-opacity:.6"/>
+          <circle cx="83" cy="260.5" r="4.5" fill="#7a4a2e"/><text x="92" y="265" text-anchor="start" style="font-size:10.5px">Hyperpigmentation</text></g>
+        ${HX(184, 286, "↑↑ACTH")}` : ""}
+      ${v === "exo" ? `<g ${P("opacity:0", "opacity:1")}>${pill}
+        <path d="M112 276 C100 256 70 254 58 276" fill="none" stroke="var(--bad)" stroke-width="2.2"/><path d="M52 272 L64 280" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"/></g>
+        ${FX(122, 324, "Prednisone|(exogenous)")}${HX(96, 258, "↓CRH · ↓ACTH")}` : ""}
+      ${v === "pit" ? HX(150, 330, "↑ACTH") : v === "adr" ? HX(150, 330, "↓ACTH") : ""}
+      ${gland(250, A[0], A[1], v === "adr")}${gland(318, A[2], A[3], false)}
+      <path d="${OUT}" fill="none" stroke="var(--apc)" stroke-width="2" ${P("opacity:.7", v === "exo" ? "opacity:.25" : "opacity:1")} marker-end="url(#boArI)"/>
+      ${dots(OUT, 2, "var(--apc)", 2, 1, 0)}${v !== "exo" ? dots(OUT, 5, "var(--apc)", 1.1, 0, 1) : ""}
+      <g ${P("opacity:1", "opacity:0")}>${T(380, 288, "Cortisol")}</g>
+      ${(v === "exo" ? HX(416, 278, "↓Endogenous|cortisol", "end") : HX(416, 288, "↑Cortisol", "end"))}
+      ${FX(284, 259, cap)}`;
+  }
+
   // ---------- Insets (viewBox 0 0 420 240). data-n / data-p = style for Normal / Pathology ----------
   const INSET = {
     normal: { title: "Zoom", svg: () => `${T(210, 112, "Pick a condition, or click a glowing organ on the body.", "bo-t")}${T(210, 134, "The close-up of the affected organ appears here.", "bo-t")}` },
@@ -529,7 +592,7 @@ const BodyOrgans = (() => {
       ${heartBig(344, 126, 1.65, "animation-duration:.9s;fill:var(--bad)", "animation-duration:1.9s;fill:color-mix(in srgb,var(--bad) 50%,var(--accent))")}
       ${FX(346, 218, "↓HR · ↓CO")}${FX(346, 234, "Cold intolerance")}` },
 
-    cushing: { title: "Zoom · body profile + trabecular bone", svg: () => {
+    cushing: { vb: "0 0 420 344", title: "Zoom · body profile + trabecular bone · source → adrenals", svg: v => {
       const HEADF = "M118 18 C140 18 156 32 157 52 C158 58 160 62 162 66 C163 70 168 78 170 84 C168 87 164 88 161 88 C162 91 163 93 161 95 C162 97 162 99 159 100";
       const BACK = "L100 240 C96 226 96 212 98 200";
       const N = `${HEADF} C160 104 159 108 154 110 C148 112 142 112 138 114 C138 120 139 126 142 132 C150 138 160 144 164 156 C168 172 166 186 160 194 C160 204 161 214 162 222 C163 230 160 236 156 240 ${BACK} C100 180 96 160 94 146 C92 134 96 124 104 116 C104 106 100 96 96 84 C90 62 92 40 100 28 C106 21 112 18 118 18 Z`;
@@ -550,7 +613,8 @@ const BodyOrgans = (() => {
       ${T(332, 18, "Trabecular bone (vertebra)")}
       ${honey(258, 28, 148, 144, 11, 3.4, 1.4, .3, 7)}
       ${FXL(258, 196, "Thin cortex", "start", 262, 172)}${FXL(408, 196, "Wide porous|gaps", "end", 352, 110)}
-      ${HX(332, 234, "↑Cortisol → bone loss")}`; } },
+      ${HX(332, 234, "↑Cortisol → bone loss")}
+      ${CUSH_SRC(v || "pit")}`; } },
     addison: { title: v => v === "conn" ? "Zoom · adrenal cortex · collecting duct principal cell" : "Zoom · kidney + adrenal · cortex cross-section",
       svg: v => v === "conn" ? CONN() : `${DEFS()}
       <path d="M22 28 L60 66" class="bo-arwin flow" stroke="var(--apc)" stroke-width="3"/>
@@ -888,6 +952,7 @@ const BodyOrgans = (() => {
   function buildInset() {
     const def = INSET[st.cond], v = vOf(st.cond);
     root.querySelector("#boInTitle").textContent = typeof def.title === "function" ? def.title(v) : def.title;
+    inset.setAttribute("viewBox", def.vb || "0 0 420 240");   // a taller inset only where the condition asks for one
     inset.innerHTML = def.svg(v);
     applyMorph(inset, false);
     inset.getBoundingClientRect();                       // commit the normal state so the morph animates
