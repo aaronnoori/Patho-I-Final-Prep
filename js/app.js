@@ -1,6 +1,6 @@
 /* Routing, theme, sub-navigation, home coverage */
 (() => {
-  const views = ["home", "quiz", "steroid-chart", "steroid-flow", "beta-cell", "cortisol-loop", "hormone-sort", "summary"];
+  const views = ["home", "quiz", "steroid-chart", "steroid-flow", "beta-cell", "cortisol-loop", "hormone-sort", "body-organs", "summary"];
   function route() {
     if (window.Timeline) Timeline.stopAll();
     const h = location.hash.replace("#", "");

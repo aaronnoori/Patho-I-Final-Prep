@@ -64,10 +64,30 @@ const SteroidFill = (() => {
     .replace(/alpha/g, "a").replace(/beta/g, "b")
     .replace(/\(.*?\)/g, m => /\((doc|dhea)\)/.test(m) ? "" : m) // "(DOC)" optional
     .replace(/[^a-z0-9]/g, "");
-  const ok = (id, v) => { const n = norm(v); return n && BY[id].a.some(x => norm(x) === n) || n === norm(BY[id].t); };
+  const exact = (id, v) => { const n = norm(v); return !!n && (BY[id].a.some(x => norm(x) === n) || n === norm(BY[id].t)); };
+  function lev(a, b) {
+    const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = d[0]; d[0] = i;
+      for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; }
+    }
+    return d[b.length];
+  }
+  const digits = x => x.replace(/\D/g, "");
+  const forms = it => [it.t].concat(it.a).map(norm);
+  // Close enough: same numbers (17 vs 21 never passes), small edit distance, and not a closer match for a different term
+  function close(id, v) {
+    const n = norm(v); if (n.length < 4) return false;
+    const best = it => Math.min(...forms(it).filter(f => digits(f) === digits(n)).map(f => lev(n, f)), 99);
+    const mine = best(BY[id]);
+    const thr = n.length < 9 ? 1 : n.length < 15 ? 2 : 3;
+    if (mine > thr) return false;
+    return !ALL.some(o => o.t !== BY[id].t && (exact(o.id, v) || best(o) < mine));
+  }
+  const ok = (id, v) => exact(id, v) || close(id, v);
 
   const MODES = [["enz", "Enzymes"], ["sub", "Intermediates & products"], ["all", "Everything"], ["rand", "Random 10"]];
-  const st = { mode: "enz", blanks: new Set(), bank: false, state: {}, vals: {}, last: null };
+  const st = { mode: "enz", blanks: new Set(), bank: false, state: {}, vals: {}, last: null, ans: "type", hint: {}, place: {}, tiles: [], pick: null };
 
   function pickBlanks() {
     let ids;
@@ -80,13 +100,28 @@ const SteroidFill = (() => {
       ids = pool.slice(0, 10);
     }
     st.blanks = new Set(ids); st.state = {}; st.vals = {}; st.last = null;
+    resetDrag();
+  }
+  // Drag mode: one tile per blank (duplicate terms are interchangeable); st.place[slotId] = tile index
+  function resetDrag() {
+    st.hint = {}; st.place = {}; st.pick = null;
+    st.tiles = [...st.blanks].map(id => BY[id].t).sort(() => Math.random() - .5);
+  }
+  const usedTiles = () => new Set(Object.values(st.place));
+  function takeTile(t) { const u = usedTiles(); const i = st.tiles.findIndex((x, k) => x === t && !u.has(k)); return i; }
+  function hintText(id) {
+    const k = st.hint[id] || 0, t = BY[id].t; if (!k) return "?";
+    const n = Math.min(t.length - 1, 1 + 2 * k);
+    return t.slice(0, n) + "…";
   }
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function slot(x) {
     if (!st.blanks.has(x.id)) return `<span class="fx-txt">${esc(x.t)}</span>`;
     const s = st.state[x.id] || "";
-    return `<input class="fx-in ${s}" data-id="${x.id}" value="${esc(st.vals[x.id] || "")}" placeholder="?" autocomplete="off" spellcheck="false" aria-label="blank">`;
+    const drag = st.ans === "drag";
+    const filled = drag && st.place[x.id] !== undefined;
+    return `<span class="fx-slot"><input class="fx-in ${s}${drag ? " fx-drop" : ""}${filled ? " fx-filled" : ""}" data-id="${x.id}" value="${esc(st.vals[x.id] || "")}" title="${esc(st.vals[x.id] || "")}" placeholder="${esc(hintText(x.id))}" autocomplete="off" spellcheck="false" aria-label="blank"${drag ? ` readonly${filled && s !== "ok" && s !== "rev" ? ' draggable="true"' : ""}` : ""}><button class="fx-q" data-id="${x.id}" title="Hint: show a few letters" aria-label="Hint">?</button></span>`;
   }
   function cell(it) {
     const pos = `grid-row:${it.r};grid-column:${it.c}`;
@@ -95,7 +130,7 @@ const SteroidFill = (() => {
     if (it.dir === "h") return `<div class="fx-h" style="${pos}"><div class="fx-enz">${slot(it)}</div><div class="fx-harrow"></div></div>`;
     // vertical
     const lab = it.kind === "x" ? "" : `<div class="fx-enz">${slot(it)}${it.reg ? `<div class="fx-reg"><span class="fx-plus">⊕</span> stimulated by ${slot(it.reg)}</div>` : ""}</div>`;
-    return `<div class="fx-v" style="${pos}"><div></div><div class="fx-varrow"></div>${lab}</div>`;
+    return `<div class="fx-v fx-c${it.c}" style="${pos}"><div></div><div class="fx-varrow"></div>${lab}</div>`;
   }
 
   function score() {
@@ -113,21 +148,25 @@ const SteroidFill = (() => {
         <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
           <div><div class="note" style="margin-bottom:4px">Blank out</div>
             <div class="seg" id="fxMode">${MODES.map(([v, l]) => `<button data-v="${v}" class="${v === st.mode ? "on" : ""}">${esc(l)}</button>`).join("")}</div></div>
+          <div><div class="note" style="margin-bottom:4px">Answer by</div>
+            <div class="seg" id="fxAns">${[["type", "Typing"], ["drag", "Drag & drop"]].map(([v, l]) => `<button data-v="${v}" class="${v === st.ans ? "on" : ""}">${l}</button>`).join("")}</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             <button class="btn primary" id="fxCheck">Check</button>
-            <button class="btn" id="fxHint">Hint</button>
+            <button class="btn" id="fxHint">Reveal next</button>
             <button class="btn" id="fxReveal">Reveal all</button>
             <button class="btn" id="fxReset">Reset</button>
-            <button class="btn" id="fxBank">${st.bank ? "Hide" : "Show"} word bank</button>
+            ${st.ans === "type" ? `<button class="btn" id="fxBank">${st.bank ? "Hide" : "Show"} word bank</button>` : ""}
           </div>
         </div>
         <div class="fx-score" id="fxScore">${score()}</div>
-        ${st.bank ? `<div class="fx-bank" id="fxBankList"><span class="note">Click a term to drop it into the blank you last clicked.</span>${bankItems.map(t => `<button class="fx-chip" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
+        ${st.bank && st.ans === "type" ? `<div class="fx-bank" id="fxBankList"><span class="note">Click a term to drop it into the blank you last clicked.</span>${bankItems.map(t => `<button class="fx-chip" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
       </div>
+      ${st.ans === "drag" ? `<div class="fx-dbank" id="fxDBank"></div>` : ""}
       <div class="card fx-wrap"><div class="fx-grid">${ITEMS.map(cell).join("")}</div></div>
       <p class="note">Enzymes that act on more than one branch (17α-hydroxylase, 17,20 lyase, 3β-HSD, 21-hydroxylase and 11β-hydroxylase) appear once per arrow, and each copy is its own blank. The two unlabelled arrows in the androgen column (androstenedione → testosterone → estradiol) are left as they appear on the slide.</p>`;
     wire(root);
     markBank();
+    if (st.ans === "drag") { drawDBank(); wireDrag(root); }
   }
 
   function setState(inp, s) {
@@ -139,7 +178,9 @@ const SteroidFill = (() => {
   function check(inp) {
     const v = inp.value.trim(); st.vals[inp.dataset.id] = inp.value;
     if (st.state[inp.dataset.id] === "rev") return;
-    setState(inp, v ? (ok(inp.dataset.id, v) ? "ok" : "bad") : "");
+    const id = inp.dataset.id;
+    if (v && !exact(id, v) && close(id, v)) { inp.value = BY[id].t; st.vals[id] = inp.value; inp.title = "Close enough: you wrote “" + v + "”"; }
+    setState(inp, v ? (ok(id, v) ? "ok" : "bad") : "");
   }
   const inputs = () => [...document.querySelectorAll("#fxRoot .fx-in")];
   const upd = () => { $("fxScore").innerHTML = score(); markBank(); };
@@ -152,20 +193,89 @@ const SteroidFill = (() => {
     L.querySelectorAll(".fx-chip").forEach(b => b.classList.toggle("used", done.has(b.dataset.t) && got[b.dataset.t] >= need[b.dataset.t]));
   }
 
+  function revealOne(i) {
+    const id = i.dataset.id;
+    if (st.ans === "drag") { delete st.place[id]; const k = takeTile(BY[id].t); if (k >= 0) st.place[id] = k; }
+    i.value = BY[id].t; st.vals[id] = i.value; setState(i, "rev");
+  }
+  function drawDBank() {
+    const el = $("fxDBank"); if (!el) return;
+    const u = usedTiles();
+    const free = st.tiles.map((t, k) => [t, k]).filter(([, k]) => !u.has(k));
+    el.innerHTML = `<span class="note">${free.length ? "Drag a term onto its blank, or tap a term and then tap a blank. Tap a wrong answer to send it back." : "All terms placed."}</span>` +
+      free.map(([t, k]) => `<button class="fx-chip fx-tile${st.pick === k ? " pick" : ""}" draggable="true" data-k="${k}">${esc(t)}</button>`).join("");
+    el.querySelectorAll(".fx-tile").forEach(b => {
+      b.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", "k:" + b.dataset.k); e.dataTransfer.effectAllowed = "move"; });
+      b.onclick = () => { st.pick = st.pick === +b.dataset.k ? null : +b.dataset.k; drawDBank(); };
+    });
+    el.ondragover = e => { e.preventDefault(); el.classList.add("over"); };
+    el.ondragleave = () => el.classList.remove("over");
+    el.ondrop = e => {
+      e.preventDefault(); el.classList.remove("over");
+      const d = e.dataTransfer.getData("text/plain"); if (d.startsWith("s:")) unplace(d.slice(2));
+    };
+  }
+  function unplace(id) {
+    if (st.state[id] === "ok" || st.state[id] === "rev") return;
+    delete st.place[id]; st.vals[id] = ""; st.state[id] = ""; render();
+  }
+  function place(id, k) {
+    if (st.state[id] === "ok" || st.state[id] === "rev" || k == null || k < 0) return;
+    const from = Object.keys(st.place).find(s => st.place[s] === k); if (from) { delete st.place[from]; st.vals[from] = ""; st.state[from] = ""; }
+    st.place[id] = k; st.vals[id] = st.tiles[k]; st.state[id] = ok(id, st.tiles[k]) ? "ok" : "bad";
+    st.pick = null; render();
+  }
+  function wireDrag(root) {
+    root.querySelectorAll(".fx-drop").forEach(inp => {
+      const id = inp.dataset.id;
+      inp.addEventListener("dragover", e => { if (st.state[id] === "ok" || st.state[id] === "rev") return; e.preventDefault(); inp.classList.add("over"); });
+      inp.addEventListener("dragleave", () => inp.classList.remove("over"));
+      inp.addEventListener("drop", e => {
+        e.preventDefault(); inp.classList.remove("over");
+        const d = e.dataTransfer.getData("text/plain");
+        if (d.startsWith("k:")) place(id, +d.slice(2));
+        else if (d.startsWith("s:") && d.slice(2) !== id) place(id, st.place[d.slice(2)]);
+      });
+      inp.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", "s:" + id); });
+      inp.addEventListener("click", () => {
+        if (st.pick !== null) place(id, st.pick);
+        else if (st.place[id] !== undefined) unplace(id);
+      });
+    });
+    // keep the bank visible under the sticky header while scrolling the chart
+    const hd = document.querySelector("header.top"); const b = $("fxDBank");
+    if (hd && b) b.style.top = (hd.offsetHeight + 6) + "px";
+  }
+
   function wire(root) {
     root.querySelectorAll("#fxMode button").forEach(b => b.onclick = () => { st.mode = b.dataset.v; pickBlanks(); render(); });
     $("fxCheck").onclick = () => { inputs().forEach(check); upd(); };
-    $("fxReset").onclick = () => { if (st.mode === "rand") pickBlanks(); else { st.state = {}; st.vals = {}; } render(); };
-    $("fxReveal").onclick = () => { inputs().forEach(i => { if (st.state[i.dataset.id] !== "ok") { i.value = BY[i.dataset.id].t; st.vals[i.dataset.id] = i.value; setState(i, "rev"); } }); upd(); };
+    $("fxReset").onclick = () => { if (st.mode === "rand") pickBlanks(); else { st.state = {}; st.vals = {}; resetDrag(); } render(); };
+    $("fxReveal").onclick = () => { inputs().forEach(i => { if (st.state[i.dataset.id] !== "ok") revealOne(i); }); upd(); if (st.ans === "drag") render(); };
     $("fxHint").onclick = () => {
       const all = inputs();
       let t = all.find(i => i === st.last && st.state[i.dataset.id] !== "ok" && st.state[i.dataset.id] !== "rev");
       if (!t) t = all.find(i => st.state[i.dataset.id] !== "ok" && st.state[i.dataset.id] !== "rev");
       if (!t) return;
-      t.value = BY[t.dataset.id].t; st.vals[t.dataset.id] = t.value; setState(t, "rev"); upd();
+      revealOne(t); upd(); if (st.ans === "drag") return render();
       const nx = all.slice(all.indexOf(t) + 1).find(i => !st.state[i.dataset.id]); if (nx) nx.focus();
     };
-    $("fxBank").onclick = () => { st.bank = !st.bank; render(); };
+    if ($("fxBank")) $("fxBank").onclick = () => { st.bank = !st.bank; render(); };
+    root.querySelectorAll("#fxAns button").forEach(b => b.onclick = () => {
+      if (st.ans === b.dataset.v) return;
+      st.ans = b.dataset.v; st.place = {}; st.pick = null;
+      // keep correct/revealed answers, clear the rest so tiles and text never disagree
+      st.blanks.forEach(id => { if (st.state[id] === "ok" || st.state[id] === "rev") { if (st.ans === "drag") st.place[id] = takeTile(BY[id].t); } else { st.vals[id] = ""; st.state[id] = ""; } });
+      render();
+    });
+    root.querySelectorAll(".fx-q").forEach(q => q.onclick = e => {
+      e.preventDefault();
+      const id = q.dataset.id; if (st.state[id] === "ok" || st.state[id] === "rev") return;
+      st.hint[id] = (st.hint[id] || 0) + 1;
+      const inp = root.querySelector(`.fx-in[data-id="${id}"]`); inp.placeholder = hintText(id);
+      if (st.ans === "type") inp.focus();
+      q.classList.add("used");
+    });
     root.querySelectorAll(".fx-chip").forEach(b => b.onclick = () => {
       const t = st.last && document.body.contains(st.last) ? st.last : inputs().find(i => !i.value);
       if (!t || st.state[t.dataset.id] === "rev") return;
@@ -184,5 +294,5 @@ const SteroidFill = (() => {
     });
   }
 
-  return { init() { pickBlanks(); render(); }, _ok: ok, _all: ALL };
+  return { init() { pickBlanks(); render(); }, _ok: ok, _all: ALL, _st: st, _place: place };
 })();

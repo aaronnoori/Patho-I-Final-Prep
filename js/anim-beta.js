@@ -1,7 +1,8 @@
 /* =====================================================================
    Insulin release (Endo 4 LO2a–b)
    Controls: ① the step timeline (play/pause + jump to a step)
-             ② Normal / Sulfonylurea / Diazoxide.
+             ② Normal / Sulfonylurea / Diazoxide
+             ③ scrub bar (drag to any moment) + speed (0.25×–2×).
    Every visual quantity is a smooth function of timeline position s, so
    jumping to a step never desynchronises; particles just keep flowing.
    Cycle: 5 steps × 3 s, then a 1.5 s relaxation back to rest.
@@ -32,7 +33,7 @@ const BetaCell = (() => {
       "No Ca²⁺, no exocytosis: insulin stays in its granules, which is why diazoxide is used for insulinoma."]
   };
 
-  const st = { s: 0, play: true, drug: "normal", parts: [], acc: { g: 0, k: 0, ca: 0, atp: 0 }, prevS: 0 };
+  const st = { s: 0, play: true, scrub: false, speed: 1, drug: "normal", parts: [], acc: { g: 0, k: 0, ca: 0, atp: 0 }, prevS: 0 };
 
   /* ---------- state as a function of s ---------- */
   function state(s, drug) {
@@ -53,16 +54,22 @@ const BetaCell = (() => {
   const CELL = { x: 170, y: 70, w: 560, h: 360 };
   const GLUT = [170, 205], MITO = [330, 238], KCH = [450, 70], CACH = [730, 255];
   const GRAN = [[300, 360], [360, 385], [420, 355], [480, 388], [540, 358], [600, 384], [650, 352]];
-  let svg, P, cap, E = {}, vmPath, vmDot, vmTxt, stepBtns, playBtn, hl;
+  let svg, P, cap, E = {}, vmPath, vmDot, vmTxt, stepBtns, playBtn, hl, rng, lab;
+  const SPEEDS = [0.25, 0.5, 1, 2];
 
   function build(root) {
     root.innerHTML = `
       <div class="card an-card">
         <div class="an-ctrl">
-          <button class="btn an-play" id="bcPlay">❚❚ Pause</button>
           <div class="an-steps" id="bcSteps">${STEPS.map((l, i) => `<button data-i="${i}"><i></i>${i + 1} · ${l}</button>`).join("")}</div>
           <span class="an-sep"></span>
           ${Anim.seg("bcDrug", DRUGS, "normal")}
+        </div>
+        <div class="tlbar">
+          <button class="btn tlplay an-play playing" id="bcPlay">❚❚ Pause</button>
+          <input type="range" class="slider tlrange" id="bcRng" min="0" max="${T}" step="0.05" value="0" aria-label="Scrub through the cycle">
+          <div class="tllabel" id="bcLab"></div>
+          <div class="seg tlspeed" id="bcSpd">${SPEEDS.map(v => `<button data-v="${v}" class="${v === 1 ? "on" : ""}">${v}×</button>`).join("")}</div>
         </div>
         <div class="an-svgwrap"><svg id="bcSvg" viewBox="0 0 900 520" role="img" aria-label="Pancreatic beta cell secreting insulin"></svg></div>
         <div class="an-legend"><span><i style="background:var(--a)"></i>Glucose</span><span><i style="background:var(--ok);border-radius:2px"></i>ATP</span><span><i style="background:var(--e)"></i>K⁺</span><span><i style="background:var(--apc)"></i>Ca²⁺</span><span><i style="background:var(--accent)"></i>Insulin</span></div>
@@ -125,7 +132,17 @@ const BetaCell = (() => {
     cap = Anim.caption(root.querySelector("#bcCap"));
 
     playBtn = root.querySelector("#bcPlay");
-    playBtn.onclick = () => { st.play = !st.play; playBtn.textContent = st.play ? "❚❚ Pause" : "▶ Play"; };
+    playBtn.onclick = () => { st.play = !st.play; playBtn.textContent = st.play ? "❚❚ Pause" : "▶ Play"; playBtn.classList.toggle("playing", st.play); };
+    // scrub: dragging holds the timeline at the thumb; releasing carries on (playing or paused as before)
+    rng = root.querySelector("#bcRng"); lab = root.querySelector("#bcLab");
+    const seek = v => { st.s = clamp(v, 0, T - 0.001); st.prevS = st.s; st.parts.length = 0; };
+    rng.oninput = () => { st.scrub = true; seek(+rng.value); };
+    rng.onchange = () => { st.scrub = false; };
+    rng.onpointerup = rng.onblur = () => { st.scrub = false; };
+    root.querySelectorAll("#bcSpd button").forEach(b => b.onclick = () => {
+      root.querySelectorAll("#bcSpd button").forEach(x => x.classList.toggle("on", x === b));
+      st.speed = +b.dataset.v;
+    });
     stepBtns = [...root.querySelectorAll("#bcSteps button")];
     stepBtns.forEach(b => b.onclick = () => { st.s = +b.dataset.i * STEP + 0.01; st.prevS = st.s; });
     root.querySelectorAll("#bcDrug button").forEach(b => b.onclick = () => {
@@ -146,7 +163,8 @@ const BetaCell = (() => {
   const COLOR = { g: "var(--a)", atp: "var(--ok)", k: "var(--e)", ca: "var(--apc)", ins: "var(--accent)" };
 
   function step(dt) {
-    if (st.play) st.s += dt;
+    dt *= st.speed;
+    if (st.play && !st.scrub) st.s += dt;
     if (st.s >= T) { st.s -= T; st.prevS = st.s; }
     const s = st.s, S = state(s, st.drug);
     // emission rates follow the state
@@ -221,6 +239,9 @@ const BetaCell = (() => {
       b.firstChild.style.width = (f * 100).toFixed(1) + "%";
     });
     cap(5, i, `Step ${i + 1}.`, CAP[st.drug][i]);
+    if (!st.scrub) rng.value = s.toFixed(2);
+    const lt = s.toFixed(1) + " / " + T + " s";
+    if (lab._t !== lt) { lab.textContent = lt; lab._t = lt; }
   }
 
   const L = Anim.loop(step);

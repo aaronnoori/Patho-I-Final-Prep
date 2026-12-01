@@ -6,6 +6,11 @@
    CRH, ACTH and cortisol are continuous variables (first-order lags);
    pulses travel each path at a rate set by that hormone's level, and a
    rolling 30-second trace draws itself.
+   Scrub + speed: the model state is snapshotted every 0.1 s onto a 90-s
+   tape. The scrub bar rewinds through the last 60 s (the whole picture is
+   restored from the tape); playing again from a past point truncates the
+   tape there and re-runs the model, which is deterministic. Speed (0.5–4×)
+   scales model time in ≤0.05-s substeps.
    Steady states (cortisol, ACTH; normal = 1, 1):
      Cushing disease ≈ 2.2, 2.9 · adrenal adenoma ≈ 2.6, 0.3 · ectopic ≈ 2.3, 3.1
      Addison's ≈ 0.25, 2.8 · secondary ≈ 0.15, 0.35
@@ -43,7 +48,9 @@ const HpaLoop = (() => {
   const isCush = p => p === "pitad" || p === "adrad" || p === "ectopic";
   const testFor = p => p === "normal" ? st.normTest : isCush(p) ? "dxm" : "acth";
 
-  const st = { pat: "normal", normTest: "dxm", crh: 1, pit: 1, tum: 0, cort: 1, dxm: 0, ex: 0, test: null, tTest: 0, t: 0, hist: [], acc: {}, parts: [], mark: null, sinceSwitch: 0 };
+  const st = { pat: "normal", normTest: "dxm", crh: 1, pit: 1, tum: 0, cort: 1, dxm: 0, ex: 0, test: null, tTest: 0, t: 0, tape: [], live: true, play: true, scrub: false, speed: 1, acc: {}, parts: [], mark: null, markLab: "", sinceSwitch: 0 };
+  const KEYS = ["t", "crh", "pit", "tum", "cort", "dxm", "ex", "test", "tTest", "mark", "markLab", "pat", "normTest", "sinceSwitch"];
+  const SPEEDS = [0.5, 1, 2, 4];
 
   function targets() {
     const p = st.pat, F = st.cort + st.dxm;
@@ -75,7 +82,7 @@ const HpaLoop = (() => {
     fbH: poly([[400, 165], [400, 45], [336, 45]]),
     dxm: poly([[470, 105], [402, 105], [400, 165], [336, 165]])
   };
-  let svg, P, cap, box = {}, lines = {}, chart = {}, btn, tog, readout;
+  let svg, P, cap, box = {}, lines = {}, chart = {}, btn, tog, readout, rootEl, playBtn, rng, lab;
 
   function build(root) {
     root.innerHTML = `
@@ -85,11 +92,17 @@ const HpaLoop = (() => {
           <button class="btn primary" id="hpGive"></button>
           <span id="hpTogWrap">${Anim.seg("hpTog", [["dxm", "DXM"], ["acth", "ACTH"]], "dxm")}</span>
         </div>
+        <div class="tlbar">
+          <button class="btn tlplay playing" id="hpPlay">❚❚ Pause</button>
+          <input type="range" class="slider tlrange" id="hpRng" min="-60" max="0" step="0.1" value="0" aria-label="Scrub back through the last 60 seconds">
+          <div class="tllabel" id="hpLab">Live</div>
+          <div class="seg tlspeed" id="hpSpd">${SPEEDS.map(v => `<button data-v="${v}" class="${v === 1 ? "on" : ""}">${v}×</button>`).join("")}</div>
+        </div>
         <div class="an-svgwrap"><svg id="hpSvg" viewBox="0 0 900 390" role="img" aria-label="Hypothalamic-pituitary-adrenal feedback loop"></svg></div>
         <div class="an-read" id="hpRead"></div>
         <div class="an-cap" id="hpCap"></div>
       </div>`;
-    svg = root.querySelector("#hpSvg");
+    svg = root.querySelector("#hpSvg"); rootEl = root;
     const defs = el("defs", {}, svg);
     const mk = el("marker", { id: "hpArr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: "userSpaceOnUse", orient: "auto" }, defs);
     el("path", { d: "M0 0 L10 5 L0 10 z", fill: "var(--muted)" }, mk);
@@ -147,13 +160,20 @@ const HpaLoop = (() => {
     btn = root.querySelector("#hpGive"); tog = root.querySelector("#hpTogWrap");
     btn.onclick = give;
     root.querySelectorAll("#hpPat button").forEach(b => b.onclick = () => {
-      root.querySelectorAll("#hpPat button").forEach(x => x.classList.toggle("on", x === b));
+      commit(); setPlay(true);
       st.pat = b.dataset.v; st.test = null; st.mark = null; st.sinceSwitch = 0;
-      redraw(); syncButton();
+      segOn("#hpPat", st.pat); redraw(); syncButton();
     });
     root.querySelectorAll("#hpTog button").forEach(b => b.onclick = () => {
-      root.querySelectorAll("#hpTog button").forEach(x => x.classList.toggle("on", x === b));
-      st.normTest = b.dataset.v; syncButton();
+      st.normTest = b.dataset.v; segOn("#hpTog", st.normTest); syncButton();
+    });
+    playBtn = root.querySelector("#hpPlay"); rng = root.querySelector("#hpRng"); lab = root.querySelector("#hpLab");
+    playBtn.onclick = () => setPlay(!st.play);
+    rng.oninput = () => { st.scrub = true; seek(+rng.value); };
+    rng.onchange = () => { st.scrub = false; };
+    rng.onpointerup = rng.onblur = () => { st.scrub = false; };
+    root.querySelectorAll("#hpSpd button").forEach(b => b.onclick = () => {
+      segOn("#hpSpd", b.dataset.v); st.speed = +b.dataset.v;
     });
     syncButton(); redraw();
   }
@@ -163,6 +183,32 @@ const HpaLoop = (() => {
     btn.textContent = t === "dxm" ? "Give High-Dose DXM" : "Give ACTH / Cosyntropin";
     tog.style.display = st.pat === "normal" ? "" : "none";
   }
+  const segOn = (id, v) => rootEl.querySelectorAll(id + " button").forEach(x => x.classList.toggle("on", x.dataset.v === String(v)));
+  function setPlay(on) {
+    st.play = on; playBtn.textContent = on ? "❚❚ Pause" : "▶ Play"; playBtn.classList.toggle("playing", on);
+  }
+  /* ---------- tape: record, seek, commit ---------- */
+  function record() {
+    const L = st.tape[st.tape.length - 1];
+    if (L && st.t - L.t < 0.1) return;
+    const o = { acth: acthTotal() }; KEYS.forEach(k => o[k] = st[k]); st.tape.push(o);
+    while (st.tape.length && st.tape[0].t < st.t - 90) st.tape.shift();
+  }
+  function seek(rel) {                                   // rel = seconds before the newest recorded moment (≤ 0)
+    const tp = st.tape; if (!tp.length) return;
+    const end = tp[tp.length - 1].t, want = end + rel;
+    let i = tp.length - 1; while (i > 0 && tp[i - 1].t >= want) i--;
+    const o = tp[i], prevPat = st.pat, prevNT = st.normTest;
+    KEYS.forEach(k => st[k] = o[k]);
+    st.live = i === tp.length - 1; st.parts.length = 0;
+    if (st.pat !== prevPat) { segOn("#hpPat", st.pat); boxes(); syncButton(); }
+    if (st.normTest !== prevNT) { segOn("#hpTog", st.normTest); syncButton(); }
+  }
+  function commit() {                                    // continuing from a rewound point drops the old future
+    if (st.live) return;
+    while (st.tape.length && st.tape[st.tape.length - 1].t > st.t + 1e-6) st.tape.pop();
+    st.live = true;
+  }
   // the loop draws itself: stroke-dashoffset from full length to 0
   function redraw() {
     ["crh", "acth", "out"].forEach(k => {
@@ -171,6 +217,9 @@ const HpaLoop = (() => {
       e.getBoundingClientRect();
       e.style.transition = "stroke-dashoffset .9s ease"; e.style.strokeDashoffset = 0;
     });
+    boxes();
+  }
+  function boxes() {
     const p = st.pat;
     box.pit.t.textContent = p === "pitad" ? "Pituitary adenoma" : p === "secondary" ? "Pituitary (failing)" : "Pituitary";
     box.adr.t.textContent = p === "adrad" ? "Adrenal adenoma" : p === "addison" ? "Adrenal (destroyed)" : p === "secondary" ? "Adrenal (atrophied)" : "Adrenal cortex";
@@ -183,10 +232,21 @@ const HpaLoop = (() => {
   }
 
   function give() {
+    commit(); setPlay(true);
     st.test = testFor(st.pat); st.tTest = 0; st.mark = st.t; st.markLab = st.test === "dxm" ? "DXM given" : "ACTH given";
   }
 
   function step(dt) {
+    dt *= st.speed;
+    if (st.play && !st.scrub) {
+      commit();
+      for (let r = dt; r > 1e-9; r -= 0.05) advance(Math.min(0.05, r));
+    }
+    pulses(dt);
+    draw(dt);
+  }
+
+  function advance(dt) {
     st.t += dt; st.sinceSwitch += dt;
     if (st.test) st.tTest += dt;
     // drug levels: held 14 s, then wash out
@@ -198,17 +258,16 @@ const HpaLoop = (() => {
     const T = targets();
     st.crh = ease(st.crh, T.crh, dt, 1.2); st.pit = ease(st.pit, T.pit, dt, 1.2);
     st.tum = ease(st.tum, T.tum, dt, 0.8); st.cort = ease(st.cort, T.cort, dt, 2);
-    // history for the chart (every 0.1 s, 30 s window)
-    if (!st.hist.length || st.t - st.hist[st.hist.length - 1][0] >= 0.1) st.hist.push([st.t, st.cort, acthTotal()]);
-    while (st.hist.length && st.hist[0][0] < st.t - 30) st.hist.shift();
-    // pulses
+    record();                                            // tape feeds both the chart and the scrub bar
+  }
+
+  function pulses(dt) {
     const rates = { crh: 2.2 * st.crh, acth: 2.2 * st.pit, tum: 2.2 * st.tum, inj: 2.2 * st.ex, out: 2.2 * st.cort, fbP: 1.6 * st.cort, fbH: 1.6 * st.cort, dxm: 0.9 * st.dxm };
     for (const k in rates) {
       st.acc[k] = (st.acc[k] || 0) + Math.min(rates[k], 12) * dt;
       while (st.acc[k] >= 1) { st.acc[k] -= 1; st.parts.push({ k, u: 0 }); }
     }
     for (let i = st.parts.length - 1; i >= 0; i--) { const p = st.parts[i]; p.u += 95 * dt / PATH[p.k].len; if (p.u >= 1) st.parts.splice(i, 1); }
-    draw(dt);
   }
 
   const COL = { crh: "var(--a)", acth: "var(--accent)", tum: "var(--accent)", inj: "var(--accent2)", out: "var(--warn)", fbP: "var(--bad)", fbH: "var(--bad)", dxm: "var(--bad)" };
@@ -235,7 +294,9 @@ const HpaLoop = (() => {
     // chart
     const X = t => chart.cx0 + (t - (st.t - 30)) / 30 * (chart.cx1 - chart.cx0);
     let dc = "", da = "";
-    for (const [t, c, a] of st.hist) { const x = Math.max(chart.cx0, X(t)).toFixed(1); dc += (dc ? " L" : "M") + x + " " + chart.vy(c).toFixed(1); da += (da ? " L" : "M") + x + " " + chart.vy(a).toFixed(1); }
+    for (const o of st.tape) {
+      if (o.t < st.t - 30.05 || o.t > st.t + 1e-6) continue;
+      const t = o.t, c = o.cort, a = o.acth, x = Math.max(chart.cx0, X(t)).toFixed(1); dc += (dc ? " L" : "M") + x + " " + chart.vy(c).toFixed(1); da += (da ? " L" : "M") + x + " " + chart.vy(a).toFixed(1); }
     chart.cort.setAttribute("d", dc); chart.acth.setAttribute("d", da);
     if (st.mark != null && st.mark > st.t - 30) {
       const x = X(st.mark);
@@ -245,7 +306,14 @@ const HpaLoop = (() => {
       chart.markTxt.textContent = st.markLab;
       chart.markTxt.setAttribute("opacity", 1);
     } else { chart.mark.setAttribute("opacity", 0); chart.markTxt.setAttribute("opacity", 0); }
-    readouts(); caption();
+    readouts(); caption(); scrubbar();
+  }
+
+  function scrubbar() {
+    const end = st.tape.length ? st.tape[st.tape.length - 1].t : st.t, back = Math.max(0, end - st.t);
+    if (!st.scrub) rng.value = (-back).toFixed(1);
+    const s = back < 0.05 ? (st.play ? "Live" : "Paused") : back.toFixed(1) + " s ago";
+    if (lab._t !== s) { lab.textContent = s; lab._t = s; }
   }
 
   function readouts() {

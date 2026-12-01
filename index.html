@@ -21,6 +21,7 @@
       <a href="#beta-cell" data-view="beta-cell">Insulin release</a>
       <a href="#cortisol-loop" data-view="cortisol-loop">Cortisol feedback</a>
       <a href="#hormone-sort" data-view="hormone-sort">Hormone sort</a>
+      <a href="#body-organs" data-view="body-organs">Body &amp; Organs</a>
       <a href="#summary" data-view="summary">Summary sheets</a>
     </nav>
   </div>
@@ -112,7 +113,7 @@
   <section class="view" id="view-steroid-chart">
     <div class="eyebrow">Fill in the blanks · Endo 3 · Adrenal steroidogenesis</div>
     <h2 class="title">Steroid Pathway Fill-in</h2>
-    <p class="lede">Fill in each blank on the chart, then press Check. Spelling is forgiving: 17a, 17α and 17-alpha all count, and standard abbreviations such as DOC, DHEA and 3β-HSD are accepted. Press Enter to jump to the next blank.</p>
+    <p class="lede">Type into each blank or switch to Drag &amp; drop, then press Check. Spelling is forgiving: near-misses count, 17a, 17α and 17-alpha are all accepted, and so are DOC, DHEA and 3β-HSD. Tap the circled ? beside a blank for its first few letters.</p>
     <div id="fxRoot"></div>
   </section>
 
@@ -164,6 +165,14 @@
     <div id="sDone" class="callout" style="display:none;margin-top:14px"></div>
     <details class="card" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700">Reference: all hormones (hidden so it doesn't give answers away; click to open)</summary><div class="tablewrap" style="margin-top:10px"><table class="sheet" id="sTable"></table></div></details>
     </div>
+  </section>
+
+  <!-- ================= BODY & ORGANS ================= -->
+  <section class="view" id="view-body-organs">
+    <div class="eyebrow">Motion · Endo 1–4 · Repro 2 · What each disease does to the body</div>
+    <h2 class="title">Body &amp; Organs</h2>
+    <p class="lede">Pick a condition and watch the body and the zoomed organ change. Flip Normal ↔ Pathology to compare, or click an organ to jump to its condition.</p>
+    <div id="boRoot"></div>
   </section>
 
   <!-- ================= SUMMARY ================= -->
@@ -696,6 +705,7 @@
 <script src="js/anim-hpa.js"></script>
 <script src="js/sort.js"></script>
 <script src="js/axis-builder.js"></script>
+<script src="js/body-organs.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/app.js"></script>
 </body>
