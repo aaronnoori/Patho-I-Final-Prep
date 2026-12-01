@@ -143,18 +143,12 @@ QUESTIONS.push(
     ref: "Repro-1 · LO4 · Puberty: breast budding first in girls, menarche ~2 years later; pubic/axillary hair from adrenal androgens; growth spurt earlier in girls"
   },
   {
-    id: "R1-10", lec: "R1", lo: "LO4 / LO3", topic: "Primary vs secondary sexual characteristics", priority: "should", difficulty: "hard",
-    stem: "A pediatric endocrinologist describes a boy's examination findings as showing normal primary sexual characteristics but absent secondary sexual characteristics at age 15. Which interpretation of that description is correct?",
-    options: [
-      "His internal and external sex organs formed normally before birth, but the pubertal changes that distinguish the sexes have not developed",
-      "His internal sex organs are normal but his external genitalia are abnormal, since that is the distinction the two terms draw",
-      "He has normal testosterone but absent dihydrotestosterone, since primary characteristics are testosterone-dependent and secondary ones are DHT-dependent",
-      "His sex organs are present but non-functional, and secondary characteristics refers specifically to his ability to produce sperm",
-      "He has completed puberty normally, since secondary sexual characteristics are those present at birth and primary ones develop later"
-    ],
+    id: "R1-10", lec: "R1", lo: "LO1a / LO1b / LO1c", topic: "Male sex determination chain", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the chain of male sex differentiation from the Y chromosome to the external genitalia, naming the cell, hormone and structure at each link (three branches: Müllerian, Wolffian, external).",
+    recall: "SRY (Yp) → SOX9 → Sertoli cells → AMH → Müllerian ducts regress\nLeydig cells → testosterone → Wolffian ducts → epididymis, vas deferens, seminal vesicles, ejaculatory duct\nTestosterone → 5α-reductase (type II) → DHT → penis, scrotum, prostate",
     answer: 0,
-    explanation: "The two terms divide development by timing and purpose. Primary sexual characteristics are the internal and external sex organs present at the time of birth, and they are involved directly in the process of reproduction — so describing them as normal says that fetal sexual differentiation went correctly: the gonad formed, and in a male the Wolffian ducts gave the seminal vesicles, epididymis, ejaculatory duct and vas deferens while anti-Müllerian hormone regressed the Müllerian ducts and dihydrotestosterone masculinized the external genitalia. Secondary sexual characteristics are the physical features that develop at puberty and distinguish males from females, and their absence at 15 points to the pubertal axis rather than to fetal development. Biologic events at puberty are initiated by the onset of pulsatile activity of the hypothalamic–anterior pituitary axis, which causes the testes and ovaries to secrete their sex hormones — so this is where to look next. The distinction is not internal versus external, not testosterone versus DHT, and the two categories are not reversed.",
-    ref: "Repro-1 · LO4 · Primary (sex organs present at birth) vs secondary (develop at puberty) sexual characteristics; puberty begins with pulsatile hypothalamic–pituitary activity"
+    explanation: "SRY is the testis-determining factor, but it works by switching on SOX9, which makes Sertoli cells; their AMH removes the Müllerian ducts. Separately, Leydig testosterone keeps the Wolffian ducts, and DHT made in the target tissue builds the external genitalia and prostate. Each branch can fail on its own, which is the logic of every DSD in Repro 3. Common slip: crediting testosterone with Müllerian regression.",
+    ref: "Repro-1 · LO1 · SRY → SOX9 → Sertoli → AMH (Müllerian regress); Leydig → testosterone (Wolffian); 5α-reductase → DHT (external genitalia, prostate)"
   }
 );
 

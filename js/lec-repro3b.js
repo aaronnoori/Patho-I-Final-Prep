@@ -21,46 +21,28 @@
    ===================================================================== */
 QUESTIONS.push(
   {
-    id: "R3-11", lec: "R3", lo: "LO1", topic: "Why a 46,XY woman can carry a pregnancy", priority: "must", difficulty: "hard",
-    stem: "A 17-year-old phenotypic female with primary amenorrhea is found to have a 46,XY karyotype, streak gonads, a low estradiol with raised FSH and LH, and a normal uterus on ultrasound. Her physician tells her that although she cannot produce her own eggs, she may be able to carry a pregnancy using donated oocytes. Which embryological fact makes that possible for her but not for a 46,XY woman with complete androgen insensitivity?",
-    options: [
-      "Her gonads never became testes, so no Sertoli cells formed and no anti-Müllerian hormone was secreted, leaving the Müllerian ducts to develop into a uterus",
-      "Her androgen receptors are intact, so the testosterone she produced in fetal life was able to act on the Müllerian ducts and direct them to form a uterus rather than allowing them to regress",
-      "Her streak gonads secrete enough estrogen in fetal life to maintain the Müllerian ducts, whereas functioning testes in androgen insensitivity secrete none",
-      "Her karyotype carries an intact second sex chromosome, which supplies the dosage of Müllerian-promoting genes that an androgen-insensitive patient lacks",
-      "Her uterus developed from the Wolffian ducts after testosterone was withdrawn, a route that remains available whenever the external genitalia are female"
-    ],
+    id: "R3-11", lec: "R3", lo: "LO1 / LO2c", topic: "Swyer syndrome vs Turner", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Swyer syndrome: karyotype, defect, gonads, internal ducts, external genitalia, hormones at puberty, and fertility option. Then name the features that distinguish Turner syndrome.",
+    recall: "Swyer: 46,XY, SRY mutation/deletion → no testis → streak gonads → no AMH → uterus and tubes present; no testosterone → female external genitalia; estrogen ↓, FSH/LH ↑ → no puberty, primary amenorrhea; normal stature; pregnancy possible with a donor oocyte\nTurner: 45,X; streak ovaries with the same hormones, but short stature, webbed neck, low hairline, cubitus valgus, shield chest; bicuspid aortic valve, coarctation, horseshoe kidney",
     answer: 0,
-    explanation: "The difference between these two 46,XY women comes down to whether a testis ever formed. In Swyer syndrome the gonad fails to develop — usually from loss of SRY, though only about a fifth of cases have an identified SRY mutation and other genes account for the rest — so there are no functional Sertoli cells and no AMH. The Müllerian ducts are therefore never suppressed and develop into the uterus, fallopian tubes and upper vagina, while the absence of Leydig cells and testosterone leaves the external genitalia female. The uterus is present and structurally normal, so pregnancy with donated oocytes is possible; what she cannot do is produce an egg, because the streak gonads are fibrous tissue, which is also why estrogen is low and FSH and LH are high and why puberty does not proceed without replacement. In complete androgen insensitivity the testes are present and Sertoli function is normal, so AMH did its work and there is no uterus at all. The remaining options reverse the logic: the Müllerian ducts develop by default and need no hormone to form, testosterone does not build them, and they are not Wolffian derivatives.",
-    ref: "Repro-3 · LO1 · Swyer: no testis → no Sertoli cells → no AMH, so uterus and tubes develop; streak gonads give ↓estrogen with ↑FSH/LH. Uterus present → donor-oocyte pregnancy possible, unlike CAIS"
+    explanation: "Both conditions give streak gonads with low estrogen and high gonadotropins and a uterus, so the gonad picture alone cannot separate them; the karyotype and Turner's somatic features can. Because Swyer patients have a uterus, they can carry a pregnancy, unlike CAIS. Common slip: expecting Müllerian regression in Swyer, which requires Sertoli-cell AMH that never forms.",
+    ref: "Repro-3 · LO1/LO2c · Swyer 46,XY: no SRY → streak gonads, no AMH (uterus present), ↓estrogen ↑FSH/LH. Turner 45,X: same hormones plus short stature and cardiac/renal anomalies"
   },
   {
-    id: "R3-12", lec: "R3", lo: "LO1", topic: "The SRY-negative 46,XX male", priority: "should", difficulty: "hard",
-    stem: "A 29-year-old man is investigated for infertility. He has small firm testes, azoospermia, mild gynecomastia, a low testosterone with raised FSH and LH, and no Müllerian structures on imaging. His karyotype is 46,XX. Testing for the SRY gene is negative. Which statement best interprets this combination of findings?",
-    options: [
-      "He has a 46,XX testicular disorder of sex development in which testis determination was driven by a gene downstream of SRY rather than by SRY itself",
-      "The negative SRY test excludes a 46,XX testicular disorder, so his testes must have arisen from a 46,XY cell line that the karyotype failed to detect",
-      "The negative SRY test shows the Müllerian ducts regressed without anti-Müllerian hormone, since SRY is the gene that directly suppresses those ducts",
-      "His testes developed normally because SRY is required only for Leydig cell function, and his raised LH confirms that those cells are the ones affected",
-      "The finding is best explained by Klinefelter syndrome, in which the extra X chromosome silences SRY while leaving the testes able to form"
-    ],
+    id: "R3-12", lec: "R3", lo: "LO1", topic: "46,XX male", type: "recall", priority: "must", difficulty: "medium",
+    stem: "46,XX testicular DSD (46,XX male): mechanism, gonads, Müllerian structures, external genitalia, hormone arrows, typical age at diagnosis, and how it differs from Klinefelter.",
+    recall: "Yp → X translocation in paternal meiosis carrying SRY (~80%); SRY-negative cases activate the pathway below SRY (SOX9)\nTestes form → Sertoli AMH → no uterus or tubes; male external genitalia\nSmall firm testes, azoospermia, gynecomastia; testosterone ↓, FSH/LH ↑\nDiagnosed in adolescence or at an infertility work-up\nvs Klinefelter: same hormone picture, but typically shorter; karyotype 46,XX decides",
     answer: 0,
-    explanation: "A 46,XX male arises when Yp material is transferred to the X during abnormal crossing over in paternal meiosis, and in roughly 80% of cases the translocated fragment carries SRY. The remaining cases are SRY-negative, and this patient is one of them: testis determination occurred nonetheless, through activation of the pathway downstream of SRY — SRY normally acts by switching on SOX9 — so Sertoli cells formed, AMH was secreted and the Müllerian ducts regressed, which is why no uterus or tubes are present. The rest of his picture is the typical course: clinical features become apparent in adolescence or adulthood, with small firm atrophic testes, impaired spermatogenesis and azoospermia, gynecomastia, low testosterone and raised FSH and LH. Option (b) mistakes a negative SRY for a negative diagnosis when SRY-negative cases are an established subset. Option (c) misassigns duct regression to SRY, which acts on gonadal determination rather than on the ducts directly. SRY governs Sertoli differentiation rather than Leydig function alone, and Klinefelter syndrome is 47,XXY, not 46,XX.",
-    ref: "Repro-3 · LO1 · 46,XX male: Yp→X translocation in paternal meiosis; SRY-positive ~80%, SRY-negative cases activate the pathway below SRY (SOX9). Either way Sertoli AMH removes Müllerian structures"
+    explanation: "Any route to SOX9 activation builds a testis, and once Sertoli cells exist their AMH removes the Müllerian ducts exactly as in a 46,XY male. Without the rest of the Y chromosome, spermatogenesis fails, so the endocrine picture mimics Klinefelter. Common slip: predicting a uterus because the karyotype is XX.",
+    ref: "Repro-3 · LO1 · 46,XX male: SRY on X (or SOX9 activated) → testes, AMH, no uterus; small testes, azoospermia, ↓T ↑FSH/LH — Klinefelter-like but 46,XX and shorter"
   },
   {
-    id: "R3-13", lec: "R3", lo: "LO4a", topic: "Why the virilized girl still has a uterus", priority: "must", difficulty: "medium",
-    stem: "A newborn with a 46,XX karyotype has clitoromegaly and partial fusion of the labioscrotal folds. Serum 17-hydroxyprogesterone is markedly elevated and she is diagnosed with congenital adrenal hyperplasia. Pelvic ultrasound shows a normal uterus, fallopian tubes and ovaries. Why are the internal female structures normal despite the degree of external virilization?",
-    options: [
-      "She has no testes, so no anti-Müllerian hormone was produced, and the Müllerian ducts are unaffected by the adrenal androgens that virilized her external genitalia",
-      "Adrenal androgens are too weak to regress the Müllerian ducts, although testicular androgens at the same concentration would have removed them completely during the same embryonic window",
-      "The excess 17-hydroxyprogesterone has progestational activity that actively protects the Müllerian ducts from regression during the critical embryonic period",
-      "Her ovaries secrete anti-Müllerian hormone in the same way testes do, and that hormone maintains the uterus and fallopian tubes rather than regressing them",
-      "The adrenal cortex differentiates only after the Müllerian ducts have completed their development, so no androgen is present at any point during duct formation"
-    ],
+    id: "R3-13", lec: "R3", lo: "LO4b / LO5", topic: "Complete androgen insensitivity (CAIS)", type: "recall", priority: "must", difficulty: "medium",
+    stem: "CAIS: karyotype, defect, gonads and their position, internal ducts, external genitalia, breasts, sexual hair, and hormone arrows (testosterone, LH, estrogen).",
+    recall: "46,XY, androgen receptor mutation (X-linked)\nTestes present but undescended (intra-abdominal/inguinal) — descent is androgen-dependent\nAMH intact → no uterus or tubes; no Wolffian derivatives (no androgen action)\nFemale external genitalia, short blind-ending vagina\nBreasts develop (testosterone aromatized to estrogen); sparse pubic/axillary hair\nTestosterone ↑ or high-normal, LH ↑ (no feedback), estrogen normal-female range",
     answer: 0,
-    explanation: "This question separates two independent systems that a virilized newborn invites you to confuse. Internal duct fate is decided by AMH, and AMH comes only from Sertoli cells of a testis. A 46,XX fetus with congenital adrenal hyperplasia has ovaries, no Sertoli cells and therefore no AMH, so the Müllerian ducts develop normally into uterus, fallopian tubes and upper vagina. External genitalia are decided separately, by androgen exposure, and here the enzyme block diverts precursor into the androgen limb under the drive of a raised ACTH, so the external genitalia masculinize into a penis-like clitoris and scrotum-like labia. The result is the characteristic combination the lecture describes: normal internal female organs with ambiguous external genitalia, and hirsutism that may develop later in life. Option (b) invents a potency distinction that does not exist, since androgens of either origin do not regress Müllerian ducts at all. 17-hydroxyprogesterone is an accumulated substrate, not a protective hormone; ovaries do not secrete AMH in this role; and the adrenal cortex differentiates by about the eighth week, well within the relevant window.",
-    ref: "Repro-3 · LO4a · CAH in 46,XX: no testis → no AMH → uterus, tubes and ovaries normal, while adrenal androgens virilize the external genitalia. Duct fate and external genitalia are controlled separately"
+    explanation: "The testes work: Sertoli AMH removes the Müllerian ducts and Leydig cells make plenty of testosterone, but nothing can respond to it. Without androgen feedback LH stays high, driving more testosterone, which aromatase turns into enough estrogen for breasts. Sexual hair needs androgen action and stays sparse. Common slip: predicting a uterus (that is Swyer).",
+    ref: "Repro-3 · LO4b · CAIS 46,XY: AR mutation → female phenotype, breasts (aromatized T), sparse hair, no uterus (AMH), undescended testes, ↑LH and T"
   },
   {
     id: "R3-14", lec: "R3", lo: "LO2a / LO2b", topic: "Where the extra chromosome came from", figure: "r3Nondis", priority: "should", difficulty: "hard",
@@ -92,18 +74,12 @@ QUESTIONS.push(
     ref: "Repro-3 · LO3/LO2c · Kallmann (either sex): GnRH neurons fail to migrate → ↓LH/FSH with anosmia. Turner: streak gonads → ↑LH/FSH. Low vs high gonadotropins places the lesion"
   },
   {
-    id: "R3-16", lec: "R3", lo: "LO4b / LO5", topic: "Undescended testes in a phenotypic female", priority: "should", difficulty: "medium",
-    stem: "A 16-year-old phenotypic female is evaluated for primary amenorrhea. She has normal breast development, sparse pubic and axillary hair and a short blind-ending vagina; her karyotype is 46,XY and testosterone is at the upper end of the male range. Imaging locates bilateral testes in the inguinal canals. Why are her testes undescended?",
-    options: [
-      "Descent into the scrotum requires androgen action, and her androgen receptors are non-functional, so no scrotum formed and the testes had nowhere to descend into",
-      "Her testes secrete no testosterone, so the androgen signal needed for the final phase of descent was never generated during fetal development or in the first months after birth, when descent would normally complete",
-      "Anti-Müllerian hormone is the signal that drives testicular descent, and her Sertoli cells failed to secrete it, which is also why she has no uterus",
-      "Her gonadotropins are suppressed by the high testosterone, and the resulting low LH and FSH prevented descent in the same way they do in Kallmann syndrome",
-      "Descent failed because the inguinal canal closes early in 46,XY individuals who develop female external genitalia, trapping the testes mechanically"
-    ],
+    id: "R3-16", lec: "R3", lo: "LO4c", topic: "5α-reductase deficiency", type: "recall", priority: "must", difficulty: "medium",
+    stem: "5α-reductase deficiency: inheritance and gene, the lab signature, what is normal vs abnormal at birth (internal vs external), and what happens at puberty.",
+    recall: "Autosomal recessive SRD5A2 (5α-reductase type II) → ↓DHT\nLabs: testosterone normal/↑, DHT ↓, ↑T:DHT ratio\nBirth: testes and Wolffian structures normal (testosterone), no uterus (AMH); external genitalia female-appearing (DHT-dependent), prostate small\nPuberty: testosterone surge → voice deepens, muscle ↑, phallus grows, testes may descend — partial virilization; little facial/body hair, no male-pattern baldness; fertility reduced",
     answer: 0,
-    explanation: "The diagnosis is complete androgen insensitivity, identified by the combination of a 46,XY karyotype, normal breasts, sparse or absent pubic and axillary hair, a blind-ending vagina and testosterone that is normal or elevated. The androgen receptor is mutated, so testosterone and DHT cannot exert their effects anywhere in the body, and the whole phenotype follows: female external genitalia, no sexual hair, and breasts that develop because adipose aromatase converts the abundant testosterone to estradiol while the estrogen receptor is intact. The lecture lists CAIS among the conditions associated with cryptorchidism, and the reason is the same receptor failure — descent is androgen-dependent, and in a body with a female external phenotype there is no scrotum for the testes to occupy, so they remain in the abdomen or inguinal canal. Option (b) is wrong because testosterone is produced normally; the defect is in responding to it. AMH does not drive descent, though her intact Sertoli function does explain the absent uterus. Her LH is in fact raised, not suppressed, because the defective receptor also removes negative feedback at the hypothalamus and pituitary.",
-    ref: "Repro-3 · LO4b/LO5 · CAIS: androgen receptor mutation → female external phenotype, sparse sexual hair, breasts via aromatase, no uterus (AMH intact), ↑LH from absent feedback; descent is androgen-dependent, so testes stay undescended"
+    explanation: "Anything testosterone does directly is intact, so internal male structures form and pubertal virilization occurs; anything that needs DHT (external genitalia, prostate, male-pattern hair) is deficient. That is why a child raised as a girl may virilize at puberty. Common slip: expecting a uterus or Wolffian failure.",
+    ref: "Repro-3 · LO4c · 5α-reductase II deficiency: ↑T:DHT; female-appearing external genitalia at birth, normal internal male ducts, no uterus; virilizes at puberty from testosterone"
   },
   {
     id: "R3-17", lec: "R3", lo: "LO1 / LO2a", topic: "Why this man was not diagnosed as a child", figure: "r3XXmale", priority: "should", difficulty: "medium",
@@ -121,18 +97,12 @@ QUESTIONS.push(
     ref: "Repro-3 · LO1/LO2a · 46,XX male and Klinefelter both form testes (AMH + testosterone in fetal life → normal male genitalia); tubular failure appears later → small firm testes, azoospermia, gynecomastia, ↓T with ↑FSH/LH"
   },
   {
-    id: "R3-18", lec: "R3", lo: "LO4d", topic: "Ambiguous genitalia from a missing enzyme", priority: "should", difficulty: "hard",
-    stem: "A 46,XX newborn has ambiguous external genitalia. Serum 17-hydroxyprogesterone is normal and the adrenal glands are normal on imaging. At puberty she fails to develop breasts, has primary amenorrhea, and is noted to be tall for her family with delayed bone maturation; she also has acne and hirsutism. Which mechanism best explains both the virilization at birth and the findings at puberty?",
-    options: [
-      "Aromatase deficiency prevents conversion of androgens to estrogens, so androgen exposure virilized her before birth and absent estrogen later blocks breast development and epiphyseal closure",
-      "21-hydroxylase deficiency diverts adrenal precursors into androgens, and the same androgen excess suppresses breast development and accelerates skeletal maturation at puberty in a 46,XX child with an otherwise normal karyotype",
-      "Androgen receptor mutation prevents any response to testosterone, so virilization at birth reflects maternal androgen while the pubertal findings reflect her own receptor defect",
-      "5α-reductase deficiency prevents conversion of testosterone to dihydrotestosterone, which virilizes the external genitalia in a 46,XX fetus and delays epiphyseal closure at puberty",
-      "Turner syndrome with a 45,X karyotype produces streak gonads, and the resulting androgen excess from the adrenal cortex accounts for the hirsutism and the ambiguous genitalia"
-    ],
+    id: "R3-18", lec: "R3", lo: "LO4d / LO4a", topic: "Aromatase deficiency vs 46,XX CAH", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Aromatase deficiency: the gene and reaction, findings in a 46,XX patient at birth and at puberty, findings shared by both sexes, and the single lab that separates it from 21-hydroxylase CAH in a virilized 46,XX newborn.",
+    recall: "CYP19A1; androgens (testosterone, androstenedione) → estrogens blocked\n46,XX at birth: ambiguous/virilized external genitalia, but ovaries + uterus present (no AMH)\nPuberty (46,XX): no breast development, primary amenorrhea, acne, hirsutism, ovarian cysts\nBoth sexes: tall with delayed epiphyseal closure, ↓bone density, insulin resistance, fatty liver\nSeparator: 17-hydroxyprogesterone normal (↑↑ in 21-OH CAH), adrenals normal",
     answer: 0,
-    explanation: "Two clues in the stem rule out the commoner cause before the reasoning begins: 17-hydroxyprogesterone is normal and the adrenals are normal, so this is not congenital adrenal hyperplasia. Aromatase, encoded by CYP19A1, converts androgens such as testosterone and androstenedione into estrogens. Without it, androgens are not aromatized, so a 46,XX fetus is exposed to excess androgen before birth and is born with ambiguous genitalia, and later develops acne and hirsutism from the same androgen excess. The estrogen deficiency explains everything else: no breast development and primary amenorrhea, and because estrogen is what closes the epiphyseal growth plates, tall stature with delayed bone maturation and reduced bone mineral density — along with the insulin resistance and hepatic steatosis the lecture attributes to estrogen's role in lipid and glucose metabolism. Option (b) is excluded by the normal 17-OHP and would accelerate rather than delay bone maturation. Androgen receptor mutation would prevent virilization, not cause it. 5α-reductase deficiency causes undervirilization in a 46,XY fetus. Turner syndrome does not virilize.",
-    ref: "Repro-3 · LO4d · Aromatase (CYP19A1) deficiency in 46,XX: unaromatized androgen virilizes the fetus; absent estrogen → no breasts, primary amenorrhea, tall with delayed epiphyseal closure, ↓bone density, acne and hirsutism"
+    explanation: "Unaromatized androgen virilizes the female fetus, but duct fate is untouched because there is no testis and no AMH — the same reason a virilized CAH girl keeps her uterus. Estrogen is needed in both sexes for epiphyseal closure, bone mineralization and metabolic health, which is why affected men are also tall with open growth plates. Common slip: diagnosing CAH from ambiguous genitalia without checking 17-OHP.",
+    ref: "Repro-3 · LO4d · Aromatase (CYP19A1) deficiency: virilized 46,XX with uterus, no breasts at puberty, tall with open epiphyses in both sexes; 17-OHP normal (unlike CAH)"
   },
   {
     id: "R3-19", lec: "R3", lo: "LO1 / LO2a", topic: "Same presentation, different karyotype", figure: "r3XXvsXXY", priority: "must", difficulty: "hard",
@@ -197,3 +167,104 @@ QUESTIONS.push(
     ])
   });
 })();
+
+
+/* =====================================================================
+   Repro 3 — BATCH 3 (lec "R3")  ids R3-21 … R3-26
+   Memory-recall MCQs (short stems, 5 options), added on request.
+   Explanation = core reason, then "The other options fail:" rule-outs; ref ends with
+   the High-Yield Takeaway. Correct option sits at a balanced index (answer
+   is not always 0 in this block); the quiz still shuffles display order.
+   R3-21  LO1 / LO4          Defective gene by DSD
+   R3-22  LO2a / LO2b / LO2c Karyotype by syndrome
+   R3-23  LO3                Origin and timing of GnRH-neuron migration
+   R3-24  LO2c               Turner hallmark finding
+   R3-25  LO5                Hormone profile in cryptorchidism
+   R3-26  LO4a               Internal organs in a virilized 46,XX CAH infant
+   ===================================================================== */
+QUESTIONS.push(
+  {
+    id: "R3-21", lec: "R3", lo: "LO1 / LO4", topic: "Defective gene by DSD", priority: "must", difficulty: "easy",
+    stem: "Which pairing of defective gene and disorder of sex development is correct?",
+    options: [
+      "Androgen receptor gene — complete androgen insensitivity",
+      "SRD5A2 — aromatase deficiency",
+      "CYP19A1 — 5α-reductase deficiency",
+      "SRY — Kallmann syndrome",
+      "CYP21 (21-hydroxylase) — Swyer syndrome with streak gonads and a uterus"
+    ],
+    answer: 0,
+    explanation: "CAIS is caused by mutations in the androgen receptor gene, so testosterone and DHT are made but cannot act. The other options fail: SRD5A2 encodes 5α-reductase type 2 and CYP19A1 encodes aromatase (the two are swapped); SRY mutation causes Swyer syndrome (46,XY female), not Kallmann; Kallmann is failed GnRH-neuron migration; CYP21 deficiency is CAH.",
+    ref: "Repro-3 · LO1/LO4 · Gene map: SRY → Swyer (loss) / 46,XX male (gain) · AR → CAIS · SRD5A2 → 5α-reductase deficiency · CYP19A1 → aromatase deficiency · CYP21 → classic CAH."
+  },
+  {
+    id: "R3-22", lec: "R3", lo: "LO2a / LO2b / LO2c", topic: "Karyotype by syndrome", priority: "must", difficulty: "easy",
+    stem: "Which pairing of karyotype and syndrome is correct?",
+    options: [
+      "47,XXY — Jacobs syndrome",
+      "45,X — Swyer syndrome",
+      "46,XY — Turner syndrome",
+      "47,XYY — Jacobs syndrome",
+      "46,XX — complete androgen insensitivity"
+    ],
+    answer: 3,
+    explanation: "Jacobs syndrome is 47,XYY, from paternal meiosis II nondisjunction (YY sperm) or post-zygotic mitotic error; affected males are tall with normal testosterone and normal fertility. The other options fail: 47,XXY is Klinefelter; 45,X is Turner; 46,XY with streak gonads is Swyer; CAIS is 46,XY, not 46,XX.",
+    ref: "Repro-3 · LO2a/LO2b/LO2c · 45,X Turner · 47,XXY Klinefelter · 47,XYY Jacobs · 46,XY female = Swyer or CAIS · 46,XX male = SRY translocation."
+  },
+  {
+    id: "R3-23", lec: "R3", lo: "LO3", topic: "Origin and timing of GnRH-neuron migration", priority: "should", difficulty: "easy",
+    stem: "In Kallmann syndrome, GnRH-producing neurons fail to migrate. From where to where, and when, does this migration normally happen?",
+    options: [
+      "From the olfactory placode to the hypothalamus, at about 6–8 weeks of gestation",
+      "From the hypothalamus to the anterior pituitary, at about 20 weeks of gestation",
+      "From the neural crest to the posterior pituitary, at about 4 weeks of gestation",
+      "From the olfactory placode to the anterior pituitary, at puberty",
+      "From the gonadal ridge to the hypothalamus, at about 10–12 weeks of gestational age"
+    ],
+    answer: 0,
+    explanation: "GnRH neurons arise in the olfactory placode and migrate along the developing olfactory tract into the hypothalamus at about 6–8 wGA, which is why their failure travels with anosmia or hyposmia. The other options fail: GnRH neurons end in the hypothalamus and reach the pituitary only by the portal system; the posterior pituitary holds ADH/oxytocin terminals; migration is fetal, not pubertal; the gonadal ridge makes gonads.",
+    ref: "Repro-3 · LO3 · Kallmann = GnRH neurons stuck in the olfactory placode (6–8 wGA) → ↓ GnRH, ↓ FSH/LH, ↓ sex steroids + anosmia; 46,XX or 46,XY."
+  },
+  {
+    id: "R3-24", lec: "R3", lo: "LO2c", topic: "Turner hallmark finding", priority: "must", difficulty: "easy",
+    stem: "Which physical finding is a hallmark of Turner syndrome (45,X)?",
+    options: [
+      "Tall stature with long extremities",
+      "Clitoromegaly at birth",
+      "Cubitus valgus with short stature",
+      "A short, blind-ending vagina",
+      "Anosmia with absent puberty"
+    ],
+    answer: 2,
+    explanation: "Turner syndrome shows short stature, a short webbed neck, low-set ears and hairline, a shield chest with widely spaced nipples and cubitus valgus (outward-angled forearm), with streak ovaries, bicuspid aortic valve, coarctation and horseshoe kidney. The other options fail: tall stature with long limbs fits Klinefelter, XYY or aromatase deficiency; clitoromegaly fits 46,XX CAH; a blind-ending vagina fits CAIS; anosmia fits Kallmann.",
+    ref: "Repro-3 · LO2c · Turner (45,X): short, webbed neck, cubitus valgus, shield chest · streak ovaries (↓E, ↑FSH/LH) · bicuspid aortic valve, coarctation, horseshoe kidney."
+  },
+  {
+    id: "R3-25", lec: "R3", lo: "LO5", topic: "Hormone profile in cryptorchidism", priority: "should", difficulty: "easy",
+    stem: "In bilateral cryptorchidism, which laboratory pattern is typical?",
+    options: [
+      "Low FSH and LH, because cryptorchidism itself causes GnRH deficiency",
+      "High inhibin with low FSH, because the warm undescended testis overproduces Sertoli-cell products",
+      "Low testosterone with low LH, matching hypogonadotropic hypogonadism",
+      "Low sperm count and low inhibin with high FSH, from the testes' higher temperature",
+      "High DHT with low testosterone, from excess 5α-reductase in the abdomen"
+    ],
+    answer: 3,
+    explanation: "An undescended testis sits at body temperature instead of 35–36°C, impairing spermatogenesis and Sertoli function: sperm count and inhibin fall, so FSH rises from lost feedback. The other options fail: low gonadotropins describe Kallmann, which can cause cryptorchidism but is not caused by it; inhibin falls rather than rises; low T with low LH is a central defect; 5α-reductase is not increased.",
+    ref: "Repro-3 · LO5 · Cryptorchidism: ↑ temperature → ↓ sperm, ↓ inhibin, ↑ FSH; orchiopexy by 6–18 mo (ideally 12) reduces but does not remove cancer risk."
+  },
+  {
+    id: "R3-26", lec: "R3", lo: "LO4a", topic: "Internal organs in a virilized 46,XX CAH infant", priority: "must", difficulty: "easy",
+    stem: "A 46,XX infant with 21-hydroxylase deficiency has virilized external genitalia. What are her internal reproductive organs?",
+    options: [
+      "Testes are present, because high adrenal androgens convert the bipotential gonad into a testis",
+      "The uterus is absent, because adrenal androgens regress the Müllerian ducts",
+      "Ovaries, uterus and fallopian tubes are present; only the external genitalia are virilized",
+      "Streak gonads with a uterus are present, as in Swyer syndrome",
+      "Full SEED structures persist and the Müllerian ducts are completely absent"
+    ],
+    answer: 2,
+    explanation: "Excess adrenal androgens virilize the external genitalia (clitoromegaly, labial fusion), but a 46,XX fetus has ovaries and no Sertoli cells, so there is no AMH and the Müllerian ducts form a normal uterus and tubes. The other options fail: gonadal sex follows SRY, not androgens; Müllerian regression needs AMH, not androgen; streak gonads belong to Swyer and Turner; adrenal androgen does not create a male internal tract with Müllerian loss.",
+    ref: "Repro-3 · LO4a · 46,XX CAH: ovaries + uterus + tubes intact (no AMH); ambiguous external genitalia; ↑ 17-OHP is the 21-OH marker (salt wasting if severe)."
+  }
+);

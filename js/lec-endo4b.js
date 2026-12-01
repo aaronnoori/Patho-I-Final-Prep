@@ -68,60 +68,36 @@ QUESTIONS.push(
     ref: "Endo-4 · LO2d · Type 2: insulin resistance → compensatory ↑insulin and ↑C peptide early; β cells fail under excess demand → both fall as disease progresses. C peptide marks endogenous insulin"
   },
   {
-    id: "N4-14", lec: "N4", lo: "LO2a", topic: "What else changes insulin secretion", priority: "should", difficulty: "hard",
-    stem: "A patient with acromegaly and a second patient on long-term high-dose glucocorticoids are both found to have fasting insulin concentrations above the reference range, despite neither receiving any treatment that stimulates the pancreas. Which explanation is most consistent with the regulation of insulin secretion described in the lecture?",
-    options: [
-      "Growth hormone and cortisol both increase insulin secretion, and both also oppose insulin's action, so the raised insulin reflects a response to the hyperglycemia they cause",
-      "Growth hormone and cortisol both inhibit insulin secretion, so the raised insulin must indicate a coexisting insulinoma in each of these two patients",
-      "Growth hormone and cortisol act only on the liver, so insulin secretion is unaffected and the raised measurements reflect reduced hepatic clearance of insulin",
-      "Growth hormone and cortisol stimulate somatostatin release from the δ cells, and somatostatin in turn increases insulin output from the neighbouring β cells",
-      "Growth hormone and cortisol are α agonists at the β cell, and α-adrenergic stimulation is the principal pathway by which the transport of insulin into target cells is promoted"
-    ],
+    id: "N4-14", lec: "N4", lo: "LO2b", topic: "β-cell insulin secretion chain (GLUT-2 → K⁺-ATP)", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the β-cell glucose-stimulated insulin secretion chain in order, from glucose entry to exocytosis. Then state which step a sulfonylurea and diazoxide each act on, and in which direction.",
+    recall: "Glucose → GLUT-2 → glucokinase → metabolism → ↑ATP/ADP → ATP-sensitive K⁺ channel closes → depolarization → voltage-gated Ca²⁺ channels open → Ca²⁺ influx → insulin exocytosis\nSulfonylurea closes the K⁺-ATP channel → ↑insulin\nDiazoxide holds the K⁺-ATP channel open → ↓insulin",
     answer: 0,
-    explanation: "Insulin secretion answers to more than glucose. The lecture lists hyperglycemia, growth hormone and cortisol as factors that increase insulin secretion, and hypoglycemia and somatostatin as factors that decrease it; it adds that β agonists promote transport of insulin into the cell while α agonists inhibit it. Growth hormone and cortisol both belong on the stimulatory list and both are also counter-regulatory hormones that oppose insulin's action in the periphery, raising blood glucose — GH by inhibiting glucose utilisation and promoting the use of fat, cortisol by driving gluconeogenesis and reducing adipose insulin sensitivity. The result in acromegaly and in glucocorticoid excess is the same: insulin resistance with a compensatory rise in insulin, which is why glucose intolerance accompanies both. Option (b) inverts the listed direction. Option (c) ignores the direct secretory effect. Option (d) reverses somatostatin, which inhibits. And option (e) reverses the adrenergic rule as well as miscasting the two hormones.",
-    ref: "Endo-4 · LO2a · ↑insulin secretion: hyperglycemia, GH, cortisol. ↓insulin secretion: hypoglycemia, somatostatin. β agonists promote insulin transport into cells, α agonists inhibit it"
+    explanation: "The K⁺-ATP channel is the link between metabolism and membrane voltage: ATP from glucose closes it, K⁺ stops leaving, and the cell depolarizes enough to open voltage-gated Ca²⁺ channels. Drugs act at that same channel, which is why a sulfonylurea can cause hypoglycemia and diazoxide treats an insulinoma. Common slip: saying ATP opens the K⁺ channel, or that diazoxide blocks glucose entry.",
+    ref: "Endo-4 · LO2b · GLUT-2 → ATP → K⁺-ATP closes → depolarize → Ca²⁺ in → insulin. Sulfonylurea closes the channel; diazoxide holds it open"
   },
   {
-    id: "N4-15", lec: "N4", lo: "LO2a / LO2c", topic: "The islet cell that restrains both neighbours", priority: "should", difficulty: "medium",
-    stem: "A tumour arising from the delta cells of the islets of Langerhans secretes large amounts of their normal product. Which combination of effects on the other two major islet hormones is expected, and why?",
-    options: [
-      "Both insulin and glucagon fall, because somatostatin from the δ cells inhibits the secretion of each of them",
-      "Insulin falls and glucagon rises, because somatostatin inhibits the β cell while relieving the inhibition that insulin normally exerts on the α cell",
-      "Both insulin and glucagon rise, because somatostatin is the principal stimulus to islet secretion and acts on the β and α cells in parallel",
-      "Insulin rises and glucagon falls, because somatostatin acts as a glucose-sensing signal that mimics the fed state within the islet",
-      "Neither changes, because somatostatin from the δ cells acts only on the anterior pituitary to inhibit growth hormone and has no action within the islet"
-    ],
+    id: "N4-15", lec: "N4", lo: "LO2a / LO2c", topic: "Islet cells and secretion modifiers", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Name the three main islet cell types with their approximate share, hormone and main stimulus. Then list two factors that increase and two that decrease insulin secretion.",
+    recall: "β (≈65%) → insulin; ↑glucose (also amino acids)\nα (≈20%) → glucagon; ↓glucose, ↑amino acids (protein meal)\nδ (≈10%) → somatostatin; inhibits both insulin and glucagon\n↑Insulin: hyperglycemia, GH, cortisol (β agonists also ↑)\n↓Insulin: hypoglycemia, somatostatin (α agonists also ↓)",
     answer: 0,
-    explanation: "The islets of Langerhans make up only 1 to 2% of pancreatic mass but contain four cell types: β cells, about 65%, secreting insulin; α cells, about 20%, secreting glucagon; δ cells, about 10%, secreting somatostatin; and other cells secreting pancreatic polypeptide. Somatostatin appears on the inhibitory list for both of the major islet hormones — the lecture names it among the factors that decrease insulin secretion and among those that inhibit glucagon secretion — so a δ-cell tumour suppresses both. Option (b) is a tempting partial truth, since insulin does inhibit glucagon, but it ignores somatostatin's direct inhibition of the α cell. Options (c) and (d) reverse the direction. Option (e) confines somatostatin to the hypothalamic role it also has, where it inhibits GH release from the anterior pituitary; the same peptide is made locally by δ cells and acts within the islet, which is a good illustration of one molecule acting as a hormone in one setting and a paracrine in another.",
-    ref: "Endo-4 · LO2a/LO2c · Islet cells: β 65% insulin, α 20% glucagon, δ 10% somatostatin. Somatostatin inhibits both insulin and glucagon secretion"
+    explanation: "Somatostatin is a paracrine brake on both neighbours, so a δ-cell tumour lowers insulin and glucagon together. A protein meal raises glucagon as well as insulin so that the insulin released for the amino acids does not drop glucose. GH and cortisol raise insulin secretion indirectly by opposing insulin's action and raising glucose. Common slip: having somatostatin inhibit glucagon but stimulate insulin.",
+    ref: "Endo-4 · LO2a/LO2c · β 65% insulin, α 20% glucagon, δ 10% somatostatin (inhibits both). ↑insulin: glucose, GH, cortisol; ↓insulin: hypoglycemia, somatostatin"
   },
   {
-    id: "N4-16", lec: "N4", lo: "LO1a", topic: "How PTH's message gets inside the cell", priority: "should", difficulty: "medium",
-    stem: "An investigator shows that PTH's effects on both bone and kidney are abolished in cells engineered to lack a particular G protein, and that the same effects can be reproduced in normal cells by a membrane-permeable analogue of a second messenger. Which mechanism does this identify, and what does it imply about PTH's classification?",
-    options: [
-      "PTH acts through a Gs protein and cyclic AMP, consistent with its being a peptide hormone acting at a cell-surface receptor",
-      "PTH acts through a Gs protein and cyclic AMP, consistent with its being a steroid hormone that must first be converted at the cell surface before entering the nucleus",
-      "PTH acts through an intracellular receptor and cyclic AMP, since peptide hormones cross the plasma membrane freely and bind receptors within the cytoplasm",
-      "PTH acts through a receptor tyrosine kinase, and the second messenger result reflects an unrelated downstream branch of that same signalling cascade",
-      "PTH acts through a nuclear receptor binding DNA directly, which is why its effects on bone and kidney take several days to become measurable"
-    ],
+    id: "N4-16", lec: "N4", lo: "LO1a / LO1b", topic: "PTH: arrow chain to calcium and phosphate", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the PTH response as an arrow chain from the stimulus to its effects on bone, kidney and (indirectly) gut. Include its signalling pathway and how it reaches the osteoclast. What happens to serum Ca²⁺ and phosphate?",
+    recall: "↓Ionized Ca²⁺ → chief cells → PTH → Gs → cAMP\nBone: PTH receptor on osteoblasts → RANKL → osteoclast activation → resorption (releases Ca²⁺ + phosphate)\nKidney: ↑Ca²⁺ reabsorption; ↓phosphate reabsorption (phosphaturia); ↑1α-hydroxylase → calcitriol → ↑gut Ca²⁺ absorption\nNet: Ca²⁺ ↑, phosphate ↓",
     answer: 0,
-    explanation: "PTH is a peptide, so it is water-soluble and cannot cross the plasma membrane; its receptor is therefore at the cell surface. The lecture states that PTH's actions on bone and kidney are direct and mediated by Gs protein and cAMP, which is exactly the experimental result described — remove the G protein and signalling fails, supply the second messenger and the response is restored. That classification carries through to the time course, because second messenger systems act within minutes, which fits PTH's role as the rapid responder to a fall in ionized calcium: the gland increases PTH within minutes of a fall in ECF calcium. Contrast this with the lipid-soluble hormones in the same system: calcitriol is a steroid-like hormone acting on an intracellular receptor to induce transcription of calbindin, a slower process taking hours. Option (b) misclassifies PTH as a steroid. Option (c) wrongly has a peptide crossing the membrane. Tyrosine kinase receptors belong to insulin and IGF, and nuclear receptors to the lipid-soluble group.",
-    ref: "Endo-4 · LO1a · PTH is a peptide acting at a surface receptor through Gs and cAMP on bone and kidney — minutes, not hours; calcitriol instead acts on an intracellular receptor to induce calbindin"
+    explanation: "PTH is a peptide acting through Gs and cAMP within minutes. Osteoclasts lack PTH receptors, so PTH works through osteoblasts, which signal with RANKL. Bone resorption releases phosphate as well as calcium, but the renal phosphaturia more than offsets it, which is why PTH excess gives hypophosphatemia. Ionized calcium, not total, is the regulated variable. Common slip: having PTH act directly on osteoclasts, or raising phosphate.",
+    ref: "Endo-4 · LO1a/LO1b · ↓Ca²⁺ → PTH (Gs/cAMP) → osteoblast RANKL → osteoclasts; kidney ↑Ca²⁺ reabsorption, phosphaturia, ↑1α-hydroxylase. Net Ca²⁺ ↑, phosphate ↓"
   },
   {
-    id: "N4-17", lec: "N4", lo: "LO1c", topic: "What calcitriol does away from the gut", priority: "should", difficulty: "hard",
-    stem: "A patient receiving high-dose vitamin D supplementation develops hypercalcemia and hyperphosphatemia together. Which combination of calcitriol's actions best explains a rise in both ions at once, and how does it differ from the pattern produced by PTH?",
-    options: [
-      "Calcitriol increases intestinal absorption and renal reabsorption of both calcium and phosphate and stimulates bone resorption, whereas PTH raises calcium but is phosphaturic",
-      "Calcitriol increases intestinal absorption of calcium only, so the hyperphosphatemia must have a separate cause, while PTH raises both ions together from bone",
-      "Calcitriol acts solely on bone to release both ions, having no renal or intestinal action, whereas PTH acts solely on the intestine and raises calcium alone",
-      "Calcitriol increases renal excretion of both ions, so hypercalcemia occurring together with hyperphosphatemia excludes vitamin D excess and points instead to primary hyperparathyroidism",
-      "Calcitriol and PTH produce identical patterns, since calcitriol's actions are entirely mediated by its ability to stimulate PTH secretion from the parathyroid gland"
-    ],
+    id: "N4-17", lec: "N4", lo: "LO1c", topic: "Vitamin D activation chain and actions", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write vitamin D's activation chain from skin to active hormone, naming the organ for each hydroxylation, which form is measured to assess stores, and what stimulates the final step. Then give calcitriol's effect on serum Ca²⁺ and phosphate and its receptor type.",
+    recall: "7-dehydrocholesterol (skin, UV) or diet → cholecalciferol (D₃) → liver → 25-hydroxycholecalciferol (storage form, measured) → kidney 1α-hydroxylase (↑ by PTH, ↓phosphate) → 1,25-dihydroxycholecalciferol (calcitriol)\nCalcitriol → intracellular receptor → calbindin → ↑gut Ca²⁺ and phosphate absorption; ↑renal reabsorption of both; bone resorption + mineralization\nNet: Ca²⁺ ↑ and phosphate ↑",
     answer: 0,
-    explanation: "Calcitriol's main effect is at the intestine, where it induces the calcium-binding protein calbindin D and promotes absorption of dietary calcium and phosphate — note both ions. But it acts at two further sites: it increases reabsorption of calcium and phosphate by the kidney, and at bone it stimulates resorption of old bone while promoting mineralization of new bone. Every one of those actions moves calcium and phosphate in the same direction, which is why an excess raises both and why calcitriol is the hormone that supplies the raw material for mineralization. PTH behaves differently at the kidney: it increases calcium reabsorption but inhibits the Na⁺-phosphate cotransporter in the proximal tubule, causing phosphaturia, so primary hyperparathyroidism gives a high calcium with a low phosphate. Holding that contrast makes the laboratory patterns easy to separate. Option (b) truncates calcitriol's actions, option (c) swaps the two hormones' target organs, option (d) reverses the renal handling, and option (e) wrongly makes calcitriol act through PTH.",
-    ref: "Endo-4 · LO1c · Calcitriol raises Ca²⁺ and phosphate together (intestinal absorption via calbindin, renal reabsorption, bone resorption plus mineralization); PTH raises Ca²⁺ but is phosphaturic"
+    explanation: "The liver step is unregulated, so 25-hydroxycholecalciferol reflects stores; the renal 1α-hydroxylase is the controlled step. Calcitriol raises calcium and phosphate together, which is why vitamin D toxicity gives hypercalcemia with hyperphosphatemia, whereas PTH raises calcium but drops phosphate. Deficiency gives rickets in children and osteomalacia in adults. Common slip: measuring calcitriol to judge vitamin D stores.",
+    ref: "Endo-4 · LO1c · Skin/diet D₃ → liver 25-OH → kidney 1α-hydroxylase (PTH) → calcitriol → calbindin. Raises Ca²⁺ and phosphate together"
   },
   {
     id: "N4-18", lec: "N4", lo: "LO1b", topic: "Who stimulates resorption and who stops it", figure: "n4Remodel", priority: "should", difficulty: "medium",
@@ -138,32 +114,20 @@ QUESTIONS.push(
     ref: "Endo-4 · LO1b · Remodelling ~5–10%/year; resorption stimulated by PTH and calcitriol, inhibited by calcitonin. Osteoclasts resorb, osteoblasts form; PTH reaches osteoclasts via RANKL on osteoblasts"
   },
   {
-    id: "N4-19", lec: "N4", lo: "LO2d", topic: "Where long-standing diabetes does its damage", priority: "must", difficulty: "medium",
-    stem: "A 64-year-old man with poorly controlled type 2 diabetes of twenty years' duration has numbness affecting both feet and the fingertips of both hands in a symmetrical distribution, a painless ulcer under the first metatarsal head, and deteriorating vision. Which statement best accounts for this combination?",
-    options: [
-      "These are the characteristic systemic complications of diabetes: a glove and stocking peripheral neuropathy, foot ulceration from that neuropathy with vascular disease, and retinopathy",
-      "These findings indicate a separate neurological disease, since diabetic complications are confined to the kidney and the large vessels and spare the peripheral nerves and the retina entirely",
-      "The ulcer indicates that his neuropathy is purely motor, since a painless lesion can only arise where muscle weakness has altered the mechanics of weight bearing",
-      "The visual deterioration reflects the osmotic effect of hyperglycemia on the lens alone, which is fully reversible within hours of correcting the blood glucose",
-      "These complications occur only in type 1 diabetes, where insulin deficiency is absolute, so his diagnosis of type 2 diabetes should be revised to type 1"
-    ],
+    id: "N4-19", lec: "N4", lo: "LO1d", topic: "Parathyroid disorders: arrow table", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Give serum Ca²⁺, phosphate and PTH arrows for primary hyperparathyroidism, secondary hyperparathyroidism of chronic kidney disease, and hypoparathyroidism after thyroidectomy, with the key clinical clue of each.",
+    recall: "Primary hyperPTH (adenoma): Ca²⁺ ↑, phosphate ↓, PTH ↑ — stones, bones, constipation\nSecondary hyperPTH (CKD): Ca²⁺ ↓ or normal, phosphate ↑, PTH ↑↑ — failing kidney retains phosphate and makes little calcitriol; all four glands hyperplastic\nHypoparathyroidism (post-thyroidectomy): Ca²⁺ ↓, phosphate ↑, PTH ↓ — perioral numbness, carpal spasm (tetany)",
     answer: 0,
-    explanation: "The systemic complications of diabetes are a defined list and this patient has three of them. Peripheral neuropathy occurs in a glove and stocking pattern, affecting the most distal territory of the longest nerves first and symmetrically, which matches the feet and fingertips described. Foot ulceration follows from the combination of that peripheral neuropathy, which removes the protective pain that would otherwise prompt offloading, and vascular disease that impairs healing — which is why the ulcer is painless and sits over a pressure point. Diabetic retinopathy accounts for the failing vision and can progress to blindness. The fourth item on the list is cardiovascular disease, with diabetes a major risk factor for myocardial infarction. Options (b) and (e) deny that these complications belong to diabetes or to type 2 specifically, when type 2 is the commoner type and complications relate to duration and control. Option (c) misattributes a painless ulcer to motor neuropathy alone, and option (d) reduces retinopathy to a transient lens effect.",
-    ref: "Endo-4 · LO2d · Diabetic complications: glove and stocking peripheral neuropathy, retinopathy progressing to blindness, foot ulcer from neuropathy plus vascular disease, and cardiovascular disease/MI risk"
+    explanation: "In primary disease PTH is autonomous, so calcium rises and phosphaturia drops phosphate. In CKD the gland is responding appropriately to low calcium and high phosphate; the kidney cannot excrete phosphate or make calcitriol, so PTH rises without fixing either. Removing the parathyroids with the thyroid leaves low calcium and high phosphate, with neuromuscular irritability. Common slip: predicting low phosphate in secondary hyperparathyroidism.",
+    ref: "Endo-4 · LO1d · Primary hyperPTH: Ca ↑ P ↓ PTH ↑. CKD secondary: Ca ↓ P ↑ PTH ↑↑. HypoPTH: Ca ↓ P ↑ PTH ↓ (tetany)"
   },
   {
-    id: "N4-20", lec: "N4", lo: "LO2d", topic: "Signs that point to insulin resistance", priority: "should", difficulty: "medium",
-    stem: "A 52-year-old woman with a BMI of 34 is noted to have velvety, thickened, hyperpigmented skin in the axillae and at the back of the neck. She also reports recurrent vaginal candidiasis and intermittently blurred vision. She has had no previous diagnosis. Which statement best interprets these findings?",
-    options: [
-      "They are recognised presenting features of type 2 diabetes, which is often asymptomatic and detected on screening, and she should have her glucose measured",
-      "They are recognised presenting features of type 1 diabetes, and the absence of weight loss and ketoacidosis means the disease must be at a very early autoimmune stage",
-      "Velvety hyperpigmented skin in the flexures is a feature of Addison disease, so the priority is to assess the hypothalamic–pituitary–adrenal axis rather than glucose",
-      "Recurrent candidiasis and blurred vision are unrelated to glucose metabolism, so these findings should be investigated as three separate and independent problems",
-      "These findings indicate established diabetic complications and therefore establish that her diabetes has been present for at least fifteen to twenty years"
-    ],
+    id: "N4-20", lec: "N4", lo: "LO2d", topic: "Type 1 vs type 2 diabetes and DKA", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Contrast type 1 and type 2 diabetes: mechanism, insulin and C-peptide levels, ketoacidosis risk and why, typical onset, and one skin sign of insulin resistance. Then list the DKA lab picture.",
+    recall: "Type 1: autoimmune β-cell destruction; insulin and C-peptide ↓↓; DKA prone (no insulin → unopposed lipolysis and ketogenesis); young, abrupt onset\nType 2: insulin resistance; insulin and C-peptide ↑ early, ↓ late; rarely DKA (residual insulin suppresses ketogenesis); ≥45, obesity, gradual, strong family history; acanthosis nigricans\nDKA: glucose ↑, ketones, ↑anion-gap metabolic acidosis (↓HCO₃⁻, deep rapid breathing), serum K⁺ high-normal or ↑ but total-body K⁺ depleted",
     answer: 0,
-    explanation: "Type 2 diabetes is often asymptomatic and detected by laboratory screening, so it frequently declares itself through findings like these rather than through the classic polyuria and polydipsia. Acanthosis nigricans — velvety hyperpigmentation of the skin in body folds — is listed among its presentations, along with candida infection, especially vaginitis, and blurry vision. Her age and BMI fit the typical profile, since type 2 develops at 45 or older, obesity is a risk factor, onset is gradual and there is a strong link to family history. The appropriate next step is simply to measure her glucose. Option (b) misassigns the picture to type 1, which presents more abruptly, typically in younger and leaner patients, with weight loss and a tendency to ketoacidosis. Option (c) confuses two kinds of hyperpigmentation: Addison disease darkens elbows, knuckles, nipples and recent scars through raised ACTH and MSH, rather than producing velvety flexural thickening. Option (e) confuses presenting features with the complications of long-standing disease.",
-    ref: "Endo-4 · LO2d · Type 2 is often asymptomatic: acanthosis nigricans, candida vaginitis and blurry vision are presenting features; onset at 45+, obesity a risk factor, gradual onset, strong family history"
+    explanation: "Ketoacidosis needs near-absent insulin, because even small amounts of insulin restrain lipolysis and hepatic ketogenesis; that is why type 2 usually presents without it. Insulin drives K⁺ into cells, so insulin lack and acidosis shift K⁺ out, hiding total-body depletion from osmotic diuresis — insulin treatment then drops K⁺. Type 2 is often found on screening, with acanthosis nigricans, candida vaginitis or blurry vision. Common slip: reading a high serum K⁺ in DKA as total-body excess.",
+    ref: "Endo-4 · LO2d · Type 1: no insulin or C-peptide, DKA. Type 2: resistance, ↑insulin early, rarely DKA, acanthosis. DKA: anion-gap acidosis, ketones, ↑serum K⁺ with total-body depletion"
   }
 );
 
@@ -202,3 +166,104 @@ QUESTIONS.push(
     ])
   });
 })();
+
+
+/* =====================================================================
+   Endo 4 — BATCH 3 (lec "N4")  ids N4-21 … N4-26
+   Memory-recall MCQs (short stems, 5 options), added on request.
+   Explanation = core reason, then "The other options fail:" rule-outs; ref ends with
+   the High-Yield Takeaway. Correct option sits at a balanced index (answer
+   is not always 0 in this block); the quiz still shuffles display order.
+   N4-21  LO2a               Islet share of the pancreas
+   N4-22  LO1b               Source and stimulus of calcitonin
+   N4-23  LO1c               Vitamin D₃ vs D₂ and their sources
+   N4-24  LO1c / LO1d        FGF23 on the kidney
+   N4-25  LO2a / LO2b        GLUT-2 vs GLUT-4
+   N4-26  LO2b / LO2d        Why sulfonylureas need β cells
+   ===================================================================== */
+QUESTIONS.push(
+  {
+    id: "N4-21", lec: "N4", lo: "LO2a", topic: "Islet share of the pancreas", priority: "should", difficulty: "easy",
+    stem: "Islets of Langerhans make up roughly what share of the pancreatic mass, and which islet cell predominates?",
+    options: [
+      "About 20%, with α cells (≈65%) predominating",
+      "About 1–2%, with α cells (≈65%) predominating over β cells",
+      "About 50%, with δ cells (≈65%) predominating",
+      "About 10%, with β cells (≈20%) predominating",
+      "About 1–2%, with β cells (≈65%) predominating"
+    ],
+    answer: 4,
+    explanation: "Endocrine islets are only 1–2% of the pancreas. Within them β cells (≈65%) secrete insulin, α cells (≈20%) glucagon, δ cells (≈10%) somatostatin, and other cells pancreatic polypeptide. The other options fail: islets are a tiny fraction of the gland, not 10–50%; α cells are ≈20%, δ cells ≈10%, and β cells ≈65%, not 20%.",
+    ref: "Endo-4 · LO2a · Islets = 1–2% of pancreas: β 65% (insulin) · α 20% (glucagon) · δ 10% (somatostatin) · PP cells (rest)."
+  },
+  {
+    id: "N4-22", lec: "N4", lo: "LO1b", topic: "Source and stimulus of calcitonin", priority: "must", difficulty: "easy",
+    stem: "Calcitonin is secreted by which cells, and what is its main stimulus?",
+    options: [
+      "Chief cells of the parathyroid glands, in response to a fall in serum Ca²⁺",
+      "Thyroid follicular cells, in response to TSH released from the anterior pituitary",
+      "Parafollicular C cells of the thyroid, in response to a fall in serum Ca²⁺",
+      "Parafollicular C cells of the thyroid, in response to a rise in serum Ca²⁺",
+      "Parathyroid chief cells, in response to a rise in serum phosphate"
+    ],
+    answer: 3,
+    explanation: "Parafollicular C cells of the thyroid secrete calcitonin when serum calcium rises; it lowers Ca²⁺ by inhibiting osteoclasts and increasing renal Ca²⁺ and phosphate excretion. The other options fail: parathyroid chief cells make PTH in response to low ionized Ca²⁺; follicular cells make T₄/T₃ under TSH; a fall in Ca²⁺ stimulates PTH, not calcitonin.",
+    ref: "Endo-4 · LO1b · Chief cells (4 parathyroids) → PTH when ionized Ca²⁺ ↓. Thyroid C cells → calcitonin when Ca²⁺ ↑ (inhibits osteoclasts)."
+  },
+  {
+    id: "N4-23", lec: "N4", lo: "LO1c", topic: "Vitamin D₃ vs D₂ and their sources", priority: "should", difficulty: "easy",
+    stem: "Which statement about the forms of vitamin D is correct?",
+    options: [
+      "Ergocalciferol (D₂) is the animal form made in skin from 7-dehydrocholesterol; cholecalciferol (D₃) is the plant form",
+      "Calcitriol is 25-hydroxycholecalciferol, the active form made by 25-hydroxylation in the liver",
+      "Cholecalciferol (D₃) is the animal form made in skin from 7-dehydrocholesterol; ergocalciferol (D₂) is the plant form",
+      "25-Hydroxylation takes place in the kidney and 1α-hydroxylation then follows in the liver",
+      "UV light converts 7-dehydrocholesterol directly into calcitriol in the skin, so no hepatic or renal hydroxylation is needed"
+    ],
+    answer: 2,
+    explanation: "Cholecalciferol (vitamin D₃) comes from the diet or is made in skin from 7-dehydrocholesterol; ergocalciferol (D₂) is the plant form. The liver makes 25-hydroxycholecalciferol and the kidney's 1α-hydroxylase makes active 1,25-dihydroxycholecalciferol (calcitriol). The other options fail: the first option swaps D₂ and D₃; calcitriol is 1,25-dihydroxy, not 25-hydroxy; the hydroxylation organs are liver then kidney, not the reverse; skin makes only cholecalciferol.",
+    ref: "Endo-4 · LO1c · 7-Dehydrocholesterol (skin) → D₃ cholecalciferol (animal; D₂ ergocalciferol = plant) → liver 25-OH → kidney 1α-OH → calcitriol."
+  },
+  {
+    id: "N4-24", lec: "N4", lo: "LO1c / LO1d", topic: "FGF23 on the kidney", priority: "nice", difficulty: "easy",
+    stem: "FGF23, released from bone (osteocytes) when phosphate is high, has which effects on the kidney?",
+    options: [
+      "It inhibits proximal Na⁺–phosphate reabsorption and suppresses 1α-hydroxylase, lowering calcitriol",
+      "It stimulates proximal Na⁺–phosphate reabsorption and 1α-hydroxylase, raising calcitriol and phosphate",
+      "It inhibits phosphate reabsorption but stimulates 1α-hydroxylase, exactly as PTH does",
+      "It increases distal Ca²⁺ reabsorption through calbindin and has no effect on phosphate",
+      "It activates renal 25-hydroxylase, increasing the storage form of vitamin D in plasma"
+    ],
+    answer: 0,
+    explanation: "FGF23 is a phosphaturic hormone: it reduces proximal tubular Na⁺–phosphate cotransport and suppresses renal 1α-hydroxylase, so phosphate excretion rises and calcitriol (and therefore gut phosphate absorption) falls. The other options fail: the first option is the reverse of FGF23's action; PTH stimulates 1α-hydroxylase while FGF23 suppresses it; calbindin is a calcitriol-induced gut protein; 25-hydroxylation is hepatic.",
+    ref: "Endo-4 · LO1c/LO1d · FGF23 (bone) = phosphaturic: ↓ NaPi reabsorption + ↓ 1α-hydroxylase → ↓ phosphate and ↓ calcitriol. PTH shares the phosphaturia but ↑ 1α-hydroxylase."
+  },
+  {
+    id: "N4-25", lec: "N4", lo: "LO2a / LO2b", topic: "GLUT-2 vs GLUT-4", priority: "must", difficulty: "easy",
+    stem: "Which pairing of glucose transporter, location and insulin dependence is correct?",
+    options: [
+      "GLUT-4 — pancreatic β cell — insulin-independent glucose sensor for insulin release",
+      "GLUT-2 — pancreatic β cell — insulin-independent, lets the β cell sense blood glucose",
+      "GLUT-2 — skeletal muscle and adipose tissue — inserted into the membrane by insulin",
+      "GLUT-4 — skeletal muscle and adipose tissue — always in the membrane, insulin-independent",
+      "GLUT-2 — pancreatic α cell — opened by glucagon to trigger its own release"
+    ],
+    answer: 1,
+    explanation: "GLUT-2 lets glucose enter the β cell in proportion to its blood level without insulin, starting the ATP → K⁺-ATP channel closure → depolarization → Ca²⁺ influx chain. GLUT-4 is the insulin-regulated transporter that insulin inserts into muscle and adipose membranes. The other options fail: the β-cell sensor is GLUT-2, not GLUT-4; muscle and fat use insulin-dependent GLUT-4, not GLUT-2; GLUT-4 is held in vesicles until insulin acts; glucagon does not open GLUT-2.",
+    ref: "Endo-4 · LO2a/LO2b · GLUT-2 = β-cell glucose sensor, insulin-independent. GLUT-4 = muscle/adipose, inserted by insulin (fails in insulin resistance)."
+  },
+  {
+    id: "N4-26", lec: "N4", lo: "LO2b / LO2d", topic: "Why sulfonylureas need β cells", priority: "must", difficulty: "easy",
+    stem: "Why are sulfonylureas used for type 2 diabetes but ineffective in type 1?",
+    options: [
+      "They close β-cell K⁺-ATP channels to release insulin, so they need surviving β cells",
+      "They sensitize GLUT-4 in muscle and adipose, which is absent in type 1 diabetes",
+      "They open β-cell K⁺-ATP channels, which are already fully open in type 1 diabetes",
+      "They act directly on the insulin receptor, which is down-regulated in type 1 diabetes",
+      "They inhibit glucagon from α cells, which are destroyed alongside β cells in type 1"
+    ],
+    answer: 0,
+    explanation: "Sulfonylureas bind the sulfonylurea receptor on the β-cell ATP-sensitive K⁺ channel and close it as ATP does, depolarizing the cell and opening Ca²⁺ channels so insulin is released. Type 1 diabetes destroys the β cells, leaving nothing to stimulate. The other options fail: sulfonylureas act on β cells, not GLUT-4 or the insulin receptor; opening the channel is diazoxide's action, which blocks insulin release; type 1 destroys β cells, not α cells.",
+    ref: "Endo-4 · LO2b/LO2d · Same K⁺-ATP channel, opposite actions: sulfonylurea closes it (↑ insulin; type 2) · diazoxide holds it open (↓ insulin; insulinoma)."
+  }
+);

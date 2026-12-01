@@ -1,11 +1,22 @@
-/* Practice quiz: one question at a time, question map, flags, cross-out, saved progress */
+/* Practice quiz: one question at a time, question map, flags, cross-out, saved progress.
+   type:"recall" items (Active Recall) hide the options: scratchpad → Reveal → self-grade.
+   Self-grade is stored in st.ans like an MCQ choice (0 = got it = q.answer, 1 = missed), so the
+   tracker, map, Retry missed and localStorage treat both kinds identically. */
 const Quiz = (() => {
   const LECS = Object.fromEntries(LECTURES.map(([c, cls, short]) => [c, [cls, short]]));
   const KEY = "patho-quiz-v1";
-  let st = { ans: {}, flag: {}, cross: {}, optOrder: {} };
-  let list = [], cur = 0, seqOrder = [];
+  const fresh = () => ({ ans: {}, flag: {}, cross: {}, optOrder: {}, retry: [], rcv: 1 });
+  let st = { ans: {}, flag: {}, cross: {}, optOrder: {}, retry: [] };
+  let list = [], cur = 0, seqOrder = [], typeF = "all";
+  const rev = {}, pad = {};                 // per-session: revealed recall cards, scratchpad text
+  const isRecall = q => q.type === "recall";
 
-  const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(st, s); } catch (e) {} };
+  const load = () => {
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(st, s); } catch (e) {}
+    if (!Array.isArray(st.retry)) st.retry = [];
+    // One-time migration: these ids were MCQs before; drop their old MCQ answers so they start unanswered
+    if (!st.rcv) { QUESTIONS.filter(isRecall).forEach(q => { delete st.ans[q.id]; delete st.cross[q.id]; delete st.optOrder[q.id]; }); st.rcv = 1; save(); }
+  };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const byId = id => QUESTIONS.find(q => q.id === id);
@@ -36,6 +47,11 @@ const Quiz = (() => {
     if (st.ans[id] === undefined) return "un";
     return st.ans[id] === byId(id).answer ? "c" : "w";
   }
+  // Missed questions within the current lecture + type filters
+  function missedIds() {
+    const L = $("fLecture").value;
+    return QUESTIONS.filter(q => (L === "all" || q.lec === L) && (typeF === "all" || (typeF === "recall") === isRecall(q)) && status(q.id) === "w").map(q => q.id);
+  }
   function buildList(keepCurrent) {
     const curId = list[cur];
     const L = $("fLecture").value, S = $("fStatus").value, O = $("fOrder").value, P = $("fPriority").value, D = $("fDiff").value, G = $("fFig").value;
@@ -47,6 +63,9 @@ const Quiz = (() => {
       if (L !== "all" && q.lec !== L) return false;
       if (P !== "all" && q.priority !== P) return false;
       if (D !== "all" && q.difficulty !== D) return false;
+      if (typeF === "mcq" && isRecall(q)) return false;
+      if (typeF === "recall" && !isRecall(q)) return false;
+      if (S === "retry" && !st.retry.includes(id)) return false;
       if (G === "fig" && !q.figure) return false;
       if (G === "nofig" && q.figure) return false;
       if (S === "un" && st.ans[id] !== undefined) return false;
@@ -61,6 +80,7 @@ const Quiz = (() => {
     const card = $("qCard");
     if (!list.length) { card.innerHTML = '<div class="empty">No questions match these filters.</div>'; renderSide(); return; }
     const q = byId(list[cur]);
+    if (isRecall(q)) return renderRecall(q, card);
     const order = optOrder(q);
     const chosen = st.ans[q.id];
     const done = chosen !== undefined;
@@ -97,6 +117,44 @@ const Quiz = (() => {
     if ($("retryBtn")) $("retryBtn").onclick = () => retry(q.id);
     renderSide();
   }
+  function chips(q) {
+    return `<span class="chip ${(LECS[q.lec] || ["", q.lec])[0]}">${(LECS[q.lec] || ["", q.lec])[1]}</span> <span class="chip prio-${q.priority}">${{ must: "Must know", should: "Should know", nice: "Nice to know" }[q.priority]}</span> <span class="chip">${q.difficulty[0].toUpperCase() + q.difficulty.slice(1)}</span> ${q.lo ? `<span class="chip">${esc(q.lo)}</span> ` : ""}<span class="chip">${esc(q.topic)}</span>`;
+  }
+  function renderRecall(q, card) {
+    const graded = st.ans[q.id] !== undefined, shown = graded || rev[q.id];
+    const got = st.ans[q.id] === q.answer;
+    let h = `<div class="qhead"><div>${chips(q)}</div>
+      <div class="note"><span class="rc-pill">Active Recall</span>Question ${cur + 1} of ${list.length} <button class="btn" id="flagBtn" style="margin-left:8px">${st.flag[q.id] ? "★ Flagged" : "☆ Flag"}</button></div></div>
+      <p class="stem">${esc(q.stem)}</p>`;
+    if (!shown) {
+      h += `<div class="rc-box"><input type="text" class="rc-pad" id="rcPad" placeholder="Type your answer or recall it mentally..." autocomplete="off" spellcheck="false" value="${esc(pad[q.id] || "")}"><button class="btn primary" id="rcReveal">Reveal Answer</button></div>`;
+    } else {
+      const { meta, take } = splitRef(q.ref);
+      if (pad[q.id]) h += `<p class="rc-mine"><b>Your answer:</b> ${esc(pad[q.id])}</p>`;
+      h += `<div class="callout explain rc-out${graded ? (got ? " ok" : " bad") : ""}"><div class="rc-label">Answer</div>`
+        + `<div class="rc-ans">${String(q.recall).split("\n").map(l => `<b>${esc(l)}</b>`).join("")}</div>`
+        + (take ? `<p class="takeaway">${esc(take)}</p>` : "")
+        + `<details class="breakdown"${graded && !got ? " open" : ""}><summary>Full breakdown</summary><p>${esc(q.explanation)}</p></details>`
+        + (meta ? `<div class="ref">📎 ${esc(meta)}</div>` : "") + `</div>`
+        + `<div class="rc-grade"><button class="btn rc-got${graded && got ? " on" : ""}" id="rcGot">Got it ✓</button><button class="btn rc-miss${graded && !got ? " on" : ""}" id="rcMiss">Missed ✗</button>${graded ? "" : '<span class="note">Grade yourself honestly — it feeds the tracker.</span>'}</div>`;
+    }
+    h += `<div class="qnav"><button class="btn" id="prevBtn" ${cur === 0 ? "disabled" : ""}>← Previous</button>${graded ? '<button class="btn" id="retryBtn">↻ Retry</button>' : ""}<button class="btn primary" id="nextBtn" ${cur >= list.length - 1 ? "disabled" : ""}>Next →</button></div>`;
+    card.innerHTML = h;
+    const padEl = $("rcPad");
+    if (padEl) {
+      padEl.addEventListener("input", () => { pad[q.id] = padEl.value; });
+      padEl.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); reveal(q.id); } });
+      $("rcReveal").onclick = () => reveal(q.id);
+    }
+    if ($("rcGot")) { $("rcGot").onclick = () => grade(q.id, true); $("rcMiss").onclick = () => grade(q.id, false); }
+    $("flagBtn").onclick = () => toggleFlag(q.id);
+    $("prevBtn").onclick = () => go(-1);
+    $("nextBtn").onclick = () => go(1);
+    if ($("retryBtn")) $("retryBtn").onclick = () => retry(q.id);
+    renderSide();
+  }
+  function reveal(id) { const el = $("rcPad"); if (el) pad[id] = el.value.trim(); rev[id] = true; render(); }
+  function grade(id, ok) { const q = byId(id); st.ans[id] = ok ? q.answer : 1 - q.answer; save(); render(); }
   function renderSide() {
     const total = QUESTIONS.length;
     const answered = QUESTIONS.filter(q => st.ans[q.id] !== undefined);
@@ -104,12 +162,17 @@ const Quiz = (() => {
     $("qProg").style.width = (answered.length / total * 100) + "%";
     $("sAns").textContent = `${answered.length}/${total}`;
     $("sCor").textContent = `${correct} (${answered.length ? Math.round(correct / answered.length * 100) : 0}%)`;
+    const nm = missedIds().length, rb = $("retryMissed");
+    rb.textContent = nm ? `↻ Retry missed (${nm})` : "↻ Retry missed";
+    rb.disabled = !nm;
+    const ro = $("fStatus").querySelector('option[value="retry"]');
+    ro.hidden = !st.retry.length; ro.textContent = `Retry set (${st.retry.length})`;
     const map = $("qMap"); map.innerHTML = "";
     list.forEach((id, i) => {
       const b = document.createElement("button");
       const s = status(id);
       b.className = (s !== "un" ? s : "") + (st.flag[id] ? " f" : "") + (i === cur ? " cur" : "");
-      b.textContent = i + 1; b.title = byId(id).topic;
+      b.textContent = i + 1; b.title = (isRecall(byId(id)) ? "Active Recall · " : "") + byId(id).topic;
       b.onclick = () => { cur = i; render(); };
       map.appendChild(b);
     });
@@ -126,7 +189,18 @@ const Quiz = (() => {
     save(); render();
   }
   function toggleFlag(id) { st.flag[id] = !st.flag[id]; if (!st.flag[id]) delete st.flag[id]; save(); render(); }
-  function retry(id) { delete st.ans[id]; delete st.cross[id]; delete st.optOrder[id]; save(); render(); }
+  function retry(id) { delete st.ans[id]; delete st.cross[id]; delete st.optOrder[id]; delete rev[id]; delete pad[id]; save(); render(); }
+  function retryMissed() {
+    const ids = missedIds(); if (!ids.length) return;
+    ids.forEach(id => { delete st.ans[id]; delete st.cross[id]; delete st.optOrder[id]; delete rev[id]; delete pad[id]; });
+    st.retry = ids; save();
+    $("fStatus").value = "retry"; buildList(false); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function setType(t) {
+    typeF = t;
+    $("fType").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+    buildList(false); render();
+  }
   function go(d) { const n = cur + d; if (n >= 0 && n < list.length) { cur = n; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } }
 
   function keys(e) {
@@ -136,6 +210,10 @@ const Quiz = (() => {
     else if (e.key === "ArrowLeft") go(-1);
     else if (e.key === "f" || e.key === "F") toggleFlag(q.id);
     else if (e.key === "r" || e.key === "R") retry(q.id);
+    else if (isRecall(q)) {
+      if (e.key === "Enter" && !rev[q.id] && st.ans[q.id] === undefined) { e.preventDefault(); reveal(q.id); }
+      else if ((rev[q.id] || st.ans[q.id] !== undefined) && (e.key === "1" || e.key === "2")) grade(q.id, e.key === "1");
+    }
     else if (/^[1-9]$/.test(e.key)) { const oi = optOrder(q)[+e.key - 1]; if (oi !== undefined) choose(q.id, oi); }
   }
 
@@ -144,10 +222,13 @@ const Quiz = (() => {
     $("fLecture").innerHTML = `<option value="all">All lectures</option>` + LECTURES.map(([c, , short, full]) => { const n = QUESTIONS.filter(q => q.lec === c).length; return `<option value="${c}" ${n ? "" : "disabled"}>${full}${n ? ` (${n})` : " — coming soon"}</option>`; }).join("");
     seqOrder = shuffle(QUESTIONS.map(q => q.id));
     ["fLecture", "fStatus", "fOrder", "fPriority", "fDiff", "fFig"].forEach(id => $(id).addEventListener("change", () => { buildList(false); render(); }));
-    $("clearFilters").onclick = () => { $("fLecture").value = "all"; $("fStatus").value = "all"; $("fPriority").value = "all"; $("fDiff").value = "all"; $("fOrder").value = "shuffle"; $("fFig").value = "all"; buildList(false); render(); };
+    $("fType").querySelectorAll("button").forEach(b => b.onclick = () => setType(b.dataset.t));
+    $("fStatus").insertAdjacentHTML("beforeend", '<option value="retry" hidden>Retry set</option>');
+    $("retryMissed").onclick = retryMissed;
+    $("clearFilters").onclick = () => { typeF = "all"; $("fType").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === "all")); $("fLecture").value = "all"; $("fStatus").value = "all"; $("fPriority").value = "all"; $("fDiff").value = "all"; $("fOrder").value = "shuffle"; $("fFig").value = "all"; buildList(false); render(); };
     $("clearAll").onclick = () => {
       const btn = $("clearAll");
-      if (btn.dataset.armed) { st = { ans: {}, flag: {}, cross: {}, optOrder: {} }; save(); seqOrder = shuffle(QUESTIONS.map(q => q.id)); buildList(false); render(); btn.textContent = "Clear all answers & flags"; delete btn.dataset.armed; }
+      if (btn.dataset.armed) { st = fresh(); Object.keys(rev).forEach(k => delete rev[k]); Object.keys(pad).forEach(k => delete pad[k]); save(); seqOrder = shuffle(QUESTIONS.map(q => q.id)); buildList(false); render(); btn.textContent = "Clear all answers & flags"; delete btn.dataset.armed; }
       else { btn.dataset.armed = 1; btn.textContent = "Click again to confirm"; setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = "Clear all answers & flags"; } }, 3000); }
     };
     document.addEventListener("keydown", keys);

@@ -34,18 +34,12 @@ QUESTIONS.push(
     ref: "Endo-1 · LO1/LO2 · Release mechanisms: hormonal (HPT, HPA axes), neural (ADH and oxytocin from the posterior pituitary), humoral (Ca²⁺ acting on the parathyroid)"
   },
   {
-    id: "N1-12", lec: "N1", lo: "LO2", topic: "Trophic and tropic are not the same word", priority: "should", difficulty: "medium",
-    stem: "A patient with longstanding untreated primary hypothyroidism has a diffusely enlarged thyroid gland. Her TSH is markedly raised. Which statement correctly describes what TSH is doing to the gland, and names the property responsible?",
-    options: [
-      "TSH is exerting a trophic effect, increasing follicular cell size and number, which is distinct from its tropic role of directing the gland's hormone output",
-      "TSH is exerting a tropic effect, meaning growth of the target tissue, which is the only action an anterior pituitary hormone has on a peripheral gland",
-      "TSH is exerting a trophic effect, meaning it redirects iodide uptake away from the gland, so the enlargement reflects colloid accumulation rather than cell growth",
-      "TSH has neither property here, since the enlargement in primary hypothyroidism is caused by lymphocytic infiltration alone and is independent of pituitary signalling",
-      "TSH is exerting a tropic effect on the hypothalamus rather than the thyroid, and the gland enlarges secondarily as TRH output rises in response to that signal"
-    ],
+    id: "N1-12", lec: "N1", lo: "LO2", topic: "HPT axis arrow chain + trophic vs tropic", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the hypothalamic–pituitary–thyroid axis as an arrow chain from hypothalamus to target hormone, naming the route each signal travels and where feedback acts. Then name the TSH effect that produces a goiter.",
+    recall: "TRH (hypothalamus) → hypophyseal portal veins → thyrotroph → TSH → thyroid follicular cell → T₄ ≫ T₃\nT₃/T₄ feed back negatively on TRH and TSH\nGoiter = TSH's trophic effect (↑follicular cell size and number); directing hormone output is its tropic effect",
     answer: 0,
-    explanation: "The lecture flags this pair of words specifically because they are easily confused and mean different things. Tropic hormones are the anterior pituitary hormones that control the activity of other endocrine glands — TSH, ACTH, FSH and LH direct what their target glands do. Trophic refers to a growth effect on the target tissue, and TSH, ACTH, FSH and LH all have one. Here both are in play: the raised TSH is driving thyroid hormone synthesis, which is the tropic function, and it is simultaneously stimulating proliferation of the follicular cells in size and number, which is the trophic function and is what produces the goiter. The same trophic property explains the bilateral adrenal hyperplasia of congenital adrenal hyperplasia under a chronically raised ACTH. Option (b) defines the wrong word and then asserts growth is the only action, which is wrong on both counts. Option (c) invents a mechanism. Option (d) ignores that a raised TSH alone will enlarge a gland, as in iodine deficiency where there is no autoimmune infiltrate at all.",
-    ref: "Endo-1 · LO2 · Tropic = controls another endocrine gland's activity; trophic = growth effect on that gland. TSH, ACTH, FSH and LH are both — hence goiter and adrenal hyperplasia"
+    explanation: "The anterior pituitary is controlled hormonally: hypothalamic releasing hormones enter a primary capillary plexus and reach the trophs through the portal veins. TSH is both tropic (it controls another endocrine gland's output) and trophic (it makes that gland grow), which is why chronically raised TSH in primary hypothyroidism or iodine deficiency enlarges the thyroid. The same dual role explains bilateral adrenal hyperplasia when ACTH is high. Common slip: treating 'trophic' and 'tropic' as spellings of one word.",
+    ref: "Endo-1 · LO2 · TRH → TSH → T₄/T₃ with negative feedback at both levels. Tropic = controls the gland's output; trophic = makes it grow, hence goiter and adrenal hyperplasia"
   },
   {
     id: "N1-13", lec: "N1", lo: "LO1", topic: "Endocrine, paracrine or autocrine", figure: "n1Messenger", priority: "should", difficulty: "medium",
@@ -78,32 +72,20 @@ QUESTIONS.push(
     ref: "Endo-1 · LO1 · Target cell activation depends on hormone level, receptor number and receptor affinity; up-regulation adds receptors, down-regulation removes them after sustained binding"
   },
   {
-    id: "N1-15", lec: "N1", lo: "LO1", topic: "Hormones from organs that are not glands", priority: "should", difficulty: "medium",
-    stem: "A patient in heart failure has markedly distended atria. A peptide released from the atrial myocardium in response to that stretch is found to be elevated, and it acts to lower blood pressure. Which statement best describes this hormone and the principle it illustrates?",
-    options: [
-      "Atrial natriuretic peptide lowers pressure by removing plasma volume, and it shows that tissues outside the classical endocrine glands also secrete hormones",
-      "Atrial natriuretic peptide raises pressure by retaining plasma volume, and it shows that the heart behaves as a classical endocrine gland under conditions of stretch",
-      "Atrial natriuretic peptide is a paracrine mediator acting only on neighbouring myocytes, so it is excluded from the endocrine system despite being measurable in plasma",
-      "Atrial natriuretic peptide is produced by the kidney in response to atrial stretch, and the heart's role is limited to generating the mechanical signal that triggers its release",
-      "Atrial natriuretic peptide is a steroid, which is why it can be synthesised by a tissue that has no secretory granules and released as soon as the atrium is stretched"
-    ],
+    id: "N1-15", lec: "N1", lo: "LO2 / LO3", topic: "Hypothalamic control of each anterior pituitary hormone", type: "recall", priority: "must", difficulty: "medium",
+    stem: "For each anterior pituitary hormone, name its controlling hypothalamic hormone and whether that control is stimulatory or inhibitory: TSH, ACTH, GH, LH/FSH, prolactin.",
+    recall: "TSH ← TRH (+)\nACTH ← CRH (+)\nGH ← GHRH (+) and somatostatin (−)\nLH/FSH ← GnRH (+, must be pulsatile)\nProlactin ← dopamine (−) — the only dominantly inhibitory control",
     answer: 0,
-    explanation: "The lecture lists the classical endocrine glands — pineal, hypothalamus, pituitary, thyroid, parathyroid, thymus, adrenal, pancreas, ovary and testis — and then makes the point that other tissues and organs also produce hormones: adipose cells, cells in the walls of the small intestine, the stomach, the kidneys, and the atria, which produce atrial natriuretic peptide to lower blood pressure by removing plasma volume. That is precisely what is happening here, and it is why ANP rises in heart failure. The principle matters because it means an endocrine problem is not confined to the organs on the list. Option (b) reverses the hormone's action, which would make the name natriuretic meaningless. ANP is secreted into the blood and acts on the distant kidney, so it is endocrine rather than paracrine. It is made by atrial myocytes rather than by the kidney. And it is a peptide, not a steroid — the steroid hormones in this course are the gonadal and adrenocortical hormones, made from cholesterol.",
-    ref: "Endo-1 · LO1 · Non-classical endocrine tissues: adipose, small intestine, stomach, kidney, and atria — ANP lowers blood pressure by removing plasma volume"
+    explanation: "Every anterior pituitary troph is driven by a hypothalamic releasing hormone delivered by the portal system, except the lactotroph, whose dominant control is the inhibitory dopamine brake. GH is the one hormone with a strong dual control: GHRH stimulates and somatostatin inhibits. GnRH works only when pulsatile; continuous GnRH down-regulates the gonadotroph. Common slip: listing a prolactin-releasing hormone as the main control, which hides why prolactin rises when the stalk is cut.",
+    ref: "Endo-1 · LO2/LO3 · TRH→TSH, CRH→ACTH, GHRH(+)/somatostatin(−)→GH, pulsatile GnRH→LH/FSH; dopamine inhibits prolactin, the only dominantly inhibitory control"
   },
   {
-    id: "N1-16", lec: "N1", lo: "LO2 / LO3", topic: "The one hormone that rises when the stalk is cut", priority: "must", difficulty: "hard",
-    stem: "A 46-year-old woman has a mass compressing the pituitary stalk. Testing shows low TSH, low ACTH, low LH and FSH, and low growth hormone, but her prolactin is elevated and she has galactorrhea. Which mechanism explains why one hormone moves in the opposite direction to all the others?",
-    options: [
-      "Prolactin is the only anterior pituitary hormone under predominantly inhibitory hypothalamic control, so interrupting the portal supply removes dopamine and releases the lactotroph",
-      "Prolactin is produced in the posterior pituitary rather than the anterior lobe, so a lesion of the stalk cannot reduce its secretion in the way it reduces the hormones of the anterior lobe",
-      "Prolactin is the only anterior pituitary hormone whose releasing factor reaches the gland through the systemic circulation rather than through the hypophyseal portal vessels",
-      "Prolactin rises because the loss of thyroid and adrenal function removes the negative feedback that these peripheral hormones normally exert on the lactotroph directly",
-      "Prolactin rises because the mass itself is a lactotroph adenoma, and a stalk lesion can never raise prolactin unless the tumour is secreting it autonomously"
-    ],
+    id: "N1-16", lec: "N1", lo: "LO2 / LO5", topic: "Stalk section: predict every arrow", type: "recall", priority: "must", difficulty: "medium",
+    stem: "The pituitary stalk is completely severed. Give the direction of change for TSH, ACTH, GH, LH, FSH, prolactin and ADH, with the one-line reason for each group.",
+    recall: "TSH ↓, ACTH ↓, GH ↓, LH ↓, FSH ↓ — portal delivery of releasing hormones lost\nProlactin ↑ — dopamine brake lost\nADH ↓ → central diabetes insipidus — axons from the supraoptic/paraventricular nuclei to the posterior lobe are cut",
     answer: 0,
-    explanation: "Most hypothalamic control of the anterior pituitary is stimulatory: TRH drives TSH, CRH drives ACTH, GnRH drives LH and FSH, and GHRH drives GH, so cutting the portal connection makes all of them fall. Prolactin is the exception, because its dominant hypothalamic signal is dopamine, the prolactin-inhibiting hormone, with PRH available as a stimulatory counterpart. Interrupting the stalk therefore removes a brake rather than a drive, and prolactin rises — producing galactorrhea alongside panhypopituitarism. This is the classic pattern of a stalk lesion, and recognising it is clinically useful because it distinguishes stalk compression from a prolactin-secreting adenoma, where other pituitary hormones need not be low. Prolactin is made in lactotrophs of the anterior pituitary, not the posterior lobe, and its control reaches the gland through the same portal vessels as every other hypothalamic factor. Option (d) invents a feedback loop that does not exist. Option (e) is too absolute: stalk compression is itself a recognised cause of hyperprolactinemia, which is the whole point of the pattern.",
-    ref: "Endo-1 · LO2/LO3 · Dopamine is the prolactin-inhibiting hormone, so a stalk lesion lowers every anterior pituitary hormone except prolactin, which rises"
+    explanation: "The stalk carries both lines of hypothalamic control: the portal veins (hormonal control of the anterior lobe) and the axons of the neurosecretory cells (neural control of the posterior lobe). Cutting it removes the releasing hormones, so five anterior hormones fall, but prolactin rises because its dominant control is inhibitory. ADH is made in the hypothalamus and stored in the posterior lobe, so severed axons cause polyuria with dilute urine. Common slip: predicting prolactin falls with the others.",
+    ref: "Endo-1 · LO2/LO5 · Stalk cut: every anterior hormone ↓ except prolactin ↑ (dopamine lost); ADH ↓ → central DI because the axons are cut"
   },
   {
     id: "N1-17", lec: "N1", lo: "LO4", topic: "Growth hormone across a lifetime", figure: "n1Lifespan", priority: "must", difficulty: "medium",
@@ -121,46 +103,28 @@ QUESTIONS.push(
     ref: "Endo-1 · LO4 · GH rises from birth into early childhood, is stable through childhood, surges at puberty under estrogen/testosterone, then declines, lowest in senescence; pulses every ~2 h, largest in deep sleep"
   },
   {
-    id: "N1-18", lec: "N1", lo: "LO4", topic: "GH deficiency depends on when it starts", priority: "must", difficulty: "medium",
-    stem: "Two patients have growth hormone deficiency from pituitary disease. Patient 1 developed it at age five; Patient 2 developed it at age forty-two. Which pair of consequences is expected?",
-    options: [
-      "Patient 1 fails to grow and develops dwarfism, while Patient 2 loses muscle and bone strength and may show cognitive changes but does not become shorter",
-      "Patient 1 fails to grow and develops dwarfism, while Patient 2 shows no consequence at all, since growth hormone has no physiological role once linear growth is complete",
-      "Patient 1 develops acromegaly because deficiency in childhood is compensated by excess IGF-1, while Patient 2 loses muscle and bone strength progressively",
-      "Both patients lose height, because growth hormone maintains the length of the long bones throughout life and its withdrawal allows them to shorten at any age",
-      "Patient 1 shows only delayed puberty while Patient 2 develops dwarfism, since the adult skeleton is more dependent on growth hormone than the growing skeleton is"
-    ],
+    id: "N1-18", lec: "N1", lo: "LO4", topic: "GH axis arrow chain to IGF-1", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the growth hormone axis as an arrow chain from the hypothalamus to the growth effect, including its two hypothalamic controls, the hepatic receptor's signalling pathway and the product that mediates growth. Why is that product, not GH, measured?",
+    recall: "GHRH (+) / somatostatin (−) → somatotroph → GH (pulsatile) → liver GH receptor → JAK2 → STAT → IGF-1 → bone, cartilage and soft-tissue growth\nIGF-1 is measured because GH is pulsatile; IGF-1 is steady and integrates GH secretion",
     answer: 0,
-    explanation: "Growth hormone is secreted throughout life, so its deficiency has consequences at any age — but what those consequences are depends on whether the epiphyseal plates are still open. In a child the plates are open and GH acting through IGF-1 drives cartilage, bone and tissue growth, so deficiency causes failure of linear growth and dwarfism. In an adult the plates have fused, so height is fixed; what is lost instead are GH's ongoing metabolic and anabolic actions, giving loss of muscle and bone strength, and the lecture notes that adult deficiency may also produce cognitive changes. This is the same open-or-closed-plate logic that separates gigantism from acromegaly on the excess side. Option (b) wrongly treats adult GH as redundant. Option (c) confuses deficiency with excess. Option (d) misunderstands bone biology: fused long bones do not shorten. Option (e) simply reverses the two patients.",
-    ref: "Endo-1 · LO4 · GH deficiency in childhood → dwarfism; in adulthood → loss of muscle and bone strength and possible cognitive change. Mirrors gigantism vs acromegaly on the excess side"
+    explanation: "GH binds a receptor with no intrinsic kinase activity; the receptor recruits JAK2, which phosphorylates STAT proteins that move to the nucleus and switch on IGF-1 transcription in the liver. IGF-1 mediates the growth-promoting effects, while GH's direct metabolic effects (lipolysis, insulin antagonism) do not need IGF-1. Because GH is released in pulses, a single GH level can be normal in acromegaly; IGF-1 is the screening test. Common slip: placing the tyrosine kinase inside the GH receptor itself (that is the insulin receptor).",
+    ref: "Endo-1 · LO4 · GHRH/somatostatin → GH → liver JAK2/STAT → IGF-1 → growth. Pulsatile GH makes IGF-1 the marker"
   },
   {
-    id: "N1-19", lec: "N1", lo: "LO4", topic: "What grows in acromegaly, and what does not", priority: "must", difficulty: "medium",
-    stem: "A 48-year-old man has noticed over several years that his rings no longer fit, his shoe size has increased and his facial features have coarsened, with wide spaces appearing between his teeth and an enlarged tongue. His height is unchanged from his twenties. Which description best accounts for the pattern of growth he describes?",
-    options: [
-      "With the epiphyses fused, excess growth hormone enlarges soft tissue and organs and thickens bone through periosteal growth, which widens rather than lengthens the skeleton",
-      "With the epiphyses fused, excess growth hormone reopens the growth plates focally in the hands, feet and jaw, which is why the bones of the hands, feet and jaw lengthen while the long bones of the limbs do not",
-      "Excess growth hormone acts only on soft tissue once growth is complete, so the changes in his jaw and teeth must reflect a separate dental process unrelated to the hormone",
-      "Excess growth hormone causes generalised oedema rather than true tissue growth, so the enlargement is reversible fluid accumulation and the underlying bone is unaffected",
-      "Excess growth hormone in adulthood acts through direct effects alone, since IGF-1 production ceases once linear growth has stopped and cannot mediate any further growth"
-    ],
+    id: "N1-19", lec: "N1", lo: "LO4", topic: "GH excess and deficiency 2×2", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Name the result of GH excess and of GH deficiency, each before and after epiphyseal closure (four answers), and say what kind of bone growth occurs in adult excess.",
+    recall: "Excess before closure → gigantism (linear growth, very tall)\nExcess after closure → acromegaly (periosteal growth: wide, not long bones; coarse features, large hands/feet, tooth spacing, macroglossia)\nDeficiency in childhood → dwarfism (short stature)\nDeficiency in adulthood → ↓muscle and bone strength ± cognitive change, no change in height",
     answer: 0,
-    explanation: "After epiphyseal closure the long bones cannot lengthen, so excess GH expresses itself differently: there is increased periosteal bone growth, which thickens and broadens bone rather than extending it, together with increased organ size and soft-tissue growth. That produces exactly the described picture — enlarging hands and feet, coarsened facial features, widening spaces between the teeth as the jaw broadens, and enlargement of the tongue. The condition is usually subtle in onset and is typically found in middle age, which is why patients describe changes over years in ring and shoe size rather than presenting acutely; more than 95% arise from a benign pituitary adenoma, with ectopic GH or GHRH secretion a rarer cause. Growth plates do not reopen, so option (b) is wrong. Bone is affected, which excludes options (c) and (d), and the changes are structural rather than fluid. Option (e) is wrong because IGF-1 continues to mediate most of GH's actions throughout life.",
-    ref: "Endo-1 · LO4 · Acromegaly: GH excess after epiphyseal closure → periosteal bone growth, organ and soft-tissue enlargement, coarse features, tooth spacing, macroglossia; >95% from a pituitary adenoma"
+    explanation: "Whether GH can lengthen bone depends entirely on the open growth plate. Once epiphyses fuse, excess GH thickens bone through periosteal growth and enlarges soft tissue and organs, which gives acromegaly's coarse features. More than 95% of acromegaly comes from a pituitary adenoma. Deficiency mirrors this: dwarfism in children, but loss of strength rather than height in adults. Common slip: saying an adult with a GH-secreting adenoma gets taller.",
+    ref: "Endo-1 · LO4 · GH excess: gigantism (open plates) vs acromegaly (closed, periosteal). GH deficiency: dwarfism (child) vs ↓muscle/bone strength (adult)"
   },
   {
-    id: "N1-20", lec: "N1", lo: "LO3 / LO5", topic: "One hormone makes milk, another moves it", priority: "must", difficulty: "medium",
-    stem: "A woman two weeks postpartum has abundant milk on expression by hand but her infant obtains very little during feeding, and she notices no sensation of milk release when the baby latches. Her prolactin is normal. Which explanation best fits, and which hormone is implicated?",
-    options: [
-      "Milk is being synthesised normally under prolactin but is not being ejected, which is the function of oxytocin acting on the myoepithelial cells of the breast",
-      "Milk synthesis has failed because prolactin cannot act without oxytocin as a permissive cofactor, so both the production and the ejection of milk are impaired here",
-      "Milk ejection is driven by prolactin and synthesis by oxytocin, so a normal prolactin excludes a hormonal cause and the problem must be purely mechanical",
-      "Milk ejection depends on dopamine released during suckling, and the absent sensation indicates that dopamine secretion from the hypothalamus has failed",
-      "Milk ejection is an anterior pituitary function, so the normal prolactin establishes that the anterior lobe is intact and the problem cannot be endocrine at all"
-    ],
+    id: "N1-20", lec: "N1", lo: "LO3 / LO5", topic: "Posterior pituitary: ADH and oxytocin", type: "recall", priority: "must", difficulty: "medium",
+    stem: "ADH and oxytocin: where are they synthesized, how do they reach the posterior pituitary, and what is each one's action? Include ADH's two receptors and where each sits.",
+    recall: "Made in the supraoptic and paraventricular nuclei → carried down axons with neurophysin → stored in the posterior lobe → released by action potentials (neural release)\nADH: V2 (collecting-duct principal cells) → aquaporin-2 insertion → water reabsorption; V1 (arteriolar smooth muscle) → vasoconstriction, ↑TPR\nOxytocin: milk let-down (myoepithelial cells) and uterine contraction (prolactin makes the milk)",
     answer: 0,
-    explanation: "The two hormones of lactation do different jobs and the stem separates them cleanly. Prolactin, from the lactotrophs of the anterior pituitary, promotes milk secretion and mammary growth — and her prolactin is normal, with milk demonstrably present. Oxytocin, made in hypothalamic neurons and released from the posterior pituitary, acts on the breast for milk let-down and on the uterus for contraction; without it the milk that has been made cannot be ejected into the ducts, which is exactly the complaint described. Keeping the pair straight also keeps the anatomy straight: prolactin is an anterior pituitary hormone under dopaminergic inhibition, while oxytocin is a posterior pituitary hormone released neurally. Option (b) invents a dependence of prolactin on oxytocin. Option (c) swaps the two hormones' roles. Dopamine inhibits prolactin and has no role in ejection, so option (d) fails. And option (e) forgets that the posterior lobe is also endocrine tissue, and is the lobe at fault here.",
-    ref: "Endo-1 · LO3/LO5 · Prolactin (anterior pituitary, inhibited by dopamine) promotes milk secretion and mammary growth; oxytocin (posterior pituitary, neural release) causes milk let-down and uterine contraction"
+    explanation: "The posterior pituitary makes nothing: it stores hormones synthesized by magnocellular hypothalamic neurons, which is why neurophysin mutations or cut axons cause central DI. ADH conserves water through V2 receptors and raises pressure through V1 receptors (hence 'vasopressin'). Oxytocin ejects milk that prolactin, an anterior pituitary hormone under dopamine inhibition, has synthesized. Common slip: swapping V1 and V2, or crediting prolactin with let-down.",
+    ref: "Endo-1 · LO3/LO5 · ADH and oxytocin are made in the SON/PVN and released neurally. ADH: V2 → aquaporin-2; V1 → vasoconstriction. Oxytocin ejects milk; prolactin makes it"
   }
 );
 
@@ -196,3 +160,104 @@ QUESTIONS.push(
     })
   });
 })();
+
+
+/* =====================================================================
+   Endo 1 — BATCH 3 (lec "N1")  ids N1-21 … N1-26
+   Memory-recall MCQs (short stems, 5 options), added on request.
+   Explanation = core reason, then "The other options fail:" rule-outs; ref ends with
+   the High-Yield Takeaway. Correct option sits at a balanced index (answer
+   is not always 0 in this block); the quiz still shuffles display order.
+   N1-21  LO2                Anterior pituitary cell types by abundance
+   N1-22  LO2 / LO3          What corticotrophs secrete
+   N1-23  LO5                Neurophysin I cargo
+   N1-24  LO3                Structural family of prolactin
+   N1-25  LO1                Steroid vs amino-acid-derived hormones
+   N1-26  LO4                GH actions that need IGF-1
+   ===================================================================== */
+QUESTIONS.push(
+  {
+    id: "N1-21", lec: "N1", lo: "LO2", topic: "Anterior pituitary cell types by abundance", priority: "should", difficulty: "easy",
+    stem: "Which pairing of anterior pituitary cell type and its approximate share of the gland's cells is correct?",
+    options: [
+      "Thyrotrophs — about 50% of anterior pituitary cells",
+      "Lactotrophs — about 40% of anterior pituitary cells",
+      "Corticotrophs — only about 5% of anterior pituitary cells",
+      "Gonadotrophs — about 35% of anterior pituitary cells",
+      "Somatotrophs — about 50% of anterior pituitary cells"
+    ],
+    answer: 4,
+    explanation: "Somatotrophs (GH) are the most abundant anterior pituitary cells at roughly half the gland. Corticotrophs are 10–25%, gonadotrophs and lactotrophs 10–15% each, and thyrotrophs about 10%. The other options fail: Thyrotrophs are the smallest population (~10%), not 50%; lactotrophs and gonadotrophs are each only 10–15%; corticotrophs are 10–25%, well above 5%.",
+    ref: "Endo-1 · LO2 · Somatotrophs ≈ 50% (most abundant); corticotrophs 10–25%; gonadotrophs and lactotrophs 10–15% each; thyrotrophs ≈ 10%."
+  },
+  {
+    id: "N1-22", lec: "N1", lo: "LO2 / LO3", topic: "What corticotrophs secrete", priority: "must", difficulty: "easy",
+    stem: "Corticotrophs of the anterior pituitary respond to CRH. Which hormones do they release?",
+    options: [
+      "TSH and prolactin, both cut from the POMC precursor",
+      "LH and FSH, which share a common glycoprotein α subunit with TSH",
+      "ACTH together with MSH, both cut from the POMC precursor",
+      "GH and prolactin, members of the GH/prolactin family",
+      "ADH and oxytocin, carried down axons by neurophysins"
+    ],
+    answer: 2,
+    explanation: "CRH stimulates corticotrophs to release ACTH and MSH, which are processed from pro-opiomelanocortin (POMC) along with β-endorphin and lipotropins. The other options fail: TSH and prolactin come from thyrotrophs and lactotrophs and are not POMC products; LH/FSH are gonadotroph glycoproteins; GH/prolactin are somatotroph and lactotroph products; ADH and oxytocin are hypothalamic hormones stored in the posterior lobe.",
+    ref: "Endo-1 · LO2/LO3 · CRH → corticotrophs (10–25%) → ACTH + MSH, both from POMC. That shared precursor is why high ACTH darkens the skin."
+  },
+  {
+    id: "N1-23", lec: "N1", lo: "LO5", topic: "Neurophysin I cargo", priority: "must", difficulty: "easy",
+    stem: "Which hormone does neurophysin I carry from the hypothalamus to the posterior pituitary?",
+    options: [
+      "ADH (vasopressin)",
+      "Prolactin",
+      "Oxytocin",
+      "Thyrotropin-releasing hormone",
+      "ACTH"
+    ],
+    answer: 2,
+    explanation: "Neurophysins are the carrier proteins for the two posterior pituitary hormones: neurophysin I carries oxytocin and neurophysin II carries ADH down the hypothalamic axons to the axon terminals. The other options fail: ADH travels with neurophysin II (point mutations in NPII cause central DI); prolactin and ACTH are anterior pituitary peptides; TRH reaches the anterior lobe through the portal veins and uses no neurophysin.",
+    ref: "Endo-1 · LO5 · Neurophysin I → oxytocin; neurophysin II → ADH. NPII or ADH mutation → central diabetes insipidus."
+  },
+  {
+    id: "N1-24", lec: "N1", lo: "LO3", topic: "Structural family of prolactin", priority: "should", difficulty: "easy",
+    stem: "Anterior pituitary hormones fall into three structural families. Which family does prolactin belong to?",
+    options: [
+      "The glycoprotein family, sharing an α subunit with TSH, LH and FSH",
+      "The GH/prolactin family, structurally similar to growth hormone",
+      "The POMC family, cleaved from the same precursor as ACTH and MSH",
+      "The steroid family, synthesized from cholesterol in the lactotroph",
+      "The posterior pituitary family, carried by neurophysin with oxytocin"
+    ],
+    answer: 1,
+    explanation: "Prolactin and GH form one family on the basis of structural similarity. The glycoprotein family is TSH, LH and FSH (shared α, specific β; hCG is related), and the POMC family is ACTH, MSH, β-endorphin and the lipotropins. The other options fail: the α-subunit family is glycoprotein hormones only; POMC yields ACTH/MSH, not prolactin; prolactin is a peptide, not a steroid; oxytocin is a posterior pituitary hormone with its own carrier.",
+    ref: "Endo-1 · LO3 · Three families: glycoprotein (TSH, LH, FSH; hCG related) · POMC (ACTH, MSH, β-endorphin) · GH/prolactin."
+  },
+  {
+    id: "N1-25", lec: "N1", lo: "LO1", topic: "Steroid vs amino-acid-derived hormones", priority: "must", difficulty: "easy",
+    stem: "Which pair of hormones are both steroids synthesized from cholesterol?",
+    options: [
+      "Cortisol and ACTH",
+      "Thyroxine and testosterone",
+      "Aldosterone and ADH (vasopressin)",
+      "Cortisol and testosterone",
+      "Estradiol and prolactin"
+    ],
+    answer: 3,
+    explanation: "Steroid hormones are the adrenocortical and gonadal hormones, all made from cholesterol; cortisol (adrenal cortex) and testosterone (testis) are both steroids. The other options fail: ACTH, ADH and prolactin are peptides; thyroxine is lipid soluble but is an amino-acid (tyrosine) derivative, not a cholesterol-derived steroid.",
+    ref: "Endo-1 · LO1 · Steroids = adrenocortical + gonadal hormones (from cholesterol). Thyroid hormone is lipid soluble but tyrosine-derived; both act on intracellular receptors."
+  },
+  {
+    id: "N1-26", lec: "N1", lo: "LO4", topic: "GH actions that need IGF-1", priority: "must", difficulty: "easy",
+    stem: "Which action of growth hormone is mediated indirectly through IGF-1 (somatomedin) rather than by GH itself?",
+    options: [
+      "Mobilization of stored fat for fuel by increased lipolysis",
+      "Stimulation of cartilage and bone growth with cell proliferation",
+      "A rise in blood glucose from reduced glucose utilization",
+      "Increased hepatic gluconeogenesis that raises the fasting blood glucose",
+      "Insulin resistance that produces glucose intolerance"
+    ],
+    answer: 1,
+    explanation: "GH stimulates the liver to make IGF-1, which acts on receptors similar to the insulin receptor to drive cartilage, bone and tissue growth, protein synthesis and cell proliferation. The other options fail: lipolysis, reduced glucose use, increased gluconeogenesis and insulin resistance are all direct metabolic (anti-insulin) actions of GH.",
+    ref: "Endo-1 · LO4 · IGF-1 (liver) = growth: cartilage, bone, protein synthesis, proliferation. Direct GH = metabolic: lipolysis and ↑ blood glucose."
+  }
+);

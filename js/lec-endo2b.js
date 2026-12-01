@@ -36,18 +36,12 @@ QUESTIONS.push(
     ref: "Endo-2 · LO5 · Insulin receptor = intrinsic tyrosine kinase (2α + 2β, autophosphorylation); GH receptor = tyrosine kinase-associated, uses JAK2 → STAT → IGF-1 transcription"
   },
   {
-    id: "N2-12", lec: "N2", lo: "LO2 / LO3", topic: "The receptor that TSI hijacks", priority: "must", difficulty: "medium",
-    stem: "An investigator shows that adding either TSH or purified immunoglobulin from a patient with Graves disease to cultured thyroid follicular cells produces an identical rise in intracellular cyclic AMP and an identical increase in hormone output. Which statement best explains this result?",
-    options: [
-      "The TSH receptor is coupled to adenylyl cyclase through a Gs protein, and thyroid-stimulating IgG binds that same receptor and reproduces its second messenger response",
-      "Thyroid-stimulating IgG enters the follicular cell and binds the nuclear thyroid hormone receptor, producing the same transcriptional response that TSH produces indirectly",
-      "Thyroid-stimulating IgG inhibits the degradation of cyclic AMP rather than binding any receptor, so the rise reflects accumulation of the second messenger TSH had already generated",
-      "The TSH receptor is a tyrosine kinase receptor, and the immunoglobulin cross-links two receptors in the same way that TSH does, generating cyclic AMP as a downstream product",
-      "Thyroid-stimulating IgG acts on the pituitary thyrotroph rather than the thyroid, so the rise in cyclic AMP seen in these cells reflects a contaminating population of pituitary cells"
-    ],
+    id: "N2-12", lec: "N2", lo: "LO1", topic: "Thyroid hormone synthesis, step by step", type: "recall", priority: "must", difficulty: "medium",
+    stem: "List the steps of thyroid hormone synthesis in order, from iodide in plasma to T₄ and T₃ in plasma, naming the transporter or enzyme at each step. Where is most T₃ actually made?",
+    recall: "1. NIS (basolateral, Na⁺-driven) traps I⁻ → 2. pendrin moves I⁻ into the colloid → 3. TPO oxidation (I⁻ → I₂) → 4. TPO organification: iodinates thyroglobulin tyrosines → MIT, DIT → 5. TPO coupling: DIT + DIT → T₄; MIT + DIT → T₃ → 6. endocytosis and proteolysis of thyroglobulin → secretion of T₄ ≫ T₃\nMost T₃ is made peripherally by deiodinases (T₄ → T₃)",
     answer: 0,
-    explanation: "TSH is a water-soluble glycoprotein hormone, so it acts at the cell surface: its receptor on the follicular cell is coupled through a Gs protein to adenylyl cyclase, and the second messenger is cAMP. Acting through that pathway, TSH stimulates iodine uptake, TPO synthesis and T4 and T3 release, and exerts its trophic effect on follicular cell size and number. In Graves disease the autoantibody is a thyroid-stimulating immunoglobulin of the IgG class that binds the TSH receptor and produces the same response as TSH — stimulation of hormone synthesis and release together with hypertrophy and hyperplasia of the gland, hence the diffuse goiter. Because TSI is not subject to negative feedback, thyroid hormone rises and TSH is suppressed, leaving a high T4 and T3 with a low TSH. Option (b) confuses the surface receptor with the nuclear receptor for T3 itself. Option (d) assigns TSH the wrong receptor class — tyrosine kinases belong to insulin and IGF. Options (c) and (e) propose mechanisms that the identical dose-response in isolated follicular cells excludes.",
-    ref: "Endo-2 · LO2/LO3 · TSH receptor is a Gs-coupled GPCR → adenylyl cyclase → cAMP; thyroid-stimulating IgG binds the same receptor, giving hormone excess plus goiter with a suppressed TSH"
+    explanation: "TPO performs three consecutive jobs (oxidation, organification, coupling), so blocking it stops everything after iodide trapping, while blocking NIS stops the uptake step itself. Thyroglobulin supplies the tyrosine residues and is TPO's substrate. The gland secretes mostly T₄, the long-lived storage form; T₃ is the active hormone, largely generated in tissues. Common slip: putting coupling before organification, or calling T₄ the more active hormone.",
+    ref: "Endo-2 · LO1 · NIS → pendrin → TPO (oxidation → organification → coupling) → proteolysis → T₄ ≫ T₃; peripheral deiodinases make most T₃"
   },
   {
     id: "N2-13", lec: "N2", lo: "LO1", topic: "Why T4 is the one that is stored", figure: "n2Decay", priority: "must", difficulty: "hard",
@@ -65,46 +59,28 @@ QUESTIONS.push(
     ref: "Endo-2 · LO1 · Much more T4 than T3, mostly TBG-bound; half-life T4 ≈ 6 days, T3 ≈ 1 day; T3 is made from T4 peripherally and is the more active. Secretion is steady, unlike pulsatile GH"
   },
   {
-    id: "N2-14", lec: "N2", lo: "LO1", topic: "Binding protein falls in liver disease", priority: "should", difficulty: "hard",
-    stem: "A patient with advanced hepatic failure has a low total T4 and a low total T3, but is clinically euthyroid with a normal TSH and a normal free T4. Which mechanism best accounts for this laboratory pattern?",
-    options: [
-      "Reduced hepatic protein synthesis lowers thyroxine-binding globulin, so the total hormone falls while feedback keeps the free hormone — the active fraction — normal",
-      "Reduced hepatic deiodination prevents conversion of T4 to T3, so both hormones fall together and the normal TSH reflects a coexisting pituitary failure",
-      "Increased hepatic synthesis of thyroxine-binding globulin sequesters hormone, lowering the free fraction and raising the total, which the assay reports as a low total",
-      "Hepatic failure destroys the thyroid gland's capacity to respond to TSH, so the gland produces less hormone while the pituitary fails to register the deficit",
-      "Hepatic failure accelerates urinary loss of thyroid hormone, so both the total and the free hormone fall, and the normal TSH indicates the loss is too recent to register"
-    ],
+    id: "N2-14", lec: "N2", lo: "LO1", topic: "TBG states: total vs free hormone", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Predict total T₄, free T₄ and TSH (↑, ↓ or normal) in (1) pregnancy and (2) hepatic failure, and state the binding-protein change behind each.",
+    recall: "Pregnancy: ↑TBG (estrogen) → total T₄ ↑, free T₄ normal, TSH normal\nHepatic failure: ↓TBG synthesis → total T₄ ↓, free T₄ normal, TSH normal",
     answer: 0,
-    explanation: "Reading thyroid tests requires separating total hormone from free hormone, because over 99% of circulating T4 is protein-bound and only the free fraction is biologically active. TBG is made in the liver, so when hepatic protein synthesis fails, TBG falls. Less binding protein means a smaller reservoir and a lower total T4 and T3 — but the free hormone initially rises slightly, which inhibits further thyroid hormone synthesis by negative feedback until the free level is restored to normal. The patient therefore ends up euthyroid with a normal free T4 and TSH but a low total. Pregnancy is the mirror image and is worth holding alongside it: the high estrogen inhibits hepatic breakdown of TBG, so TBG rises, the free hormone transiently falls, feedback increases synthesis and release, and the patient ends up with a raised total T4 and T3, a raised TBG and a normal free hormone, clinically euthyroid throughout. Options (c) and (e) move the variables in impossible directions, and options (b) and (d) invent additional organ failures the stem does not support.",
-    ref: "Endo-2 · LO1 · Hepatic failure: ↓TBG → ↓total T4/T3 with normal free hormone and TSH. Pregnancy is the mirror: estrogen ↓TBG breakdown → ↑TBG, ↑total T4/T3, normal free hormone"
+    explanation: "Only the free hormone is active and only the free hormone is sensed by feedback, so when the carrier protein changes, the axis restores free T₄ and the patient stays euthyroid; only the total measurement moves, in the same direction as TBG. Estrogen raises TBG in pregnancy, and the failing liver makes less of it. Common slip: reading a high total T₄ in pregnancy as hyperthyroidism.",
+    ref: "Endo-2 · LO1 · TBG changes move total T₄/T₃ only; free hormone and TSH stay normal. Pregnancy ↑TBG, liver failure ↓TBG"
   },
   {
-    id: "N2-15", lec: "N2", lo: "LO3", topic: "The severe end of hypothyroidism", priority: "must", difficulty: "medium",
-    stem: "A 63-year-old woman has gained weight over two years and is intolerant of cold. On examination her face is expressionless and puffy, her skin is thickened and firm and does not pit when pressed, and she has lost hair from the scalp and outer eyebrows. Her TSH is markedly elevated. Which statement best describes this presentation?",
-    options: [
-      "This is myxedema, the severe form of hypothyroidism, in which the non-pitting thickening of the skin is characteristic alongside the metabolic features of a low thyroid state",
-      "This is myxedema, which in the severe form of hypothyroidism produces a pitting oedema identical to that of heart failure and is explained by the same rise in systemic venous pressure",
-      "The thickened skin indicates hyperthyroidism rather than hypothyroidism, since skin changes accompany the raised metabolic rate of thyrotoxicosis and not a reduced one",
-      "The findings indicate adrenal rather than thyroid failure, since the thickened skin and hair loss are features of cortisol deficiency and the raised TSH is incidental",
-      "The findings represent cretinism presenting late, since the skin and facial changes described occur only when thyroid deficiency has been present from birth"
-    ],
+    id: "N2-15", lec: "N2", lo: "LO3 / LO4", topic: "Primary vs secondary vs tertiary hypothyroidism", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Give the arrows for TRH, TSH and free T₄ in primary, secondary and tertiary hypothyroidism, and name where the lesion is in each. Which one has a goiter?",
+    recall: "Primary (thyroid): TRH ↑, TSH ↑, free T₄ ↓ — goiter possible (TSH trophic drive)\nSecondary (pituitary): TRH ↑, TSH ↓, free T₄ ↓ — no goiter\nTertiary (hypothalamus): TRH ↓, TSH ↓, free T₄ ↓ — no goiter",
     answer: 0,
-    explanation: "Myxedema is the term for severe hypothyroidism, and the skin change is its signature: a thickened, non-pitting oedema, with an expressionless puffy face, generalised swelling, alopecia and hardening of the skin. It sits at the end of a spectrum whose milder features are all present here — a decreased basal metabolic rate with weight gain, decreased heat production with cold sensitivity, decreased cardiac output and hypoventilation. The markedly raised TSH places the lesion in the thyroid gland itself, so this is primary hypothyroidism, most often from autoimmune Hashimoto thyroiditis in a woman of this age. The non-pitting quality is what distinguishes it from the pitting oedema of heart failure, so option (b) fails on the one feature that defines it. Option (c) reverses the thyroid state, which the raised TSH excludes. Cortisol deficiency does not thicken skin — it is associated with hyperpigmentation. And cretinism is by definition the congenital form, with retardation of mental and physical growth, not a late presentation in an adult.",
-    ref: "Endo-2 · LO3 · Myxedema = severe hypothyroidism: non-pitting thickened skin, expressionless puffy face, swelling, alopecia, with ↓BMR, cold intolerance, ↓cardiac output and hypoventilation"
+    explanation: "Start at the lesion and follow the feedback: every level above the broken one rises because it has lost negative feedback, and every level below it falls. Only primary disease leaves TSH high enough to stimulate the gland's growth. Secondary hypothyroidism usually comes with other pituitary losses (for example after pituitary radiation). Common slip: expecting TSH to be high in every hypothyroid patient.",
+    ref: "Endo-2 · LO3/LO4 · Above the lesion ↑, below it ↓. Primary: TSH ↑; secondary and tertiary: TSH ↓ (TRH ↑ in secondary, ↓ in tertiary)"
   },
   {
-    id: "N2-16", lec: "N2", lo: "LO2", topic: "Feedback at two levels, and on the receptor", priority: "should", difficulty: "hard",
-    stem: "A patient is given a supraphysiological dose of thyroid hormone. Her TSH becomes undetectable, and her thyrotrophs are subsequently found to respond poorly even when exogenous TRH is administered. Which account of thyroid hormone's negative feedback best explains both observations?",
-    options: [
-      "Thyroid hormone inhibits TRH release at the hypothalamus and TSH release at the pituitary, and additionally down-regulates the TRH receptor on the thyrotroph",
-      "Thyroid hormone acts only at the hypothalamus, so the poor response to exogenous TRH must indicate a structural lesion of the pituitary unrelated to the hormone given",
-      "Thyroid hormone acts only at the pituitary, and the preserved hypothalamic TRH output is what eventually restores the thyrotroph's responsiveness within a few hours",
-      "Thyroid hormone up-regulates the TRH receptor as part of a positive feedback loop, so the thyrotroph should have responded briskly and the finding must be an artefact",
-      "Thyroid hormone inhibits the thyroid gland directly rather than the hypothalamus or pituitary, so the undetectable TSH reflects assay interference by the administered hormone"
-    ],
+    id: "N2-16", lec: "N2", lo: "LO2 / LO3", topic: "TSH receptor signalling, Graves' vs Hashimoto antibodies", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the TSH receptor's signalling pathway. Then name the antibody that drives Graves' disease and the marker antibody of Hashimoto thyroiditis, with the resulting TSH and free T₄ arrows for each.",
+    recall: "TSH → TSH receptor (GPCR) → Gs → adenylyl cyclase → cAMP → PKA → hormone synthesis and gland growth\nGraves': thyroid-stimulating IgG (TSI) activates the TSH receptor → free T₄ ↑, TSH ↓, diffuse goiter, exophthalmos\nHashimoto: anti-TPO antibody → gland destruction → free T₄ ↓, TSH ↑, goiter; anti-TPO in pregnancy predicts postpartum thyroiditis",
     answer: 0,
-    explanation: "Feedback in the HPT axis operates at more than one point, and this question asks you to use all of them. Excess T3 and T4 inhibit release of TRH at the hypothalamus and of TSH at the pituitary, which is why TSH becomes undetectable — the same mechanism that suppresses TSH in Graves disease and in any primary hyperthyroidism. The lecture adds a further layer: thyroid hormone also down-regulates the TRH receptor on the thyrotroph. That explains the second observation, because a thyrotroph with fewer TRH receptors responds poorly even when TRH is supplied from outside, so the blunted response is a consequence of the hormone rather than evidence of a separate pituitary lesion. The principle generalises — sustained exposure to a high hormone concentration causes loss of receptors, the down-regulation described in the first lecture. Option (d) inverts the direction into a positive feedback loop, which would make the axis unstable, and option (e) misplaces the site of feedback entirely.",
-    ref: "Endo-2 · LO2 · T3/T4 inhibit TRH at the hypothalamus and TSH at the pituitary, and down-regulate the TRH receptor on the thyrotroph — feedback at two levels plus receptor loss"
+    explanation: "TSI mimics TSH at its own receptor, producing the same cAMP signal without feedback control, so the gland is both overactive and enlarged while pituitary TSH is suppressed. Hashimoto is the opposite autoimmune outcome: destruction with a compensatory TSH rise. Common slip: calling TSI a receptor-blocking antibody, or naming anti-TPO as the cause of Graves' hyperthyroidism.",
+    ref: "Endo-2 · LO2/LO3 · TSH receptor = Gs → cAMP. Graves': TSI stimulates it (T₄ ↑, TSH ↓). Hashimoto: anti-TPO, destruction (T₄ ↓, TSH ↑)"
   },
   {
     id: "N2-17", lec: "N2", lo: "LO3", topic: "Why congenital hypothyroidism is screened for", figure: "n2Congenital", priority: "must", difficulty: "medium",
@@ -122,18 +98,12 @@ QUESTIONS.push(
     ref: "Endo-2 · LO3 · ↑TSH with ↓free T4 in a newborn = primary congenital hypothyroidism; untreated it causes cretinism, with mental and physical growth retardation — hence newborn screening"
   },
   {
-    id: "N2-18", lec: "N2", lo: "LO1", topic: "Hyperthyroidism wastes muscle", priority: "should", difficulty: "medium",
-    stem: "A 39-year-old woman with untreated Graves disease has lost 10 kg despite eating more than usual, and has noticeable wasting of the thigh and shoulder muscles with difficulty climbing stairs. She also reports feeling hot and has a resting heart rate of 112. Which combination of thyroid hormone actions best explains the weight loss with muscle wasting?",
-    options: [
-      "Thyroid hormone increases Na⁺-K⁺ ATPase and so the basal metabolic rate, and has a catabolic effect that increases metabolic enzymes and decreases muscle mass",
-      "Thyroid hormone decreases Na⁺-K⁺ ATPase activity, lowering energy expenditure, so the weight loss must reflect reduced intake despite her reported increase in appetite",
-      "Thyroid hormone is purely anabolic, so the muscle wasting indicates a separate myopathy and is unrelated to the thyroid state described in the stem",
-      "Thyroid hormone increases the basal metabolic rate solely by activating β1-adrenergic receptors in the heart, and the muscle loss results from the increased cardiac workload",
-      "Thyroid hormone causes muscle loss by inhibiting intestinal absorption of amino acids, so the wasting reflects a nutritional deficiency rather than an effect on muscle itself"
-    ],
+    id: "N2-18", lec: "N2", lo: "LO1", topic: "T₃ genomic targets and their effects", type: "recall", priority: "must", difficulty: "medium",
+    stem: "T₃ acts through which kind of receptor? Name four genomic targets or actions of T₃ and the clinical effect each produces in hyperthyroidism.",
+    recall: "Intracellular (nuclear) thyroid hormone receptor → gene transcription\n↑Na⁺-K⁺ ATPase → ↑BMR, O₂ use, heat (heat intolerance, weight loss)\n↑β1-adrenergic receptors → ↑HR, contractility, cardiac output\n↑Ca²⁺ ATPase (sarcoplasmic reticulum) → faster cardiac relaxation, ↑contractility\nCatabolic: ↑metabolic enzymes, protein breakdown → ↓muscle mass (proximal weakness)",
     answer: 0,
-    explanation: "Thyroid hormone binds its nuclear receptor, the complex binds the thyroid response element on DNA, and transcription of new proteins follows. Two of those effects answer this question. The first is an increase in Na⁺-K⁺ ATPase production in tissue, which raises the basal metabolic rate with increased oxygen consumption, heat production and body temperature — hence her heat intolerance and the calorie deficit that drives weight loss despite an increased appetite. The second is a catabolic effect: increased metabolic enzymes with a decrease in muscle mass, which is what produces the proximal weakness she describes. The cardiovascular findings run in parallel, through activation of Ca²⁺ ATPase and β1-adrenergic receptors increasing heart rate, contractility and cardiac output, which explains her tachycardia. Option (b) reverses the ATPase effect. Option (c) denies the catabolic action the lecture lists. Option (d) confines the metabolic effect to the heart, when the ATPase effect is general. Option (e) invents a malabsorptive mechanism.",
-    ref: "Endo-2 · LO1 · T3 genomic actions: ↑Na⁺-K⁺ ATPase → ↑BMR, O₂ use, heat; catabolic effect → ↓muscle mass; Ca²⁺ ATPase and β1 receptors → ↑HR, contractility, cardiac output"
+    explanation: "Thyroid hormones are lipid-soluble and act on nuclear receptors, so their effects take hours and involve new protein synthesis. The Na⁺-K⁺ ATPase is the main driver of the raised metabolic rate; the extra β1 receptors make the heart behave as if sympathetic tone were increased. Common slip: describing T₃ as acting through a surface Gs-coupled receptor (that is TSH).",
+    ref: "Endo-2 · LO1 · T₃ → nuclear receptor → ↑Na⁺-K⁺ ATPase (↑BMR, heat), ↑β1 receptors and Ca²⁺ ATPase (↑HR, contractility), catabolism (↓muscle)"
   },
   {
     id: "N2-19", lec: "N2", lo: "LO3", topic: "Too much iodine, not too little", figure: "n2Iodine", priority: "should", difficulty: "hard",
@@ -150,18 +120,12 @@ QUESTIONS.push(
     ref: "Endo-2 · LO3 · Primary hypothyroidism causes include Hashimoto thyroiditis, treatment of toxic goiter and excessive iodine intake; iodine deficiency instead gives ↑TSH with goiter"
   },
   {
-    id: "N2-20", lec: "N2", lo: "LO3", topic: "An antibody that predicts what comes next", priority: "should", difficulty: "medium",
-    stem: "A 31-year-old woman is screened in the first trimester of pregnancy. She is clinically euthyroid with a normal free T4, but anti-thyroid peroxidase antibody is strongly positive. Which statement best describes the significance of this result?",
-    options: [
-      "A positive anti-TPO antibody in pregnancy is a strong indicator that postpartum thyroiditis will develop, so she warrants thyroid function monitoring after delivery",
-      "A positive anti-TPO antibody with a normal free T4 is a false positive by definition, since the antibody is only produced once the gland has already been destroyed",
-      "A positive anti-TPO antibody indicates Graves disease, since antibodies directed against the thyroid in pregnancy are thyroid-stimulating immunoglobulins",
-      "A positive anti-TPO antibody reflects the physiological rise in thyroxine-binding globulin during pregnancy and carries no implication for her thyroid function",
-      "A positive anti-TPO antibody means thyroid hormone replacement must be started immediately, since the presence of the antibody is itself diagnostic of hypothyroidism"
-    ],
+    id: "N2-20", lec: "N2", lo: "LO5", topic: "Match hormone to receptor pathway", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Match each hormone to its receptor type and signalling pathway, and give one gene product or effect: insulin, growth hormone, TSH, aldosterone, calcitriol.",
+    recall: "Insulin → receptor with intrinsic tyrosine kinase (β subunits autophosphorylate)\nGH → cytokine-type receptor with no intrinsic kinase → JAK2 → STAT → IGF-1 transcription\nTSH → Gs-coupled GPCR → adenylyl cyclase → cAMP\nAldosterone → intracellular receptor → new ENaC (Na⁺ channel) synthesis — hours\nCalcitriol → intracellular receptor → calbindin synthesis → ↑Ca²⁺ absorption — hours",
     answer: 0,
-    explanation: "Anti-TPO antibody is the diagnostic tool for autoimmune Hashimoto disease and, more generally, a marker of an underlying autoimmune process in the thyroid gland; anti-TBG antibody may also be positive. Its value here is predictive rather than diagnostic: she is euthyroid now, but the lecture singles out the presence of TPO antibody during pregnancy as a strong indicator that postpartum thyroiditis will develop, which makes monitoring after delivery the appropriate response. Option (b) misunderstands the natural history, since the antibody marks an autoimmune process that typically precedes measurable gland failure, which is exactly why it has predictive value. Option (c) confuses the two autoantibodies: the stimulating immunoglobulin of Graves disease binds the TSH receptor, while anti-TPO is directed at the enzyme. Option (d) confuses an antibody with a binding protein. And option (e) overreaches, because an antibody in a euthyroid woman identifies risk rather than established disease, and treatment follows the thyroid function tests.",
-    ref: "Endo-2 · LO3 · Anti-TPO antibody marks autoimmune thyroid disease (Hashimoto) and, when positive in pregnancy, strongly predicts postpartum thyroiditis; anti-TBG antibody may also be present"
+    explanation: "Peptides and amines bind surface receptors and act in minutes; lipid-soluble hormones cross the membrane, bind intracellular receptors and act in hours because they work by making new proteins (ENaC, calbindin). The two tyrosine-kinase pathways are the classic contrast: insulin's kinase is part of its receptor, GH borrows JAK2. Common slip: assigning JAK2 to the insulin receptor.",
+    ref: "Endo-2 · LO5 · Insulin = intrinsic tyrosine kinase; GH = JAK2/STAT; TSH = Gs/cAMP; aldosterone and calcitriol = intracellular receptors making ENaC and calbindin"
   }
 );
 
@@ -197,3 +161,104 @@ QUESTIONS.push(
     ])
   });
 })();
+
+
+/* =====================================================================
+   Endo 2 — BATCH 3 (lec "N2")  ids N2-21 … N2-26
+   Memory-recall MCQs (short stems, 5 options), added on request.
+   Explanation = core reason, then "The other options fail:" rule-outs; ref ends with
+   the High-Yield Takeaway. Correct option sits at a balanced index (answer
+   is not always 0 in this block); the quiz still shuffles display order.
+   N2-21  LO1                Freeing T₄/T₃ from thyroglobulin
+   N2-22  LO1                Where most T₃ comes from
+   N2-23  LO1                Minor thyroid hormone carriers
+   N2-24  LO1                Coupling products of TPO
+   N2-25  LO5                Insulin receptor subunits
+   N2-26  LO5                Second messengers of water-soluble hormones
+   ===================================================================== */
+QUESTIONS.push(
+  {
+    id: "N2-21", lec: "N2", lo: "LO1", topic: "Freeing T₄/T₃ from thyroglobulin", priority: "should", difficulty: "easy",
+    stem: "After TSH-stimulated endocytosis of colloid into the follicular cell, how are T₄ and T₃ released from thyroglobulin?",
+    options: [
+      "Thyroid peroxidase cleaves the hormones off thyroglobulin in the colloid",
+      "Lysosomal proteases hydrolyze thyroglobulin, freeing T₄ and T₃",
+      "Pendrin carries iodinated thyroglobulin across the basolateral membrane",
+      "5′-Deiodinase in the follicular lumen excises T₄ from thyroglobulin",
+      "The Na⁺/I⁻ symporter co-transports T₄ out of the follicular cell"
+    ],
+    answer: 1,
+    explanation: "Iodinated thyroglobulin is taken back into the follicular cell by endocytosis; the vesicles fuse with lysosomes, whose proteases break down thyroglobulin and release T₄ and T₃ to diffuse into the blood. The other options fail: TPO oxidizes, organifies and couples but does not cleave; pendrin moves iodide (not thyroglobulin) apically into the colloid; deiodinase converts T₄ to T₃ in peripheral tissues; NIS brings iodide in at the basolateral membrane.",
+    ref: "Endo-2 · LO1 · Release step: colloid endocytosis → lysosomal proteolysis of thyroglobulin → T₄ (mostly) and T₃ secreted."
+  },
+  {
+    id: "N2-22", lec: "N2", lo: "LO1", topic: "Where most T₃ comes from", priority: "must", difficulty: "easy",
+    stem: "Most circulating T₃, the more active thyroid hormone, is produced in which way?",
+    options: [
+      "By direct secretion of T₃ as the thyroid gland's main product",
+      "By TPO coupling two DIT molecules within the follicular colloid",
+      "By hepatic iodination of reverse T₃ while it circulates bound to albumin",
+      "By thyroid peroxidase adding iodine to circulating T₄ in plasma",
+      "By 5′-deiodinase removing one iodine from T₄ in peripheral tissues"
+    ],
+    answer: 4,
+    explanation: "The thyroid secretes mostly T₄; T₃ is made from T₄ in peripheral tissues when 5′-deiodinase removes an iodine from the outer ring. The other options fail: the gland's main product is T₄, not T₃; DIT + DIT gives T₄; reverse T₃ is not iodinated into T₃; TPO works only inside the thyroid follicle.",
+    ref: "Endo-2 · LO1 · Thyroid secretes mainly T₄ (prohormone, t½ ≈ 6 d); peripheral 5′-deiodinase makes active T₃ (t½ ≈ 1 d)."
+  },
+  {
+    id: "N2-23", lec: "N2", lo: "LO1", topic: "Minor thyroid hormone carriers", priority: "nice", difficulty: "easy",
+    stem: "TBG carries most bound thyroid hormone. Which two plasma proteins carry most of the remainder?",
+    options: [
+      "Calbindin and albumin",
+      "Thyroglobulin and transthyretin (TTR)",
+      "Transthyretin (TTR) and albumin",
+      "Neurophysin I and neurophysin II",
+      "Cortisol-binding globulin and SHBG"
+    ],
+    answer: 2,
+    explanation: "Thyroid hormone circulates bound to thyroxine-binding globulin (about 70%), transthyretin (about 10–15%) and albumin (about 15–20%); less than 1% is free and active. The other options fail: calbindin is an intestinal Ca²⁺-binding protein induced by calcitriol; thyroglobulin stays in the follicle as the storage matrix; neurophysins carry ADH and oxytocin; CBG and SHBG carry steroids.",
+    ref: "Endo-2 · LO1 · Thyroid hormone carriers: TBG ≈ 70% > albumin ≈ 15–20% ≈ TTR ≈ 10–15%; only the free fraction acts and feeds back."
+  },
+  {
+    id: "N2-24", lec: "N2", lo: "LO1", topic: "Coupling products of TPO", priority: "must", difficulty: "easy",
+    stem: "Thyroid peroxidase couples iodotyrosines on thyroglobulin. Which coupling produces T₃?",
+    options: [
+      "DIT + DIT",
+      "MIT + MIT",
+      "MIT + DIT",
+      "T₄ + MIT",
+      "Tyrosine + DIT"
+    ],
+    answer: 2,
+    explanation: "Monoiodotyrosine (one iodine) coupled with diiodotyrosine (two) gives triiodothyronine, T₃; two DITs give tetraiodothyronine, T₄. The other options fail: DIT + DIT makes T₄; MIT + MIT would carry only two iodines; T₄ is a product, not a coupling substrate; uniodinated tyrosine is not coupled.",
+    ref: "Endo-2 · LO1 · TPO steps: oxidize I⁻ → organify tyrosine (MIT, DIT) → couple: MIT + DIT = T₃, DIT + DIT = T₄."
+  },
+  {
+    id: "N2-25", lec: "N2", lo: "LO5", topic: "Insulin receptor subunits", priority: "should", difficulty: "easy",
+    stem: "Where does the insulin receptor's tyrosine kinase activity reside?",
+    options: [
+      "In its two extracellular α subunits, which also bind insulin",
+      "In JAK2, a separate cytoplasmic kinase associated with the receptor tail",
+      "In its two membrane-spanning β subunits, intrinsic to the receptor",
+      "In adenylyl cyclase, which the receptor activates through Gs",
+      "In a nuclear receptor that binds a hormone response element"
+    ],
+    answer: 2,
+    explanation: "The insulin receptor is a heterotetramer of two extracellular α subunits (which bind insulin) and two membrane-spanning β subunits that carry intrinsic tyrosine kinase activity and autophosphorylate. The other options fail: α subunits bind insulin but have no kinase; JAK2 is the associated kinase of the GH receptor; Gs/cAMP is the TSH receptor pathway; nuclear receptors serve steroid and thyroid hormones.",
+    ref: "Endo-2 · LO5 · Insulin receptor = 2α (outside, bind insulin) + 2β (span membrane, intrinsic tyrosine kinase). GH receptor borrows JAK2 instead."
+  },
+  {
+    id: "N2-26", lec: "N2", lo: "LO5", topic: "Second messengers of water-soluble hormones", priority: "should", difficulty: "easy",
+    stem: "Water-soluble hormones bind cell-surface G protein–coupled receptors. Which set lists the second messengers these receptors use?",
+    options: [
+      "cAMP, cGMP and IP₃",
+      "JAK2, STAT and IGF-1",
+      "Calbindin, ENaC and Na⁺-K⁺ ATPase",
+      "Thyroid response elements on nuclear DNA",
+      "Tyrosine-phosphorylated α subunits"
+    ],
+    answer: 0,
+    explanation: "Surface G protein–coupled receptors relay the signal through second messengers — cAMP, cGMP or IP₃ — giving fast effects; TSH, for example, acts via Gs → adenylyl cyclase → cAMP. The other options fail: JAK2–STAT is the GH (tyrosine kinase–associated) pathway; calbindin, ENaC and Na⁺-K⁺ ATPase are proteins induced by lipid-soluble hormones; response elements are nuclear-receptor targets; insulin's kinase is on its β, not α, subunits.",
+    ref: "Endo-2 · LO5 · Water-soluble → surface GPCR → cAMP / cGMP / IP₃ (fast). Lipid-soluble (steroid, thyroid, calcitriol) → intracellular receptor → transcription (hours)."
+  }
+);

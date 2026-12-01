@@ -87,6 +87,7 @@
     <h2 class="title">Practice questions</h2>
     <div class="filters">
       <label>Lecture <select id="fLecture"></select></label>
+      <div class="seg qtype" id="fType" role="group" aria-label="Question type"><button data-t="all" class="on">All</button><button data-t="mcq">MCQ</button><button data-t="recall">Active Recall</button></div>
       <label>Status <select id="fStatus"><option value="all">All</option><option value="un">Unanswered</option><option value="w">Incorrect</option><option value="f">Flagged</option></select></label>
       <label>Priority <select id="fPriority"><option value="all">All</option><option value="must">Must know</option><option value="should">Should know</option><option value="nice">Nice to know</option></select></label>
       <label>Figure <select id="fFig"><option value="all">All</option><option value="fig">Figure-based only</option><option value="nofig">Text only</option></select></label>
@@ -101,9 +102,10 @@
         <div class="progress"><div id="qProg"></div></div>
         <div class="stat"><span>Answered</span><b id="sAns">0/0</b></div>
         <div class="stat"><span>Correct</span><b id="sCor">0 (0%)</b></div>
+        <button class="btn" id="retryMissed" style="width:100%;justify-content:center;margin-top:8px">↻ Retry missed</button>
         <div class="map" id="qMap"></div>
         <div class="key"><span><i style="background:var(--okbg);border-color:var(--ok)"></i>correct</span><span><i style="background:var(--badbg);border-color:var(--bad)"></i>incorrect</span><span><i style="background:var(--warn)"></i>flagged</span><span><i></i>unanswered</span></div>
-        <p class="note" style="margin-top:12px"><span class="kbd">1–5</span> answer · <span class="kbd">←</span><span class="kbd">→</span> move · <span class="kbd">F</span> flag · <span class="kbd">R</span> retry · <span class="kbd">Shift</span>+click cross out</p>
+        <p class="note" style="margin-top:12px"><span class="kbd">1–5</span> answer · <span class="kbd">Enter</span> reveal · <span class="kbd">1</span>/<span class="kbd">2</span> got / missed · <span class="kbd">←</span><span class="kbd">→</span> move · <span class="kbd">F</span> flag · <span class="kbd">R</span> retry · <span class="kbd">Shift</span>+click cross out</p>
         <button class="btn" id="clearAll" style="width:100%;justify-content:center;margin-top:6px">Clear all answers &amp; flags</button>
       </aside>
     </div>
@@ -113,7 +115,7 @@
   <section class="view" id="view-steroid-chart">
     <div class="eyebrow">Fill in the blanks · Endo 3 · Adrenal steroidogenesis</div>
     <h2 class="title">Steroid Pathway Fill-in</h2>
-    <p class="lede">Type into each blank or switch to Drag &amp; drop, then press Check. Spelling is forgiving: near-misses count, 17a, 17α and 17-alpha are all accepted, and so are DOC, DHEA and 3β-HSD. Tap the circled ? beside a blank for its first few letters.</p>
+    <p class="lede">Type into each blank or switch to Drag &amp; drop, then press Check. Spelling is forgiving: near-misses count, 17a, 17α and 17-alpha are all accepted, and so are DOC, DHEA and 3β-HSD. Tap the circled ? beside a blank for a hint; each tap narrows it (zone and role → step or CAH clue → starting letters), and a fourth tap shows the answer.</p>
     <div id="fxRoot"></div>
   </section>
 
@@ -181,6 +183,9 @@
     <h2 class="title">High-yield tables</h2>
     <p class="lede">Condensed from Dr. Park's slides. Use these to check yourself after the quiz.</p>
     <div class="grid" style="gap:18px">
+      <h3 class="sumhead" style="grid-column:1/-1">Master reference matrix · conditions not in Body &amp; Organs</h3>
+      <div class="card mx-card" id="mxRoot" style="grid-column:1/-1"></div>
+
       <h3 class="sumhead" style="grid-column:1/-1">Endo 1 · Hypothalamus, anterior &amp; posterior pituitary</h3>
 
       <div class="card"><h3>Classifying hormones <span class="chip n1">Endo 1 · LO1</span></h3><div class="tablewrap"><table class="sheet">
@@ -706,6 +711,7 @@
 <script src="js/sort.js"></script>
 <script src="js/axis-builder.js"></script>
 <script src="js/body-organs.js"></script>
+<script src="js/summary-matrix.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/app.js"></script>
 </body>

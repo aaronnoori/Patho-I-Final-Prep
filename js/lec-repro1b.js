@@ -36,32 +36,20 @@ QUESTIONS.push(
     ref: "Repro-1 · LO1a/LO1b · Gonads bipotential for ~5 wGA; SRY → SOX9 → Sertoli. Testis at 6–7 wGA, ovary at ~9 wGA — the male gonad appears slightly first"
   },
   {
-    id: "R1-12", lec: "R1", lo: "LO3", topic: "What progesterone is for", priority: "must", difficulty: "medium",
-    stem: "A woman in the second half of her menstrual cycle has high circulating progesterone from an intact corpus luteum. Which set of effects is attributable to that progesterone?",
-    options: [
-      "Inhibition of further ovulation, inhibition of uterine contraction, firming of the cervix, and stimulation of the endometrium",
-      "Stimulation of further ovulation, stimulation of uterine contraction, softening of the cervix, and suppression of the endometrium",
-      "Inhibition of ovulation, stimulation of uterine contraction, firming of the cervix, and inhibition of endometrial growth prior to menstruation",
-      "Stimulation of endometrial proliferation, inhibition of facial hair growth, and initiation of the secondary sexual characteristics at puberty",
-      "Inhibition of ovulation and stimulation of the endometrium only, since progesterone has no action on either the myometrium or the cervix"
-    ],
+    id: "R1-12", lec: "R1", lo: "LO1c", topic: "Duct derivatives: Müllerian vs Wolffian", type: "recall", priority: "must", difficulty: "medium",
+    stem: "List what the Müllerian (paramesonephric) ducts and the Wolffian (mesonephric) ducts each become, and what decides whether each duct persists. Where does the gonad come from?",
+    recall: "Müllerian → fallopian tubes, uterus, cervix, upper vagina; persist by default unless AMH is present\nWolffian → epididymis, vas deferens, seminal vesicles, ejaculatory duct; persist only with local testosterone\nGonad comes from the urogenital ridge, not from either duct (so ovaries are normal when Müllerian structures are absent)",
     answer: 0,
-    explanation: "Progesterone's actions in the lecture form a coherent set once you see what they are for: they protect and prepare a potential pregnancy. It inhibits ovulation, so no second egg is released while one is already available; it inhibits uterine contraction, keeping the myometrium quiet so an implanting embryo is not expelled; it firms the cervix, closing the route into the uterus; and it stimulates the endometrium, maintaining the lining that an embryo would implant into. This is why the corpus luteum, which produces mainly progesterone with some estrogen, is what sustains early pregnancy until the placenta takes over. Option (b) reverses every action. Option (c) keeps two correct and reverses the uterine and endometrial effects. Option (d) lists estrogen's actions instead — endometrial proliferation, inhibition of facial hair growth and initiation of secondary sexual characteristics. Option (e) truncates the list and drops the two actions that matter most for maintaining a pregnancy.",
-    ref: "Repro-1 · LO3 · Progesterone inhibits ovulation, inhibits uterine contraction, firms the cervix and stimulates the endometrium — the corpus luteum's product, protecting a potential pregnancy"
+    explanation: "The two duct fates are set by two different testicular products: AMH removes the female ducts, testosterone keeps the male ducts. With no testis, the Müllerian ducts develop and the Wolffian ducts regress by default. Because the ovary has a separate origin, a girl with Müllerian agenesis has normal ovaries, normal breasts and normal hair, but no uterus or upper vagina. Common slip: assuming absent Müllerian structures means absent ovaries.",
+    ref: "Repro-1 · LO1c · Müllerian → tubes, uterus, cervix, upper vagina (default; AMH removes). Wolffian → epididymis, vas, seminal vesicle, ejaculatory duct (needs testosterone)"
   },
   {
-    id: "R1-13", lec: "R1", lo: "LO3", topic: "What estrogen is for", priority: "must", difficulty: "medium",
-    stem: "A 14-year-old girl is in mid-puberty. Which combination of effects is attributable to estrogen rather than to another hormone?",
-    options: [
-      "Inhibition of facial hair growth, stimulation of endometrial proliferation, and initiation of the secondary sexual characteristics",
-      "Stimulation of facial hair growth, inhibition of endometrial proliferation, and initiation of the primary sexual characteristics present at birth",
-      "Inhibition of uterine contraction, firming of the cervix, and maintenance of the secretory endometrium in the second half of the cycle",
-      "Stimulation of pubic and axillary hair growth, deepening of the voice, and the increase in muscle mass that accompanies the pubertal growth spurt",
-      "Formation and maintenance of the corpus luteum, triggering of ovulation, and stimulation of the theca cells to produce androstenedione"
-    ],
+    id: "R1-13", lec: "R1", lo: "LO2 / LO3", topic: "HPG axis arrow chain with feedback", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the HPG axis as an arrow chain in the male and in the female, naming the target cell of LH and of FSH, the hormone each cell makes, and the negative and positive feedback signals.",
+    recall: "Pulsatile GnRH → LH + FSH\nMale: LH → Leydig → testosterone ⊣ GnRH and LH; FSH → Sertoli → spermatogenesis + inhibin B ⊣ FSH\nFemale: LH → theca → androgens; FSH → granulosa → aromatase → estradiol ⊣ GnRH/LH/FSH; inhibin ⊣ FSH\nPositive feedback: sustained high estradiol → LH surge → ovulation",
     answer: 0,
-    explanation: "Estrogen's three listed actions are exactly those in option (a): it inhibits the growth of facial hair, stimulates endometrial proliferation, and initiates the secondary sexual characteristics that distinguish males from females at puberty. Each contrasts usefully with another hormone. Progesterone, not estrogen, inhibits uterine contraction, firms the cervix and maintains the secretory endometrium, which rules out option (c). The androgen-dependent features in option (d) — deepening of the voice and increased muscle mass — belong to testosterone, and pubic and axillary hair in girls depends on adrenal androgens rather than on estrogen. Option (e) lists LH's functions: LH triggers ovulation, forms and maintains the corpus luteum, and stimulates theca cells to make androstenedione, while FSH stimulates the follicle cells that secrete estrogens by increasing granulosa aromatase. Option (b) simply reverses the first two actions and confuses primary with secondary characteristics — primary are the sex organs present at birth.",
-    ref: "Repro-1 · LO3 · Estrogen inhibits facial hair growth, stimulates endometrial proliferation and initiates secondary sexual characteristics. FSH → follicle/aromatase → estrogen; LH → ovulation and corpus luteum"
+    explanation: "Inhibin from the Sertoli or granulosa cell is the selective FSH brake, so tubular damage raises FSH alone (as in Klinefelter or after chemotherapy). GnRH must pulse; continuous GnRH down-regulates the gonadotroph. Estradiol switches from negative to positive feedback at high, sustained levels to trigger the LH surge. Common slip: putting the LH receptor on Sertoli cells.",
+    ref: "Repro-1 · LO2/LO3 · Pulsatile GnRH → LH (Leydig/theca) and FSH (Sertoli/granulosa). Testosterone/estradiol ⊣ GnRH/LH; inhibin ⊣ FSH; high estradiol → LH surge"
   },
   {
     id: "R1-14", lec: "R1", lo: "LO1c", topic: "The vagina has two different origins", figure: "r1Ducts", priority: "should", difficulty: "hard",
@@ -78,32 +66,20 @@ QUESTIONS.push(
     ref: "Repro-1 · LO1c · Müllerian ducts → fallopian tubes, uterus, cervix and upper 1/3 of vagina; external genitalia → clitoris, labia and lower 2/3 of vagina"
   },
   {
-    id: "R1-15", lec: "R1", lo: "LO3 / LO4", topic: "Where a girl's pubic hair comes from", priority: "must", difficulty: "medium",
-    stem: "A 16-year-old girl with Turner syndrome has streak ovaries, an undetectable estradiol and no breast development, yet she has normal pubic and axillary hair. Which explanation best accounts for the presence of sexual hair despite the absent ovarian function?",
-    options: [
-      "Pubic and axillary hair in girls depends on increased secretion of adrenal androgens rather than on ovarian estrogen, so it can appear with non-functioning ovaries",
-      "Pubic and axillary hair in girls depends on ovarian estrogen, so its presence indicates that the streak gonads retain partial estrogen-secreting capacity",
-      "Pubic and axillary hair in girls is not hormonally dependent at all and appears at a fixed chronological age regardless of the endocrine state of the individual",
-      "Pubic and axillary hair in girls depends on growth hormone and IGF-1, which is why it appears in parallel with the pubertal growth spurt and independently of the gonad",
-      "Pubic and axillary hair in girls depends on progesterone from the corpus luteum, so its presence here implies that ovulation has occurred at least once"
-    ],
+    id: "R1-15", lec: "R1", lo: "LO3", topic: "Two-cell model of estradiol synthesis", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Describe the two-cell, two-gonadotropin model of ovarian estradiol production: which cell responds to which gonadotropin, what each cell makes, and the enzyme that finishes the job.",
+    recall: "Theca cell: LH → cholesterol → androstenedione/testosterone (no aromatase) → diffuses to granulosa\nGranulosa cell: FSH → ↑aromatase (CYP19A1) → androgen → estradiol",
     answer: 0,
-    explanation: "Puberty in girls is not driven by a single source, and this question separates the two. The gonadal arm depends on ovarian estrogen: the first sign of puberty is budding of the breasts, followed about two years later by menarche. The adrenal arm is separate — the lecture states that pubic and axillary hair precedes menarche and is dependent on increased secretion of adrenal androgens. So in a girl with non-functioning gonads the estrogen-dependent features fail while the adrenal-dependent ones proceed normally, which is exactly the dissociation described. The same adrenal androgens account for the small amount of testosterone present in females, which contributes to muscle development, libido, red blood cell creation, skin collagen production and bone growth. Option (b) would require functioning ovaries, which streak gonads are not. Options (c), (d) and (e) assign sexual hair to no hormone, to growth hormone, or to progesterone, none of which the lecture supports.",
-    ref: "Repro-1 · LO3/LO4 · Female pubic and axillary hair depends on adrenal androgens and precedes menarche; breast budding is the first estrogen-dependent sign, menarche ~2 years later"
+    explanation: "Neither cell can make estradiol alone: the theca has the androgen-producing enzymes but no aromatase, and the granulosa has aromatase but depends on the theca's androgen as substrate. That is why cultured theca alone releases androgen and granulosa alone makes almost no estrogen. Common slip: putting the LH receptor on the aromatizing cell during the follicular phase.",
+    ref: "Repro-1 · LO3 · Theca: LH → androgen. Granulosa: FSH → aromatase → estradiol. Each cell needs the other"
   },
   {
-    id: "R1-16", lec: "R1", lo: "LO3", topic: "Blocking one enzyme, sparing one hormone", priority: "must", difficulty: "hard",
-    stem: "An adult man is treated with an inhibitor of 5α-reductase for benign prostatic hypertrophy. Which combination of outcomes is expected while the drug is taken?",
-    options: [
-      "Prostate growth and male-pattern scalp hair loss are reduced, while muscle mass, libido, voice and spermatogenesis are preserved because testosterone itself is unaffected",
-      "Prostate growth is reduced, but muscle mass falls, the voice rises in pitch and spermatogenesis ceases, since all androgen-dependent functions share the same pathway",
-      "Prostate growth is unaffected because the prostate responds to testosterone directly, while muscle mass and libido fall as the testosterone available for them is diverted",
-      "Both testosterone and dihydrotestosterone fall, since 5α-reductase catalyses the final step of testosterone synthesis within the Leydig cells of the testis",
-      "Prostate growth is reduced and spermatogenesis is enhanced, because the testosterone spared from conversion to dihydrotestosterone is redirected to the seminiferous tubules"
-    ],
+    id: "R1-16", lec: "R1", lo: "LO3", topic: "Testosterone vs DHT: who does what", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Sort these targets by the androgen that drives them — testosterone itself or DHT: Wolffian ducts, external genitalia, prostate, muscle mass, voice, spermatogenesis, libido, male-pattern hair and baldness, sebaceous glands, growth spurt, negative feedback. What does a 5α-reductase inhibitor spare?",
+    recall: "Testosterone: Wolffian ducts (internal genitalia), muscle mass, voice, spermatogenesis, libido, growth spurt and epiphyseal closure, negative feedback on LH\nDHT: external genitalia, prostate, male-pattern hair, baldness, sebaceous glands\n5α-reductase inhibitor: shrinks prostate, slows baldness; spares muscle, voice, libido, spermatogenesis",
     answer: 0,
-    explanation: "The therapeutic logic depends on which androgen does which job. Testosterone, made from androstenedione by 17β-HSD in the testis, mediates differentiation of the epididymis, vas deferens and seminal vesicles, increased muscle mass, the pubertal growth spurt and its cessation through epiphyseal closure, growth of the penis and seminal vesicles, deepening of the voice, spermatogenesis, negative feedback on the anterior pituitary, and libido. Dihydrotestosterone, made from testosterone by 5α-reductase in target tissues, mediates differentiation and growth of the prostate, the male hair pattern and male-pattern baldness, sebaceous gland activity, and in the fetus the differentiation of the penis and scrotum. Inhibiting 5α-reductase therefore removes the DHT-dependent effects — which is why it treats benign prostatic hypertrophy and male hair loss — while leaving the testosterone-dependent list intact. Option (b) wrongly makes all androgen effects share one pathway. Option (c) misassigns the prostate. Option (d) misplaces the enzyme, which acts in target tissues rather than in synthesis.",
-    ref: "Repro-1 · LO3 · Testosterone → internal genitalia, muscle, growth spurt and epiphyseal closure, voice, spermatogenesis, feedback, libido. DHT → prostate, male hair pattern, baldness, sebaceous glands, external genitalia"
+    explanation: "DHT is the more potent ligand at the same androgen receptor, made locally by 5α-reductase in tissues that need it. Anything built or maintained by testosterone directly survives a 5α-reductase inhibitor or 5α-reductase deficiency, which is why those patients virilize at puberty. Common slip: assigning external genitalia to testosterone itself.",
+    ref: "Repro-1 · LO3 · Testosterone: internal ducts, muscle, voice, spermatogenesis, libido, feedback. DHT: external genitalia, prostate, hair pattern, baldness, sebaceous glands"
   },
   {
     id: "R1-17", lec: "R1", lo: "LO4", topic: "The hormone that starts and ends the growth spurt", priority: "must", difficulty: "hard",
@@ -134,18 +110,12 @@ QUESTIONS.push(
     ref: "Repro-1 · LO4 · The growth spurt and epiphyseal closure begin and end earlier in girls than boys; breast budding is the first female sign, menarche ~2 years later"
   },
   {
-    id: "R1-19", lec: "R1", lo: "LO4", topic: "The first thing that changes in a boy", priority: "should", difficulty: "medium",
-    stem: "A 12-year-old boy is assessed for the onset of puberty. Which change is expected earliest, and what accounts for it?",
-    options: [
-      "Growth of the testes, because Leydig cell proliferation and an increase in the number of seminiferous tubules together enlarge the gonad as gonadotropin secretion rises",
-      "Deepening of the voice, because the laryngeal response to testosterone is the most sensitive of all androgen-dependent tissues and is therefore triggered at the lowest level",
-      "The linear growth spurt, because growth hormone rises before gonadotropins at puberty and the skeleton responds before any reproductive tissue does",
-      "Closure of the epiphyses, because this marks the start of the pubertal sequence in boys and is followed by growth of the testes and penis",
-      "Appearance of pubic and axillary hair, because these are driven by testicular testosterone and therefore precede any structural change in the testis itself"
-    ],
+    id: "R1-19", lec: "R1", lo: "LO3 / LO4", topic: "Order of pubertal events in girls and boys", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Give the order of pubertal events in girls and in boys, naming the hormone responsible for the first estrogen-dependent sign in girls and for pubic/axillary hair in girls. What is the first change in boys and why?",
+    recall: "Girls: breast budding (first estrogen sign) → pubic/axillary hair (adrenal androgens; may come first) → growth spurt → menarche ≈2 years after budding\nBoys: testicular enlargement (Leydig proliferation + more seminiferous tubules) → accessory organs → growth spurt, pubic/axillary hair → penile growth → voice → spermatogenesis\nGirls finish growing earlier because their spurt starts earlier and estrogen closes the epiphyses",
     answer: 0,
-    explanation: "The primary event at puberty is increased pulsatile secretion of GnRH, which drives pulsatile FSH and LH, which in turn act on the gonad — so the gonad is where the earliest change is seen. In the male, the lecture lists Leydig cell proliferation increasing testosterone synthesis and an increase in the number of seminiferous tubules leading to growth of the testis. Testicular enlargement therefore precedes the testosterone-dependent features that follow it: growth of the sex accessory organs such as the prostate, the linear growth spurt with eventual closure of the epiphyses, rising plasma testosterone with the appearance of pubic and axillary hair, growth of the penis, deepening of the voice and initiation of spermatogenesis. Option (d) puts the last event first, since epiphyseal closure ends the sequence when adult height is attained. Options (b) and (e) place testosterone-dependent features before the gonadal growth that produces the testosterone, and option (c) misorders the pubertal GH surge, which is itself driven by the rising sex steroids.",
-    ref: "Repro-1 · LO4 · Male puberty: ↑pulsatile GnRH → FSH/LH → Leydig proliferation and more seminiferous tubules → testicular growth first, then accessory organs, growth spurt, hair, penis, voice, spermatogenesis"
+    explanation: "Puberty begins with pulsatile GnRH raising LH and FSH. In girls, estrogen gives breast budding, while sexual hair depends on adrenal androgens and can appear even with non-functioning ovaries (Turner). In boys, the gonadotropin rise first enlarges the testes. Estrogen closes the growth plates in both sexes. Common slip: naming pubic hair as an ovarian estrogen effect.",
+    ref: "Repro-1 · LO4 · Girls: breast budding (estrogen) → hair (adrenal androgens) → menarche ~2 y later. Boys: testes enlarge first. Estrogen closes epiphyses"
   },
   {
     id: "R1-20", lec: "R1", lo: "LO2 / LO3", topic: "Why adding testosterone shrinks the testis", figure: "r1Exo", priority: "must", difficulty: "hard",
@@ -197,3 +167,104 @@ QUESTIONS.push(
     ])
   });
 })();
+
+
+/* =====================================================================
+   Repro 1 — BATCH 3 (lec "R1")  ids R1-21 … R1-26
+   Memory-recall MCQs (short stems, 5 options), added on request.
+   Explanation = core reason, then "The other options fail:" rule-outs; ref ends with
+   the High-Yield Takeaway. Correct option sits at a balanced index (answer
+   is not always 0 in this block); the quiz still shuffles display order.
+   R1-21  LO1c               A Wolffian (SEED) derivative
+   R1-22  LO1b / LO2         Sertoli-cell hormones
+   R1-23  LO1a               SRY location and product
+   R1-24  LO2                Fetal onset of GnRH and gonadotropins
+   R1-25  LO1                The three levels of sex
+   R1-26  LO1c               Why the Wolffian duct regresses in females
+   ===================================================================== */
+QUESTIONS.push(
+  {
+    id: "R1-21", lec: "R1", lo: "LO1c", topic: "A Wolffian (SEED) derivative", priority: "must", difficulty: "easy",
+    stem: "Which structure develops from the Wolffian (mesonephric) duct?",
+    options: [
+      "The prostate gland",
+      "The fallopian tube",
+      "The upper third of the vagina",
+      "The ovary",
+      "The ejaculatory duct"
+    ],
+    answer: 4,
+    explanation: "Under testosterone, the Wolffian duct forms the male internal tract — seminal vesicles, epididymis, ejaculatory duct and ductus (vas) deferens: SEED. The other options fail: prostate growth and differentiation depend on DHT and it is not a SEED structure; fallopian tubes and upper vagina are Müllerian; the ovary arises from the gonadal ridge.",
+    ref: "Repro-1 · LO1c · Wolffian + testosterone → SEED (Seminal vesicle, Epididymis, Ejaculatory duct, Ductus deferens). Müllerian → tubes, uterus, cervix, upper ⅓ vagina."
+  },
+  {
+    id: "R1-22", lec: "R1", lo: "LO1b / LO2", topic: "Sertoli-cell hormones", priority: "must", difficulty: "easy",
+    stem: "Which two hormones are both secreted by Sertoli cells?",
+    options: [
+      "Anti-Müllerian hormone and testosterone",
+      "Testosterone and inhibin",
+      "Inhibin and follicle-stimulating hormone",
+      "Testosterone and dihydrotestosterone",
+      "Anti-Müllerian hormone and inhibin"
+    ],
+    answer: 4,
+    explanation: "Sertoli cells (FSH target) make AMH in the fetus to regress the Müllerian ducts, support spermatogenesis, and secrete inhibin, which feeds back to suppress pituitary FSH. The other options fail: testosterone comes from Leydig cells under LH; FSH is a pituitary gonadotropin; DHT is made from testosterone by 5α-reductase in target tissues.",
+    ref: "Repro-1 · LO1b/LO2 · Sertoli (FSH) → AMH + inhibin + spermatogenesis support. Leydig (LH) → testosterone."
+  },
+  {
+    id: "R1-23", lec: "R1", lo: "LO1a", topic: "SRY location and product", priority: "must", difficulty: "easy",
+    stem: "Where is the SRY gene located, and what does it encode?",
+    options: [
+      "On the long (q) arm of the Y chromosome; it encodes anti-Müllerian hormone (AMH)",
+      "On the X chromosome; it encodes the androgen receptor",
+      "On the short arm of the Y chromosome; it encodes 5α-reductase",
+      "On the short (p) arm of the Y chromosome; it encodes testis-determining factor",
+      "On an autosome; it encodes the SOX9 transcription factor itself"
+    ],
+    answer: 3,
+    explanation: "SRY (sex-determining region Y) sits on Yp and encodes testis-determining factor, which activates SOX9 to drive Sertoli-cell differentiation and hence AMH production. The other options fail: AMH is a downstream Sertoli product, not SRY's product; the androgen receptor gene is X-linked but unrelated to SRY; 5α-reductase is SRD5A2; SRY activates SOX9 rather than being it.",
+    ref: "Repro-1 · LO1a · SRY (Yp) → testis-determining factor → SOX9 → Sertoli cells → AMH. Yp translocated to X → 46,XX male."
+  },
+  {
+    id: "R1-24", lec: "R1", lo: "LO2", topic: "Fetal onset of GnRH and gonadotropins", priority: "nice", difficulty: "easy",
+    stem: "When do GnRH and the gonadotropins FSH and LH first appear in fetal life?",
+    options: [
+      "GnRH at about 4 weeks; FSH and LH at about 10–12 weeks of gestation",
+      "GnRH and FSH/LH both appear only at the onset of puberty",
+      "FSH and LH at about 4 weeks; GnRH at about 10–12 weeks of gestation",
+      "GnRH at about 9 weeks, with the ovary; FSH and LH only after birth",
+      "GnRH at about 6–7 weeks, with the testis; FSH and LH at about 20 weeks"
+    ],
+    answer: 0,
+    explanation: "GnRH secretion begins at about 4 weeks' gestation and FSH/LH at 10–12 weeks; both stay high through pregnancy and infancy, then fall until pubertal pulsatile GnRH secretion restarts the axis. The other options fail: the axis is active in fetal life, not only at puberty; GnRH precedes FSH/LH; 9 weeks is ovarian and 6–7 weeks testicular development, not the onset of GnRH.",
+    ref: "Repro-1 · LO2 · GnRH ≈ 4 wGA → FSH/LH ≈ 10–12 wGA → high in pregnancy and infancy → low in childhood → pulsatile GnRH ↑ at puberty."
+  },
+  {
+    id: "R1-25", lec: "R1", lo: "LO1", topic: "The three levels of sex", priority: "should", difficulty: "easy",
+    stem: "Sex is defined at three levels. What defines phenotypic (genital) sex?",
+    options: [
+      "The internal genital tract and the external genitalia",
+      "The XX or XY sex chromosome complement",
+      "Whether the gonad is an ovary or a testis",
+      "The pattern of pubertal gonadotropin pulses",
+      "The presence or absence of a functional SRY gene on the Y chromosome"
+    ],
+    answer: 0,
+    explanation: "Genetic sex is the XX or XY complement, gonadal sex is ovary versus testis, and phenotypic sex is the internal genital tract plus the external genitalia. The other options fail: chromosome complement and SRY define genetic sex; ovary versus testis is gonadal sex; gonadotropin pulsatility governs puberty, not sex classification.",
+    ref: "Repro-1 · LO1 · Genetic (XX/XY) → gonadal (ovary/testis) → phenotypic (internal tract + external genitalia); each level can diverge in a DSD."
+  },
+  {
+    id: "R1-26", lec: "R1", lo: "LO1c", topic: "Why the Wolffian duct regresses in females", priority: "should", difficulty: "easy",
+    stem: "Why does the Wolffian duct regress in a normal 46,XX fetus?",
+    options: [
+      "AMH from granulosa cells actively destroys it",
+      "There is no testosterone to sustain it",
+      "Estrogen from the fetal ovary induces its regression",
+      "It fuses with the Müllerian duct to form the uterus",
+      "Inhibin from theca cells blocks its development"
+    ],
+    answer: 1,
+    explanation: "The Wolffian duct persists only if testosterone from fetal Leydig cells maintains it. Without a testis there is no testosterone, so it regresses by default, while the Müllerian duct develops because there is no AMH. The other options fail: AMH is a Sertoli-cell product that regresses the Müllerian (not Wolffian) duct; estrogen does not drive Wolffian regression; the uterus forms from the fused lower Müllerian ducts alone; inhibin comes from Sertoli/granulosa cells and controls FSH.",
+    ref: "Repro-1 · LO1c · Default female: no testosterone → Wolffian regresses; no AMH → Müllerian persists. Male: AMH regresses Müllerian; testosterone keeps Wolffian."
+  }
+);

@@ -85,18 +85,12 @@ QUESTIONS.push(
     ref: "Repro-3 · LO4d · Aromatase (CYP19A1) deficiency: ↓estrogen in both sexes → tall stature from delayed epiphyseal closure, ↓bone density, insulin resistance, hepatic steatosis"
   },
   {
-    id: "R3-06", lec: "R3", lo: "LO2a", topic: "Klinefelter: two findings, one cause", priority: "must", difficulty: "hard",
-    stem: "A 19-year-old man with a 47,XXY karyotype is tall with disproportionately long extremities, has small firm testes and gynecomastia, and is infertile. FSH is markedly elevated, LH is elevated, testosterone is low and inhibin B is low. Which pairing of mechanisms best explains his tall stature and his markedly raised FSH?",
-    options: [
-      "Too little testosterone to close the epiphyses, and too little inhibin B from damaged tubules to restrain FSH",
-      "Excess growth hormone from the extra X chromosome, and a pituitary adenoma secreting FSH autonomously",
-      "Excess estrogen delaying epiphyseal closure, and a loss of testosterone feedback that raises FSH while sparing LH",
-      "Early epiphyseal closure giving long extremities, and high inhibin B driving FSH upward by positive feedback",
-      "Accelerated growth from the extra sex chromosome, and raised FSH caused directly by the gynecomastia"
-    ],
+    id: "R3-06", lec: "R3", lo: "LO2a / LO2b", topic: "Klinefelter: features and hormone arrows", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Klinefelter syndrome: give the karyotype, the testicular histology, the hormone arrows (testosterone, inhibin B, FSH, LH, estrogen), the classic clinical features, and how 47,XYY differs.",
+    recall: "47,XXY → seminiferous tubule hyalinization and fibrosis\nTestosterone ↓, inhibin B ↓, FSH ↑↑, LH ↑\nTall with long limbs (delayed epiphyseal closure), small firm testes, gynecomastia, azoospermia/infertility, female hair distribution, ↓muscle mass\n47,XYY: tall (± acne) but normal testes, normal testosterone, fertile",
     answer: 0,
-    explanation: "Klinefelter syndrome is the most common sex chromosome disorder associated with primary testicular failure, and both findings trace back to the testis. The tubules undergo hyalinization and fibrosis, which impairs spermatogenesis and causes infertility; because the Sertoli cell compartment is damaged, inhibin B falls, and since inhibin is what inhibits FSH secretion from the pituitary, FSH rises particularly steeply. Testosterone is low from Leydig dysfunction, so LH rises too — this is primary hypergonadotropic hypogonadism — but the loss of the specific inhibin brake is why FSH is the more striking of the two. The tall stature with long extremities comes from the same testosterone deficiency: testosterone is what brings the pubertal growth spurt to an end by closing the epiphyseal plates, so without it the long bones keep growing. The rest of the picture — small firm testes, female hair distribution, gynecomastia, reduced muscle mass — also follows from the low testosterone. It arises from paternal nondisjunction in meiosis I giving an XY sperm, or maternal nondisjunction giving an XX egg.",
-    ref: "Repro-3 · LO2a · Klinefelter (47,XXY): hyalinization and fibrosis of seminiferous tubules → ↓inhibin B → ↑↑FSH; ↓testosterone → ↑LH and delayed epiphyseal closure"
+    explanation: "Damaged tubules lose inhibin B, so FSH rises most; Leydig failure lowers testosterone and raises LH. Low testosterone leaves the epiphyses open longer, giving long limbs. The diagnosis is often made only in adolescence or at an infertility work-up. XYY men are also tall, but with normal testosterone and fertility, so the hormone panel separates them at once. Common slip: listing short stature, which belongs to Turner.",
+    ref: "Repro-3 · LO2a · Klinefelter 47,XXY: hyalinized tubules → ↓inhibin B (↑↑FSH), ↓testosterone (↑LH); tall, small firm testes, gynecomastia, infertile. XYY: tall, normal gonads"
   },
   {
     id: "R3-07", lec: "R3", lo: "LO2a / LO2b", topic: "Two tall men, two karyotypes", figure: "r3Tall", priority: "should", difficulty: "hard",

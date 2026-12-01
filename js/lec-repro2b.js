@@ -37,32 +37,20 @@ QUESTIONS.push(
     ref: "Repro-2 · LO1c · BPH: DHT (from testosterone via 5α-reductase) drives prostate growth; hyperplasia of glands and stroma; none after castration; compresses the urethra → obstruction"
   },
   {
-    id: "R2-12", lec: "R2", lo: "LO1b", topic: "Capacitation prepares, the acrosome penetrates", priority: "must", difficulty: "hard",
-    stem: "Sperm recovered from the female reproductive tract several hours after intercourse show whip-like tail movement and altered membrane composition, but have not yet released their acrosomal enzymes. Which statement correctly describes the relationship between the two processes involved?",
-    options: [
-      "Capacitation has occurred and prepares the sperm to undergo the acrosome reaction, in which the outer acrosomal membrane fuses with the sperm plasma membrane to release enzymes",
-      "The acrosome reaction has occurred and prepares the sperm for capacitation, which then follows once the sperm has penetrated the protective coverings of the oocyte",
-      "Capacitation and the acrosome reaction are two names for the same process, so sperm that already show whip-like motility must by definition have released their acrosomal enzymes as well",
-      "Capacitation occurs within the epididymis before ejaculation, so sperm recovered from the female tract must already have completed both processes before arriving there",
-      "Capacitation is the fusion of sperm and oocyte membranes, and the acrosome reaction is the subsequent completion of the oocyte's second meiotic division"
-    ],
+    id: "R2-12", lec: "R2", lo: "LO1a", topic: "Spermatogenesis sequence and ploidy", type: "recall", priority: "must", difficulty: "medium",
+    stem: "List the stages of spermatogenesis from spermatogonium to spermatozoon, with the ploidy at each stage and the division (mitosis, meiosis I, meiosis II, or none) that produces the next. Where does it happen and which cell supports it?",
+    recall: "Spermatogonium (2n) — mitosis → primary spermatocyte (2n) — meiosis I → secondary spermatocyte (n) — meiosis II → spermatid (n) — spermiogenesis (maturation, no division) → spermatozoon (n)\nIn the seminiferous tubules, supported by Sertoli cells (blood–testis barrier); final maturation in the epididymis",
     answer: 0,
-    explanation: "Ejaculated sperm cannot fertilise an ovum immediately; they must spend 5 to 7 hours in the female reproductive tract undergoing capacitation. During capacitation the sperm lose adherent seminal plasma proteins, their plasma membrane proteins and lipids reorganise with removal of cholesterol, calcium influx and increased cAMP signalling occur, intracellular pH rises, and motility changes to the whip-like tail movement described. Capacitation prepares the sperm to undergo the acrosome reaction, which is a distinct and later event: the outer acrosomal membrane fuses with the overlying sperm plasma membrane, creating vesicles and openings that let hydrolytic and proteolytic enzymes escape, carving a path through the protective coverings of the oocyte, including the zona pellucida. Option (b) reverses the order. Option (c) collapses two separate processes. Option (d) places capacitation in the epididymis, which is the site of maturation and storage rather than capacitation. Option (e) redefines both terms as events of fertilization itself.",
-    ref: "Repro-2 · LO1b · Capacitation (5–7 h in the female tract): loss of seminal proteins, membrane reorganisation and cholesterol removal, Ca²⁺ influx, ↑cAMP, whip-like motility → then the acrosome reaction releases enzymes to penetrate the oocyte"
+    explanation: "Meiosis I halves the chromosome number, so the secondary spermatocyte is already haploid; meiosis II separates sister chromatids. Spermiogenesis is remodelling (acrosome, flagellum, condensed nucleus), not a division. The Sertoli tight junctions form the blood–testis barrier that shields the meiotic cells. Common slip: calling spermiogenesis a division or the secondary spermatocyte diploid.",
+    ref: "Repro-2 · LO1a · Spermatogonium (2n, mitosis) → primary (2n, MI) → secondary (n, MII) → spermatid (n) → spermiogenesis → sperm; Sertoli support"
   },
   {
-    id: "R2-13", lec: "R2", lo: "LO2b", topic: "The germ cells are immigrants", priority: "should", difficulty: "hard",
-    stem: "An experiment in which cells are labelled early in embryogenesis shows that the cells which will become oogonia are not initially located within the developing ovary. Which statement best describes the origin of the female germ cell line?",
-    options: [
-      "Primordial germ cells originate outside the developing ovaries and migrate into them, where they differentiate into oogonia and multiply by mitosis",
-      "Primordial germ cells arise from the granulosa cells of the ovarian cortex, so the labelled cells must have been granulosa precursors rather than germ cells",
-      "Primordial germ cells arise in the ovarian medulla and migrate outward to the cortex, so they are within the ovary throughout and never outside it",
-      "Primordial germ cells arise from the Müllerian duct epithelium, which is why Müllerian agenesis is always accompanied by an absence of oocytes",
-      "Primordial germ cells arise from the adrenal cortex, which is why congenital adrenal hyperplasia is associated with a reduced oocyte reserve at birth"
-    ],
+    id: "R2-13", lec: "R2", lo: "LO2b / LO2c", topic: "Oogenesis: arrests and when they end", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Trace oogenesis from primordial germ cell to fertilized egg, naming the two meiotic arrests, when each begins, and what releases each.",
+    recall: "Primordial germ cells migrate into the ovary → oogonia (2n, mitosis) → primary oocytes (from ≈3rd fetal month) arrested in prophase I within primordial follicles\nLH surge → meiosis I completes just before ovulation → secondary oocyte + first polar body → arrests in metaphase II\nOvulated in metaphase II; meiosis II completes only at fertilization (second polar body)",
     answer: 0,
-    explanation: "The germ cells do not arise where they end up. Primordial germ cells originate outside the developing ovaries and migrate to them, and once there they differentiate into oogonia, which are diploid and multiply by mitosis. From about the third month of fetal development those oogonia begin developing into primary oocytes, which enter meiosis I and arrest in prophase I, becoming surrounded by follicular cells to form primordial follicles. The same migratory origin applies in the male, and it is worth linking to Kallmann syndrome from the Repro 3 lecture, where a different migrating cell population — the GnRH neurons travelling from the olfactory placode — fails to reach its destination. Option (b) confuses germ cells with the somatic follicular cells that surround them, which have a separate origin. Option (c) relocates the migration within the ovary. Option (d) is excluded because the ovary develops independently of the Müllerian ducts, from the gonadal ridge. Option (e) invents an adrenal origin.",
-    ref: "Repro-2 · LO2b · Primordial germ cells originate outside the ovary and migrate in → oogonia (2n, mitosis) → from ~3rd fetal month, primary oocytes arrested in prophase I within primordial follicles"
+    explanation: "All oogonia become primary oocytes before birth and then only decline (attrition), which is why the female germ line runs out while spermatogonia keep dividing for life. Each arrest needs a trigger: the LH surge ends the first, sperm entry ends the second. Common slip: saying the ovulated egg has finished meiosis.",
+    ref: "Repro-2 · LO2b · Oocyte arrest 1: prophase I (fetal → LH surge). Arrest 2: metaphase II (ovulation → fertilization)"
   },
   {
     id: "R2-14", lec: "R2", lo: "LO2b", topic: "Why only one follicle ovulates", figure: "r2Cohort", priority: "must", difficulty: "hard",
@@ -94,46 +82,28 @@ QUESTIONS.push(
     ref: "Repro-2 · LO2d · Primary follicle minimal estrogen; secondary and Graafian follicles mainly estrogen; corpus luteum mainly progesterone with some estrogen. LH → theca androgens; FSH → granulosa aromatase → estradiol"
   },
   {
-    id: "R2-16", lec: "R2", lo: "LO2b", topic: "What the corpus luteum becomes", priority: "must", difficulty: "medium",
-    stem: "A woman does not conceive in a given cycle. About fourteen days after ovulation her progesterone falls sharply and menstruation begins. Which statement best describes the fate of the corpus luteum and the significance of that interval?",
-    options: [
-      "Without fertilization the corpus luteum regresses during the roughly 14-day luteal phase and is replaced by a fibrous scar, the corpus albicans, so progesterone falls",
-      "Without fertilization the corpus luteum persists and continues to secrete progesterone, so the fall must reflect a separate ovarian or pituitary abnormality",
-      "Without fertilization the corpus luteum converts into a new dominant follicle for the following cycle, and the fall in progesterone is what marks the beginning of that conversion",
-      "Without fertilization the corpus luteum is reabsorbed within 48 hours, so a luteal phase lasting fourteen days indicates that implantation has in fact occurred",
-      "The corpus luteum regresses only once the placenta has formed, so in a non-conception cycle it persists for several months before being replaced by scar tissue"
-    ],
+    id: "R2-16", lec: "R2", lo: "LO2b / LO2d", topic: "Follicle stages to corpus albicans", type: "recall", priority: "must", difficulty: "medium",
+    stem: "List the follicle stages in order from primordial follicle to the scar that remains, naming the hormone each post-ovulatory structure makes and what happens to it with and without pregnancy.",
+    recall: "Primordial → primary → secondary/antral → Graafian (preovulatory) → ovulation (LH surge) → corpus luteum (progesterone + estrogen) → no fertilization: regresses over the ≈14-day luteal phase → corpus albicans; progesterone falls → menstruation\nPregnancy: hCG keeps the corpus luteum secreting until the placenta takes over at ≈8–12 weeks",
     answer: 0,
-    explanation: "The corpus luteum has a fixed lifespan unless it is rescued. If fertilization and implantation occur, it secretes progesterone and estrogen to support implantation and maintain the endometrium during early pregnancy, until the placenta takes over hormone production at around 8 to 12 weeks. If fertilization does not occur, it regresses during the luteal phase — the second half of the menstrual cycle, lasting about 14 days — and is replaced by a fibrous scar called the corpus albicans. Progesterone and estrogen therefore fall, the secretory endometrium can no longer be maintained, and menstruation follows. The constancy of that 14-day interval is clinically useful, because variation in cycle length comes almost entirely from the follicular phase before ovulation rather than from the luteal phase after it. Option (b) denies the regression, option (c) invents a conversion to a follicle, option (d) shortens the interval to 48 hours, and option (e) confuses the non-conception cycle with the handover to the placenta in pregnancy.",
-    ref: "Repro-2 · LO2b · No fertilization → corpus luteum regresses over the ~14-day luteal phase → corpus albicans, progesterone falls, menstruation. With pregnancy it persists until the placenta takes over at 8–12 weeks"
+    explanation: "The luteal phase is fixed at about 14 days because the corpus luteum has a built-in lifespan unless rescued. The follicular phase is the variable one. The dominant follicle survives the cycle's falling FSH because it has more FSH receptors and aromatase. Common slip: placing the corpus albicans before the corpus luteum.",
+    ref: "Repro-2 · LO2b · Primordial → primary → antral → Graafian → corpus luteum (progesterone) → corpus albicans (~14 d) unless hCG rescues it until the placenta takes over"
   },
   {
-    id: "R2-17", lec: "R2", lo: "LO2a", topic: "The three zones of the ovary", priority: "should", difficulty: "medium",
-    stem: "A pathologist examines a sectioned ovary and describes follicles at several stages of development concentrated in one region, loose connective tissue with blood and lymphatic vessels and nerves in another, and a region where those vessels enter and leave the organ. Which assignment of zones is correct?",
-    options: [
-      "Follicles in the cortex, connective tissue with vessels and nerves in the medulla, and vessels entering and leaving at the hilum",
-      "Follicles in the medulla, connective tissue with vessels and nerves in the cortex, and vessels entering and leaving at the hilum",
-      "Follicles in the hilum, where their proximity to the blood supply permits the rapid growth of the dominant follicle, with the cortex and medulla both purely supportive",
-      "Follicles are distributed evenly throughout the ovary, so the regional description given must reflect an artefact of the plane of section rather than true zonation",
-      "Follicles in the cortex, vessels entering and leaving at the medulla, and the hilum forming the outer germinal epithelium that covers the organ"
-    ],
+    id: "R2-17", lec: "R2", lo: "LO2a", topic: "Ovary zones and the oocyte's path", type: "recall", priority: "should", difficulty: "medium",
+    stem: "Name the three zones of the ovary and what each contains. Then trace the oocyte from ovulation to fertilization and implantation, naming where each happens and what moves the oocyte.",
+    recall: "Cortex (outer, largest; germinal epithelium; follicles) · Medulla (connective tissue, vessels, nerves) · Hilum (vessels and nerves enter/leave)\nOvulation → oocyte briefly in the peritoneal cavity → captured by the fallopian tube → moved by cilia + smooth muscle → fertilization in the ampulla → implantation in the uterus",
     answer: 0,
-    explanation: "The ovary has a simple and consistent organisation. The cortex is the outer and largest zone, covered by a germinal simple cuboidal epithelium, and it contains the ovarian follicles enclosing oocytes at their various stages of development — so the follicles are peripheral, which is also why a mature Graafian follicle bulges from the ovarian surface before rupturing at ovulation. The medulla is the inner, central zone, containing connective tissue together with blood and lymphatic vessels and nerves. The hilum is the region where those vessels and nerves enter and leave the ovary, running through the ligaments that attach each ovary to the uterus. Option (b) inverts cortex and medulla. Option (c) places the follicles at the hilum. Option (d) denies a zonation that is consistent and well described. Option (e) keeps the follicles correctly in the cortex but confuses the hilum with the germinal epithelium that covers the cortical surface.",
-    ref: "Repro-2 · LO2a · Ovary: cortex (outer, largest, germinal cuboidal epithelium, holds the follicles), medulla (inner, connective tissue with vessels and nerves), hilum (where vessels and nerves enter and leave)"
+    explanation: "The ovary is not continuous with the tube, so the oocyte is released into the peritoneal cavity and must be captured. Tubal damage to cilia or smooth muscle prevents transport (infertility, ectopic risk), while IVF bypasses the tube entirely. Common slip: locating fertilization in the uterus.",
+    ref: "Repro-2 · LO2a · Ovary: cortex (follicles), medulla (vessels, nerves), hilum. Oocyte → peritoneal cavity → tube (cilia, smooth muscle) → fertilized in ampulla → implants in uterus"
   },
   {
-    id: "R2-18", lec: "R2", lo: "LO1d", topic: "The route the testis travels", priority: "should", difficulty: "medium",
-    stem: "A 4-month-old boy has a right testis that cannot be felt in the scrotum but is palpable in the groin. Which statement best describes the normal anatomy of descent and the likely outcome here?",
-    options: [
-      "The testis develops in the fetal abdomen near the kidney and passes through the inguinal canal, entering at the deep ring and leaving at the superficial ring; descent may still occur spontaneously up to about 6 months",
-      "The testis develops within the scrotum and ascends into the abdomen if the inguinal canal fails to close, so the finding here represents an ascent rather than a failure of descent",
-      "The testis develops in the fetal pelvis beside the bladder and descends directly through the abdominal wall without traversing the inguinal canal, so a groin position is always abnormal",
-      "The testis develops near the kidney and descends through the femoral canal alongside the femoral vessels, which is why an undescended testis is typically found in the upper thigh, below the inguinal ligament rather than above it",
-      "The testis develops near the kidney but descent is complete by the end of the first trimester, so a testis still in the groin at 4 months can never descend and requires immediate surgery"
-    ],
+    id: "R2-18", lec: "R2", lo: "LO1b", topic: "Sperm route from testis to urethra", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Trace sperm from the testis to the outside, naming each structure in order and where maturation, storage and nourishment happen. What drives emission?",
+    recall: "Testis (seminiferous tubules) → epididymis (maturation + storage, months) → vas deferens → ampulla (storage; citrate + fructose) → ejaculatory duct (joined by seminal vesicle) → prostatic urethra → membranous urethra → spongy (penile) urethra\nEmission: sympathetic stimulation → smooth muscle contraction of epididymis and vas",
     answer: 0,
-    explanation: "The testicles originally develop inside the fetal abdomen, near the kidneys, at about 7 weeks after conception, and must travel a considerable distance. They pass through the inguinal canal, entering through the deep ring and exiting through the superficial inguinal ring to reach the scrotum. Most descend before birth; if a testis is undescended at birth, spontaneous descent may still occur within the first 3 to 6 months, and descent after 6 months is uncommon — so at 4 months the reasonable course is continued observation rather than immediate surgery, which makes option (e) wrong on both the timing of descent and the urgency. A cryptorchid testis is found along that normal path of descent, in the abdomen, the inguinal canal or a prescrotal position, which is exactly where this one is. Unilateral or bilateral cryptorchidism is present in about 2 to 4% of prepubertal boys and is common in premature infants. Options (b), (c) and (d) misstate the origin or the route.",
-    ref: "Repro-2 · LO1d · Testes form near the kidneys ~7 weeks and pass through the inguinal canal (deep ring → superficial ring); spontaneous descent possible to 3–6 months, uncommon after 6; cryptorchidism in ~2–4% of prepubertal boys"
+    explanation: "An obstruction anywhere along this route stops sperm reaching the ejaculate while production stays normal on biopsy. The accessory glands join distally and supply about 90% of semen volume (seminal vesicles ≈60%, fructose; prostate, alkaline buffer), so a vas obstruction barely changes volume. Capacitation happens later, in the female tract. Common slip: putting the seminal vesicles before the vas deferens.",
+    ref: "Repro-2 · LO1b · Testis → epididymis (mature, store) → vas → ampulla → ejaculatory duct → prostatic, membranous, spongy urethra; sympathetic emission"
   },
   {
     id: "R2-19", lec: "R2", lo: "LO2b / LO2c", topic: "Counting chromosomes and chromatids", figure: "r2Ploidy", priority: "must", difficulty: "hard",
@@ -150,18 +120,12 @@ QUESTIONS.push(
     ref: "Repro-2 · LO2b/LO2c · Primary oocyte 2n 4C (prophase I arrest) → LH surge → secondary oocyte n 2C (metaphase II arrest, ovulated) → fertilization → ovum n 1C + second polar body → zygote 2n"
   },
   {
-    id: "R2-20", lec: "R2", lo: "LO2a", topic: "How the egg gets where it is fertilized", priority: "should", difficulty: "medium",
-    stem: "A woman has had both fallopian tubes removed but retains both ovaries and her uterus. She is told that she can no longer conceive naturally but remains a candidate for in vitro fertilization with embryo transfer. Which account of normal transport best explains both statements?",
-    options: [
-      "The ruptured follicle releases the oocyte into the peritoneal cavity, where the tube captures it and carries it by cilia and smooth muscle to the site of fertilization in the tube itself",
-      "The ovary is directly continuous with the fallopian tube, so removing the tube also removes the only route by which the uterus could ever receive an embryo",
-      "Fertilization normally occurs within the ovary, and the tube serves only to transport the already formed zygote, so the loss of both tubes prevents transport of the zygote to the uterus but does not prevent fertilization itself",
-      "Fertilization normally occurs within the uterus, so the loss of the tubes should not prevent natural conception and the advice given to her is mistaken",
-      "The oocyte passes directly from the ovary into the uterus through the ovarian ligament, so natural conception fails only because sperm cannot reach the ovary"
-    ],
+    id: "R2-20", lec: "R2", lo: "LO1b / LO1c", topic: "Capacitation → acrosome reaction; accessory glands", type: "recall", priority: "must", difficulty: "medium",
+    stem: "State where and how long capacitation takes and list its changes, then what the acrosome reaction is. Finally name the two main accessory glands and their key contributions to semen.",
+    recall: "Capacitation: female tract, ≈5–7 h; loss of seminal proteins, cholesterol removal and membrane reorganization, Ca²⁺ influx, ↑cAMP, whip-like (hyperactivated) motility\nAcrosome reaction: outer acrosomal membrane fuses with the sperm plasma membrane → enzymes released to penetrate the oocyte coverings\nSeminal vesicles: ≈60% of volume, alkaline, fructose, prostaglandins · Prostate: alkaline buffer (citrate, Ca²⁺, enzymes), ↑motility",
     answer: 0,
-    explanation: "There is a genuine discontinuity in the female tract, and it explains both halves of the advice. At ovulation the mature Graafian follicle ruptures and releases its secondary oocyte, which briefly enters the peritoneal cavity before being captured by the fallopian tube. The tube then catches the egg from the ovary and transports it toward the uterus by ciliary action and smooth muscle contraction, and it is the site of fertilization — specifically the ampulla. Without tubes there is nothing to capture the ovulated oocyte and nowhere for fertilization to occur, so natural conception is impossible; but the uterus remains the site of implantation, with its endometrium rich in blood vessels to hold and support a developing embryo and contributing the maternal portion of the placenta, so an embryo created outside the body can still be transferred into it. Options (b) and (e) invent a direct connection between ovary and tube or uterus. Options (c) and (d) relocate fertilization to the ovary or the uterus.",
-    ref: "Repro-2 · LO2a · Ovulated oocyte briefly enters the peritoneal cavity, is captured by the fallopian tube and moved by cilia and smooth muscle; fertilization occurs in the ampulla; the uterus is the site of implantation"
+    explanation: "Capacitation prepares the sperm; only a capacitated sperm can undergo the acrosome reaction, which is why freshly ejaculated sperm cannot fertilize in a dish. The accessory glands provide nutrition (fructose) and neutralize vaginal acidity. Common slip: placing capacitation in the epididymis, where maturation, not capacitation, occurs.",
+    ref: "Repro-2 · LO1b/LO1c · Capacitation (female tract, 5–7 h) → acrosome reaction (enzyme release). Seminal vesicles ~60%, fructose; prostate alkaline buffer"
   }
 );
 
@@ -209,3 +173,104 @@ QUESTIONS.push(
     ])
   });
 })();
+
+
+/* =====================================================================
+   Repro 2 — BATCH 3 (lec "R2")  ids R2-21 … R2-26
+   Memory-recall MCQs (short stems, 5 options), added on request.
+   Explanation = core reason, then "The other options fail:" rule-outs; ref ends with
+   the High-Yield Takeaway. Correct option sits at a balanced index (answer
+   is not always 0 in this block); the quiz still shuffles display order.
+   R2-21  LO1a               Germ cells on the basal lamina
+   R2-22  LO2b / LO2c        How long the prophase I arrest lasts
+   R2-23  LO2d               LH's enzyme target in theca cells
+   R2-24  LO2d               Granulosa-cell enzymes for estradiol
+   R2-25  LO2b               Primordial → primary follicle marker
+   R2-26  LO2d               Steroid output by follicle stage
+   ===================================================================== */
+QUESTIONS.push(
+  {
+    id: "R2-21", lec: "R2", lo: "LO1a", topic: "Germ cells on the basal lamina", priority: "should", difficulty: "easy",
+    stem: "Which spermatogenic cells sit on the basal lamina of the seminiferous tubule and renew themselves by mitosis?",
+    options: [
+      "Primary spermatocytes (2n)",
+      "Secondary spermatocytes (n)",
+      "Spermatids (n)",
+      "Spermatozoa (n), before release",
+      "Spermatogonia (2n)"
+    ],
+    answer: 4,
+    explanation: "Spermatogonia are the undifferentiated diploid stem cells at the basal lamina; they multiply by mitosis (multiplication phase) and some enter meiosis I as primary spermatocytes. The other options fail: primary spermatocytes have left the stem pool and are in meiosis I; secondary spermatocytes and spermatids are haploid products of meiosis lying toward the lumen; spermatozoa are released into the lumen.",
+    ref: "Repro-2 · LO1a · Spermatogonia (2n, basal, mitosis) → 1° spermatocyte (2n, meiosis I) → 2° spermatocyte (n) → spermatids (n) → spermiogenesis → spermatozoa."
+  },
+  {
+    id: "R2-22", lec: "R2", lo: "LO2b / LO2c", topic: "How long the prophase I arrest lasts", priority: "should", difficulty: "easy",
+    stem: "Primary oocytes in primordial follicles are arrested in prophase I. Roughly how long can this arrest last?",
+    options: [
+      "About 70 to 85 days, the time a follicle needs to grow to the Graafian stage",
+      "About 13 to 50 years, ending just before that oocyte's ovulation",
+      "About 14 days, the length of the luteal phase",
+      "Until birth, when meiosis I resumes in all oocytes",
+      "Until fertilization, when meiosis I resumes and finishes"
+    ],
+    answer: 1,
+    explanation: "Primary oocytes enter meiosis I in fetal life and stay arrested in prophase I until the LH surge before their own ovulation — roughly 13 to 50 years, shortest for those ovulated first and longest for those near menopause. The other options fail: 70–85 days is the growth time from early follicle to Graafian follicle; 14 days is the luteal phase; meiosis I does not resume at birth; fertilization completes meiosis II, not I.",
+    ref: "Repro-2 · LO2b/LO2c · Prophase I arrest: fetal life → LH surge before that oocyte's ovulation (≈13–50 y). Metaphase II arrest: ovulation → fertilization."
+  },
+  {
+    id: "R2-23", lec: "R2", lo: "LO2d", topic: "LH's enzyme target in theca cells", priority: "must", difficulty: "easy",
+    stem: "LH drives androgen production by ovarian theca cells mainly by stimulating which enzyme?",
+    options: [
+      "Aromatase (CYP19A1)",
+      "5α-Reductase",
+      "21-Hydroxylase",
+      "Cholesterol desmolase (CYP11A1)",
+      "Phenylethanolamine N-methyltransferase"
+    ],
+    answer: 3,
+    explanation: "LH stimulates cholesterol desmolase (CYP11A1) in theca cells, the first step from cholesterol, so they produce progesterone, androstenedione and testosterone. Theca cells lack aromatase and pass the androgens to granulosa cells. The other options fail: aromatase is the FSH-driven granulosa enzyme; 5α-reductase makes DHT in male target tissues; 21-hydroxylase is an adrenal glucocorticoid/mineralocorticoid enzyme; PNMT makes epinephrine in the adrenal medulla.",
+    ref: "Repro-2 · LO2d · Two-cell model: LH → theca CYP11A1 → androgens; FSH → granulosa aromatase → estradiol."
+  },
+  {
+    id: "R2-24", lec: "R2", lo: "LO2d", topic: "Granulosa-cell enzymes for estradiol", priority: "should", difficulty: "easy",
+    stem: "Androstenedione diffuses from theca to granulosa cells. Which two granulosa-cell enzymes, in order, convert it to 17β-estradiol?",
+    options: [
+      "Aromatase (to estrone), then 5α-reductase (to estradiol)",
+      "17β-HSD (to testosterone), then aromatase (to estradiol)",
+      "5α-Reductase (to DHT), then aromatase (to estradiol)",
+      "3β-HSD (to progesterone), then 21-hydroxylase (to estradiol)",
+      "Cholesterol desmolase (to pregnenolone), then aromatase"
+    ],
+    answer: 1,
+    explanation: "In granulosa cells 17β-HSD converts androstenedione to testosterone, and FSH-stimulated aromatase then converts testosterone to 17β-estradiol. The other options fail: 5α-reductase makes DHT, which cannot be aromatized to estradiol; 3β-HSD and 21-hydroxylase are not the estradiol route; desmolase acts on cholesterol, upstream of androstenedione.",
+    ref: "Repro-2 · LO2d · Granulosa: androstenedione —17β-HSD→ testosterone —aromatase (↑ FSH)→ 17β-estradiol."
+  },
+  {
+    id: "R2-25", lec: "R2", lo: "LO2b", topic: "Primordial → primary follicle marker", priority: "should", difficulty: "easy",
+    stem: "Which histologic change marks the transition from a primordial to a primary follicle?",
+    options: [
+      "The primary oocyte completes meiosis I and forms a polar body",
+      "A fluid-filled antrum appears among the granulosa cells",
+      "The follicle ruptures and the remnant becomes luteinized",
+      "Flattened follicular cells become cuboidal granulosa cells",
+      "Theca lutein cells replace the granulosa cell layer"
+    ],
+    answer: 3,
+    explanation: "A primordial follicle is a primary oocyte wrapped in a single layer of flattened follicular cells. Those cells turning cuboidal (granulosa) marks the primary follicle; proliferation and the zona pellucida then form the secondary follicle. The other options fail: meiosis I is completed only just before ovulation; an antrum defines the antral (secondary) stage; rupture and luteinization follow ovulation; theca lutein cells belong to the corpus luteum.",
+    ref: "Repro-2 · LO2b · Primordial (flat cells) → primary (cuboidal granulosa) → secondary (proliferation, zona pellucida) → antral → Graafian; ≈70–85 days."
+  },
+  {
+    id: "R2-26", lec: "R2", lo: "LO2d", topic: "Steroid output by follicle stage", priority: "should", difficulty: "easy",
+    stem: "Which ovarian structure produces only a minimal amount of estrogen?",
+    options: [
+      "The secondary follicle",
+      "The mature Graafian follicle",
+      "The corpus luteum",
+      "The dominant antral follicle",
+      "The primary follicle"
+    ],
+    answer: 4,
+    explanation: "Primary follicles contain a primary oocyte and make minimal estrogen. Secondary and mature Graafian follicles produce mainly estrogen, and the corpus luteum produces mainly progesterone with some estrogen. The other options fail: secondary, antral and Graafian follicles are the main estrogen sources of the follicular phase; the corpus luteum makes substantial progesterone and estrogen.",
+    ref: "Repro-2 · LO2d · Follicular phase: growing follicles → estrogen (peaks from the Graafian follicle before the LH surge). Luteal phase: corpus luteum → progesterone (+ estrogen)."
+  }
+);

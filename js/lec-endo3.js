@@ -128,18 +128,12 @@ QUESTIONS.push(
     ref: "Endo-3 · LO5 · ACTH stimulation test: no rise in adrenal hypofunction; smaller-than-normal rise in hypopituitarism or hypothalamic dysfunction"
   },
   {
-    id: "N3-09", lec: "N3", lo: "LO6", topic: "What the adrenal medulla actually contributes", priority: "should", difficulty: "hard",
-    stem: "A woman has both adrenal glands removed and is maintained on glucocorticoid and mineralocorticoid replacement. Follow-up studies show that her plasma epinephrine has fallen to very low levels, while her plasma norepinephrine is essentially unchanged. She tolerates exercise and cold exposure normally. Which statement best explains these findings?",
-    options: [
-      "Most circulating norepinephrine comes from postganglionic sympathetic neurons, so only epinephrine falls — hence the medulla is not essential for life",
-      "The medulla is the main source of circulating norepinephrine, and her level is being maintained only by the glucocorticoid replacement that she is taking",
-      "Chromaffin cells are postganglionic sympathetic neurons with long axons, so the ones lying outside the gland carry on releasing epinephrine into the blood",
-      "Epinephrine fell because her mineralocorticoid replacement suppresses phenylethanolamine N-methyltransferase in the sympathetic ganglia that remain",
-      "Norepinephrine is unchanged because it is converted back from circulating epinephrine as fast as the medulla would have produced it"
-    ],
+    id: "N3-09", lec: "N3", lo: "LO1 / LO2", topic: "21-hydroxylase block: substrates and arrows", type: "recall", priority: "must", difficulty: "medium",
+    stem: "21-hydroxylase deficiency: name the two reactions the enzyme performs, the diagnostic substrate that accumulates, and the arrows for cortisol, aldosterone, ACTH, adrenal androgens, renin, Na⁺/K⁺ and blood pressure.",
+    recall: "Progesterone → 11-deoxycorticosterone (DOC); 17-OH-progesterone → 11-deoxycortisol\nMarker: ↑↑17-hydroxyprogesterone\nCortisol ↓, aldosterone ↓, ACTH ↑↑ (bilateral hyperplasia), androgens ↑↑ (virilized 46,XX, precocious puberty)\nSalt wasting: Na⁺ ↓, K⁺ ↑, BP ↓, renin ↑↑",
     answer: 0,
-    explanation: "About 80% of the chromaffin cells of the adrenal medulla express phenylethanolamine N-methyltransferase, which adds a methyl group to norepinephrine and converts it to epinephrine; the other 20% release norepinephrine. The medulla is therefore the main source of circulating epinephrine, and removing it drops plasma epinephrine sharply. Circulating norepinephrine is a different matter: most of it comes from postganglionic sympathetic neurons throughout the body, so losing the medulla leaves it essentially unchanged. Since norepinephrine is the major stress hormone and rises rapidly with exercise, cold exposure, emergencies and hypoglycemia, those responses survive, and the adrenal medulla is not essential for life — unlike the cortex, where glucocorticoids must be replaced or death results. Chromaffin cells are modified postganglionic sympathetic neurons, but they have no axons or dendrites and sit within the gland, so none remain after adrenalectomy. The methyltransferase acts in the medulla and is stimulated by cortisol, not suppressed by mineralocorticoid, and epinephrine is not reconverted to norepinephrine; its metabolic end product is vanillylmandelic acid.",
-    ref: "Endo-3 · LO6 · Adrenal medulla: PNMT in chromaffin cells makes epinephrine; medullectomy lowers plasma EP but not NE; medulla not essential for life"
+    explanation: "With 21-hydroxylase blocked, neither the mineralocorticoid nor the glucocorticoid branch can proceed, so precursors back up and spill into the only open path: adrenal androgens. Lost cortisol feedback raises ACTH, which is trophic for the cortex and pushes still more cholesterol in. Without aldosterone, salt wasting lowers pressure and raises renin. Common slip: predicting hypertension, which belongs to the 11β and 17α blocks.",
+    ref: "Endo-3 · LO1/LO2 · 21-OH deficiency: ↑17-OHP, ↓cortisol, ↓aldosterone, ↑ACTH, ↑androgens, salt wasting with ↑renin and ↓BP"
   },
   {
     id: "N3-10", lec: "N3", lo: "LO6 / LO3", topic: "Why the cortex controls medullary epinephrine", priority: "should", difficulty: "hard",

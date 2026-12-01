@@ -93,74 +93,44 @@ QUESTIONS.push(
     ref: "Endo-3 · LO5 · Low-dose (1 mg) DXM separates normal from hypercortisolism; high-dose (8 mg) then localizes the source. ACTH stimulation is the test for hypocortisolism, not for excess"
   },
   {
-    id: "N3-16", lec: "N3", lo: "LO4", topic: "The molecule behind the skin darkening", priority: "must", difficulty: "hard",
-    stem: "A 38-year-old woman with autoimmune Addison disease has darkening of the skin over her elbows and knuckles, her nipples and areolae, and a surgical scar from two years ago. A second patient with equally severe hypocortisolism from a non-functioning anterior pituitary has no pigmentary change at all. Which explanation best accounts for the difference?",
-    options: [
-      "In primary adrenal failure the loss of cortisol feedback drives ACTH very high, and the melanocyte-stimulating peptides derived from the same precursor rise with it",
-      "In primary adrenal failure the adrenal cortex releases melanin precursors directly into the circulation as the gland is destroyed by the autoimmune process",
-      "In primary adrenal failure the accompanying aldosterone deficiency raises serum potassium, and hyperkalemia stimulates melanocytes in sun-exposed and traumatized skin",
-      "In pituitary failure the low cortisol is compensated by adrenal androgens, and those androgens suppress the melanocyte response that would otherwise darken the skin",
-      "In pituitary failure the hypothalamus continues to release CRH, and circulating CRH inhibits melanocytes directly at sites of previous skin injury"
-    ],
+    id: "N3-16", lec: "N3", lo: "LO2", topic: "11β- vs 17α-hydroxylase deficiency", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Compare 11β-hydroxylase and 17α-hydroxylase deficiency: what accumulates, blood pressure, K⁺, renin, androgens and the phenotype each produces.",
+    recall: "11β: ↑DOC and ↑11-deoxycortisol → BP ↑, K⁺ ↓, renin ↓; cortisol ↓, ACTH ↑; androgens ↑ → virilization\n17α: ↑DOC → BP ↑, K⁺ ↓, renin ↓, aldosterone ↓; cortisol ↓; androgens and estrogens ↓↓ → 46,XX: no puberty, primary amenorrhea; 46,XY: undervirilized",
     answer: 0,
-    explanation: "Hyperpigmentation is the single clinical sign that separates primary from secondary adrenal insufficiency at the bedside, and the reason is a shared precursor. Addison disease destroys the cortex, cortisol falls, feedback on the hypothalamus and pituitary is lost and ACTH rises markedly. ACTH is cleaved from pro-opiomelanocortin, and the same processing yields α-melanocyte-stimulating hormone, with β-MSH arising from lipotropin; these peptides stimulate melanocytes, so the skin darkens in a characteristic distribution over elbows, knees, knuckles, nail beds, nipples, areolae and recent scars. In secondary insufficiency the lesion is the pituitary itself, so ACTH is low rather than high and there is no pigmentary stimulus at all — which is why the second patient looks normal despite being equally cortisol-deficient. The other distinguishing feature follows the same logic: aldosterone is preserved in secondary insufficiency, so there is no hyperkalemia, no metabolic acidosis and no volume contraction. The distractors invent sources of melanin, misattribute the pigmentation to potassium, or give CRH an action it does not have.",
-    ref: "Endo-3 · LO4 · Addison: ↑↑ACTH from lost cortisol feedback, and α-MSH (from POMC) with β-MSH (from lipotropin) darken skin. Secondary insufficiency has low ACTH — no pigmentation, and aldosterone preserved"
+    explanation: "Both blocks pile up DOC, a mineralocorticoid, so both are the hypertensive forms of CAH with low renin. They are separated by the sex-steroid branch: 11β sits below the branch point, so precursors spill into androgens; 17α sits at the entrance to the branch, so no androgens or estrogens can be made at all. Common slip: expecting virilization in 17α-hydroxylase deficiency.",
+    ref: "Endo-3 · LO2 · Both 11β and 17α blocks → ↑DOC → hypertension, ↓K⁺, ↓renin. 11β: androgens ↑ (virilized). 17α: sex steroids ↓↓ (no puberty)"
   },
   {
-    id: "N3-17", lec: "N3", lo: "LO1 / LO3", topic: "Why only one zone makes aldosterone", priority: "should", difficulty: "hard",
-    stem: "A patient with an ACTH-secreting pituitary adenoma has a markedly raised cortisol, but her plasma aldosterone is normal and her renin is normal. Which feature of adrenal cortical organization best explains why a very high ACTH does not produce a correspondingly high aldosterone?",
-    options: [
-      "Aldosterone synthase is expressed only in the zona glomerulosa, whose output is governed mainly by angiotensin II and serum potassium rather than by ACTH",
-      "The zona glomerulosa lacks cholesterol desmolase, so it cannot make any steroid at all unless angiotensin II supplies it with pregnenolone from the zona fasciculata",
-      "Aldosterone is not made in the adrenal cortex but in the adrenal medulla, which has no ACTH receptors and responds only to sympathetic preganglionic stimulation",
-      "ACTH actively inhibits the zona glomerulosa while stimulating the other two zones, which is why mineralocorticoid output falls whenever glucocorticoid output rises",
-      "Aldosterone has a much longer half-life than cortisol, so its plasma concentration cannot change detectably over the time course of an ACTH-driven rise in cortisol"
-    ],
+    id: "N3-17", lec: "N3", lo: "LO1 / LO3", topic: "Adrenal zones: product, regulator, enzyme", type: "recall", priority: "must", difficulty: "medium",
+    stem: "For each adrenal layer — zona glomerulosa, fasciculata, reticularis and medulla — name the main product, its main regulator, and the zone-specific enzyme where one applies.",
+    recall: "Glomerulosa → aldosterone; angiotensin II and serum K⁺ (ACTH only tonic); aldosterone synthase (CYP11B2) only here\nFasciculata → cortisol; ACTH\nReticularis → adrenal androgens (DHEA, androstenedione); ACTH\nMedulla → epinephrine (≈80%) > norepinephrine; preganglionic sympathetic fibres; PNMT, induced by cortisol",
     answer: 0,
-    explanation: "The cortex is organized so that each zone makes a different class of steroid because each expresses a different terminal enzyme, and the control of each zone matches what its product does. The glomerulosa is the only zone expressing aldosterone synthase, CYP11B2, which catalyzes the terminal steps of aldosterone synthesis, and it is activated by angiotensin II; serum potassium is the other key stimulus, depolarizing the glomerulosa cell, opening voltage-sensitive calcium channels and raising intracellular calcium to trigger secretion. Since aldosterone's job is volume and potassium balance, it answers to the renin–angiotensin system and to potassium rather than to the stress axis. ACTH is required only tonically and at a low level, which is also why aldosterone is preserved in secondary adrenal insufficiency. The glomerulosa does express cholesterol desmolase like the rest of the cortex, so option (b) is wrong; the medulla makes catecholamines, not steroids; ACTH does not inhibit the glomerulosa; and aldosterone's half-life is short rather than long.",
-    ref: "Endo-3 · LO1/LO3 · Zone-specific enzymes: aldosterone synthase (CYP11B2) only in glomerulosa, which answers to angiotensin II and serum K⁺. ACTH is needed only tonically — hence preserved aldosterone in secondary insufficiency"
+    explanation: "Zone-specific enzymes explain the clinical splits: because only the glomerulosa has aldosterone synthase and answers mainly to angiotensin II and K⁺, aldosterone is preserved when ACTH is lost (secondary insufficiency) and normal in ACTH-driven Cushing disease. Cortisol flowing inward from the cortex induces PNMT, so cortical destruction lowers medullary epinephrine. ACTH's acute action is on cholesterol desmolase, the shared first step. Common slip: making ACTH the main regulator of aldosterone.",
+    ref: "Endo-3 · LO1/LO3 · Glomerulosa: aldosterone (Ang II, K⁺; CYP11B2). Fasciculata: cortisol (ACTH). Reticularis: androgens (ACTH). Medulla: epinephrine via cortisol-induced PNMT"
   },
   {
-    id: "N3-18", lec: "N3", lo: "LO4", topic: "Why the limbs are thin and the trunk is not", priority: "must", difficulty: "medium",
-    stem: "A 46-year-old man on long-term high-dose glucocorticoid therapy has gained 14 kg, but the weight is centred on his abdomen and he has a rounded face, a prominent interscapular fat pad and supraclavicular fullness. His arms and legs look thin, he cannot rise from a low chair without using his hands, and a recent abdominal wound healed slowly leaving a wide purple stretch mark. Which combination of cortisol's actions best explains this pattern?",
-    options: [
-      "Increased proteolysis with decreased protein synthesis wastes the proximal muscle and weakens dermal collagen, while lipolysis with redistribution deposits fat centrally",
-      "Increased protein synthesis thickens the trunk while unopposed lipolysis strips fat from the limbs, so the two tissues change in the same direction at different sites",
-      "Decreased proteolysis allows protein to accumulate in the trunk, while increased intestinal calcium absorption accounts for both the striae and the delayed wound healing",
-      "Increased insulin sensitivity of adipose tissue drives the central deposition, while the proximal weakness reflects potassium loss through the mineralocorticoid action of cortisol",
-      "Decreased lipolysis spares central fat stores, while increased type I collagen synthesis produces the wide striae as the expanding abdominal wall stretches the dermis"
-    ],
+    id: "N3-18", lec: "N3", lo: "LO4", topic: "HPA chain: primary vs secondary adrenal insufficiency", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the HPA axis as an arrow chain. Then give ACTH, cortisol, aldosterone, K⁺ and skin pigmentation in primary (Addison) vs secondary adrenal insufficiency, with the reason pigmentation differs.",
+    recall: "CRH → corticotroph (POMC) → ACTH → zona fasciculata → cortisol ⊣ CRH and ACTH\nPrimary (Addison): ACTH ↑↑, cortisol ↓, aldosterone ↓, K⁺ ↑, hyperpigmentation\nSecondary: ACTH ↓, cortisol ↓, aldosterone normal, K⁺ normal, no pigmentation\nPigment: POMC → ACTH + α-MSH (and β-MSH from lipotropin) — high only when ACTH is high",
     answer: 0,
-    explanation: "Each physical sign in Cushing syndrome traces back to cortisol's catabolic action on protein combined with its effects on fat. Cortisol increases protein catabolism and decreases new protein synthesis, which wastes muscle — most obviously the proximal muscle of the limbs, producing thin extremities and the inability to rise from a chair without using the arms. The same loss of protein affects the dermis, where decreased type I collagen synthesis thins the skin, so it bruises easily, heals poorly and tears into the wide purple striae that are characteristic. Fat behaves differently: lipolysis is increased, yet the fat is redistributed centrally, giving central obesity with a moon face, supraclavicular fat and a buffalo hump. The accompanying hyperglycemia and hypertension complete the picture. The distractors reverse the key directions — protein synthesis is decreased rather than increased, adipose insulin sensitivity is decreased rather than increased, and type I collagen production falls rather than rises, which is the very reason the striae form.",
-    ref: "Endo-3 · LO4 · Cushing: ↑proteolysis and ↓protein synthesis → proximal myopathy, thin skin, poor healing, striae (↓type I collagen); lipolysis with central redistribution → moon face, buffalo hump, central obesity"
+    explanation: "In Addison disease the cortex itself is destroyed, so all zones fail and the lost feedback drives POMC processing, raising ACTH and the melanocyte-stimulating peptides cut from the same precursor. In secondary insufficiency the adrenal is intact; aldosterone survives because the glomerulosa runs on angiotensin II and K⁺. Common slip: expecting hyperkalemia or pigmentation in pituitary disease.",
+    ref: "Endo-3 · LO4 · CRH → ACTH → cortisol. Addison: ACTH ↑, aldosterone ↓, K⁺ ↑, pigmented. Secondary: ACTH ↓, aldosterone and K⁺ normal, no pigment"
   },
   {
-    id: "N3-19", lec: "N3", lo: "LO3", topic: "The cost of the anti-inflammatory effect", priority: "should", difficulty: "medium",
-    stem: "A 62-year-old woman has been taking high-dose glucocorticoids for eight months. She develops a deep soft-tissue infection, but her temperature is 37.2 °C, the overlying skin is barely red and she reports little pain, so the infection is extensive by the time it is recognised. Which property of glucocorticoids best explains this presentation?",
-    options: [
-      "Their anti-inflammatory and immunosuppressive actions blunt the local and systemic signs by which an infection would ordinarily announce itself",
-      "They are bactericidal at high concentration, so the organism is partly cleared and produces a smaller inflammatory response than it otherwise would",
-      "They raise the pain threshold by sensitising peripheral nociceptors, which is why pain is reported late while the inflammatory response itself is unaffected",
-      "They cause a neutrophil leukopenia so severe that no inflammatory infiltrate can form, and the infection therefore remains confined to the soft tissue",
-      "They increase capillary permeability at the site of infection, so inflammatory mediators are cleared into the circulation before local signs can develop"
-    ],
+    id: "N3-19", lec: "N3", lo: "LO5", topic: "Cushing's work-up algorithm", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Lay out the work-up of hypercortisolism as a decision chain: the screening test, then the ACTH level, then the high-dose dexamethasone result for Cushing disease, adrenal adenoma and ectopic ACTH.",
+    recall: "Screen: low-dose (1 mg overnight) dexamethasone → normal people suppress; Cushing's of any cause does not\nACTH low → adrenal adenoma (autonomous; suppresses neither cortisol nor its own already-low ACTH further)\nACTH high + suppresses on high-dose → Cushing disease (pituitary adenoma)\nACTH high + no suppression on high-dose → ectopic ACTH",
     answer: 0,
-    explanation: "Two of cortisol's listed actions — the anti-inflammatory effect and the suppression of the immune response — are therapeutically valuable and clinically treacherous for the same reason. They are what make glucocorticoids useful in inflammatory disease, and they are why a patient taking them can harbour a serious infection while looking almost well: the redness, swelling, fever and pain that would normally prompt early attention are all suppressed, so infections present late and are more severe when they do. The lecture notes the related point that glucocorticoids open airways and decrease the pain threshold, which contributes to the deceptive comfort. The distractors misstate the pharmacology or the direction of effect. Glucocorticoids have no bactericidal action; decreasing a pain threshold is not the same as sensitising nociceptors, and the stem's absent redness and fever require an explanation beyond pain perception; the characteristic haematological change is a neutrophilia from demargination rather than a leukopenia; and glucocorticoids decrease rather than increase capillary permeability.",
-    ref: "Endo-3 · LO3 · Glucocorticoids are anti-inflammatory and immunosuppressive — infections present late and look mild; they also open airways and lower the pain threshold"
+    explanation: "The low-dose test establishes that cortisol is autonomous; the ACTH level then separates ACTH-independent (adrenal) from ACTH-dependent disease; the high-dose test separates a pituitary adenoma, which keeps some feedback sensitivity, from an ectopic tumour, which has none. Exogenous glucocorticoid gives low ACTH with low measured endogenous cortisol. Common slip: using the high-dose test as the screening test.",
+    ref: "Endo-3 · LO5 · Low-dose DXM screens; ACTH ↓ = adrenal; ACTH ↑ + high-dose suppression = Cushing disease; ACTH ↑ without suppression = ectopic"
   },
   {
-    id: "N3-20", lec: "N3", lo: "LO6", topic: "Why the metabolite is measured", priority: "should", difficulty: "medium",
-    stem: "A 41-year-old man has episodes of headache, palpitations and drenching sweats two or three times a week, with severe hypertension during an episode and a normal blood pressure between them. A plasma catecholamine concentration drawn in clinic on a symptom-free afternoon is normal. Which approach to the biochemical diagnosis is best supported by the physiology, and why?",
-    options: [
-      "Measure the catecholamine metabolite vanillylmandelic acid in urine, because it accumulates from the episodic bursts of secretion that a single timed plasma sample is likely to miss",
-      "Repeat the plasma catecholamine measurement on several symptom-free afternoons, because a tumour secretes at a constant rate and a single assay failure is the likeliest explanation for the normal result",
-      "Measure plasma cortisol instead, because cortisol drives the conversion of norepinephrine to epinephrine and so reflects tumour activity more stably than catecholamines do",
-      "Measure urinary 17-ketosteroids, because they are the metabolic end products of adrenal medullary secretion and are excreted continuously regardless of the timing of episodes",
-      "Proceed directly to adrenal imaging without biochemical testing, because a normal plasma catecholamine concentration excludes a catecholamine-secreting tumour"
-    ],
+    id: "N3-20", lec: "N3", lo: "LO6", topic: "Medulla chain, pheochromocytoma triad and marker", type: "recall", priority: "must", difficulty: "medium",
+    stem: "Write the final steps of catecholamine synthesis in the adrenal medulla (with the enzyme and what induces it) and the urinary end product. Then give the classic triad of pheochromocytoma and the diagnostic test.",
+    recall: "Norepinephrine → (PNMT, induced by cortisol from the cortex) → epinephrine → metabolized to vanillylmandelic acid (VMA)\nTriad: episodic headache, palpitations, sweating — with paroxysmal hypertension\nTest: 24-h urinary VMA (and catecholamines), because secretion is episodic",
     answer: 0,
-    explanation: "The clinical picture is the classical triad of pheochromocytoma — headache, palpitations and episodic sweating, with hypertension — and the word that governs the investigation is episodic. A catecholamine-secreting tumour releases in bursts, so plasma catecholamines drawn between episodes can be entirely normal and a normal value excludes nothing. The metabolic end products of the adrenalins are vanillylmandelic acid, which can be measured in plasma and urine, and raised urinary VMA is the diagnostic marker given in the lecture: because it accumulates in urine over the collection period, it integrates secretion across episodes instead of sampling one instant. Option (b) contradicts the episodic nature the stem has carefully established. Cortisol does drive PNMT and therefore epinephrine synthesis, but measuring it says nothing about tumour activity. 17-ketosteroids are urinary androgen metabolites, relevant to congenital adrenal hyperplasia and the cortex, not to the medulla. And imaging without biochemical confirmation inverts the diagnostic sequence.",
-    ref: "Endo-3 · LO6 · Pheochromocytoma secretes episodically, so a between-episode plasma catecholamine can be normal; urinary VMA, the catecholamine end product, is the diagnostic marker"
+    explanation: "Chromaffin cells methylate norepinephrine to epinephrine with PNMT, an enzyme whose expression depends on cortisol arriving from the surrounding cortex. Because most circulating norepinephrine comes from sympathetic nerve endings, losing the medulla lowers epinephrine but not norepinephrine, and the medulla is not essential for life. A plasma level drawn between bursts can be normal, so the urinary metabolite that integrates the day's output is used. Common slip: reassuring on a single normal plasma catecholamine.",
+    ref: "Endo-3 · LO6 · NE → PNMT (cortisol-induced) → epinephrine → VMA. Pheo: episodic headache, palpitations, sweating + hypertension; measure urinary VMA"
   }
 );
 
@@ -205,3 +175,104 @@ QUESTIONS.push(
     ])
   });
 })();
+
+
+/* =====================================================================
+   Endo 3 — BATCH 3 (lec "N3")  ids N3-21 … N3-26
+   Memory-recall MCQs (short stems, 5 options), added on request.
+   Explanation = core reason, then "The other options fail:" rule-outs; ref ends with
+   the High-Yield Takeaway. Correct option sits at a balanced index (answer
+   is not always 0 in this block); the quiz still shuffles display order.
+   N3-21  LO1                Thinnest cortical zone and its product
+   N3-22  LO1 / LO2          Mitochondrial steroidogenic enzymes
+   N3-23  LO1 / LO3          Aldosterone synthase activator
+   N3-24  LO2                Pulsatile rhythm of adrenal secretion
+   N3-25  LO2                Urinary 17-ketosteroids
+   N3-26  LO1 / LO6          Diagnostic metabolite by disorder
+   ===================================================================== */
+QUESTIONS.push(
+  {
+    id: "N3-21", lec: "N3", lo: "LO1", topic: "Thinnest cortical zone and its product", priority: "should", difficulty: "easy",
+    stem: "Which adrenal cortical zone is the thinnest, at about 7% of the cortex, and what does it mainly secrete?",
+    options: [
+      "Zona glomerulosa — aldosterone, under angiotensin II and K⁺",
+      "Zona fasciculata — cortisol, under ACTH control",
+      "Adrenal medulla — epinephrine from PNMT-expressing chromaffin cells",
+      "Zona glomerulosa — cortisol, made by aldosterone synthase",
+      "Zona reticularis — adrenal androgens (DHEA, androstenedione)"
+    ],
+    answer: 4,
+    explanation: "From outside in (GFR): glomerulosa ≈ 15% (salt), fasciculata ≈ 78% (sugar), reticularis ≈ 7% (sex). The reticularis makes DHEA and androstenedione; the cortex is ~80% of the gland and the medulla ~20%. The other options fail: glomerulosa is ~15%; fasciculata is the largest zone (~78%); the medulla is not a cortical zone; glomerulosa makes aldosterone, not cortisol.",
+    ref: "Endo-3 · LO1 · GFR = Salt, Sugar, Sex: glomerulosa 15% · fasciculata 78% · reticularis 7%. Cortex ≈ 80% of the gland, medulla ≈ 20%."
+  },
+  {
+    id: "N3-22", lec: "N3", lo: "LO1 / LO2", topic: "Mitochondrial steroidogenic enzymes", priority: "should", difficulty: "easy",
+    stem: "Which set of adrenal steroidogenic enzymes is located in the mitochondria?",
+    options: [
+      "CYP11A1 (desmolase), CYP11B1 (11β-hydroxylase) and CYP11B2 (aldosterone synthase)",
+      "21-hydroxylase (CYP21), 17α-hydroxylase (CYP17) and 3β-hydroxysteroid dehydrogenase",
+      "PNMT, 21-hydroxylase and aromatase",
+      "17,20-lyase, 5α-reductase and 17β-hydroxysteroid dehydrogenase",
+      "3β-HSD, aromatase and 11β-hydroxylase"
+    ],
+    answer: 0,
+    explanation: "The lecture names three mitochondrial enzymes: cholesterol desmolase (CYP11A1), which catalyzes the first, ACTH-stimulated step; 11β-hydroxylase (CYP11B1); and aldosterone synthase (CYP11B2). The other options fail: 21-hydroxylase, 17α-hydroxylase and 3β-HSD act in the endoplasmic reticulum; PNMT is a cytosolic medullary enzyme; 5α-reductase and aromatase work in peripheral tissues and gonads; the last set mixes one mitochondrial enzyme with two that are not.",
+    ref: "Endo-3 · LO1/LO2 · Mitochondrial trio: CYP11A1 (desmolase, first and rate-setting step, ↑ by ACTH) · CYP11B1 (11β) · CYP11B2 (aldosterone synthase)."
+  },
+  {
+    id: "N3-23", lec: "N3", lo: "LO1 / LO3", topic: "Aldosterone synthase activator", priority: "must", difficulty: "easy",
+    stem: "Aldosterone synthase (CYP11B2), the zona glomerulosa–specific terminal enzyme, is activated mainly by which hormone?",
+    options: [
+      "Cortisol diffusing from the fasciculata",
+      "Angiotensin II",
+      "Atrial natriuretic peptide",
+      "Dopamine from the hypothalamus",
+      "17-Hydroxyprogesterone"
+    ],
+    answer: 1,
+    explanation: "Aldosterone synthase is expressed only in the glomerulosa and catalyzes the terminal steps to aldosterone; it is activated by angiotensin II, while a rise in serum K⁺ depolarizes glomerulosa cells to trigger secretion. The other options fail: cortisol from the cortex induces medullary PNMT, not aldosterone synthase; ANP lowers blood pressure and volume; dopamine inhibits prolactin; 17-OHP is the substrate marker of 21-hydroxylase deficiency.",
+    ref: "Endo-3 · LO1/LO3 · CYP11B2 = glomerulosa only, terminal aldosterone step, ↑ by angiotensin II; ↑ K⁺ is the key secretion trigger."
+  },
+  {
+    id: "N3-24", lec: "N3", lo: "LO2", topic: "Pulsatile rhythm of adrenal secretion", priority: "should", difficulty: "easy",
+    stem: "Which statement about the rhythm of adrenal steroid secretion is correct?",
+    options: [
+      "Cortisol pulses about every 10 minutes and continue unchanged when ACTH is absent",
+      "ACTH drives about 10 cortisol bursts a day, and adrenal androgens follow a similar diurnal pattern",
+      "Adrenal androgens peak at midnight, exactly opposite to the cortisol rhythm",
+      "Cortisol pulses are driven by plasma K⁺ rather than by pulsatile ACTH release",
+      "Cortisol is secreted steadily like thyroid hormone, varying only with binding-protein levels across the day"
+    ],
+    answer: 1,
+    explanation: "ACTH secretion is pulsatile and diurnal, and it drives the pulsatile pattern of the steroids: cortisol comes in about 10 bursts per 24 h, lowest around midnight and highest before waking, and adrenal androgens show a similar bursting diurnal pattern. The other options fail: there are ~10 bursts per day, not one every 10 minutes, and they depend on ACTH; androgens parallel cortisol rather than oppose it; K⁺ governs aldosterone; steady secretion describes thyroid hormone.",
+    ref: "Endo-3 · LO2 · ACTH is pulsatile and diurnal → ~10 cortisol bursts/24 h (nadir ≈ midnight, peak ≈ 8 a.m.); adrenal androgens follow the same rhythm."
+  },
+  {
+    id: "N3-25", lec: "N3", lo: "LO2", topic: "Urinary 17-ketosteroids", priority: "should", difficulty: "easy",
+    stem: "In 21-hydroxylase deficiency, urinary 17-ketosteroids are increased. These are breakdown products of which steroids?",
+    options: [
+      "Adrenal androgens such as DHEA and androstenedione",
+      "Cortisol and corticosterone",
+      "Aldosterone and 11-deoxycorticosterone",
+      "Catecholamines, which are excreted in urine as vanillylmandelic acid",
+      "Pregnenolone and progesterone"
+    ],
+    answer: 0,
+    explanation: "With the 21-hydroxylase step blocked, precursors are shunted into the androgen pathway; DHEA and androstenedione are metabolized to 17-ketosteroids, which rise in the urine. The other options fail: cortisol and aldosterone are deficient in this block, not overproduced; DOC rises in 11β and 17α deficiency; VMA is the catecholamine metabolite of pheochromocytoma; pregnenolone and progesterone lie upstream and are not 17-ketosteroids.",
+    ref: "Endo-3 · LO2 · ↑ Urinary 17-ketosteroids = ↑ androgen breakdown → classic for 21-OH deficiency alongside ↑ 17-OHP and salt wasting."
+  },
+  {
+    id: "N3-26", lec: "N3", lo: "LO1 / LO6", topic: "Diagnostic metabolite by disorder", priority: "must", difficulty: "easy",
+    stem: "Which disorder–diagnostic marker pairing is correct?",
+    options: [
+      "21-Hydroxylase deficiency — increased DOC causing hypertension",
+      "11β-Hydroxylase deficiency — decreased DOC with salt wasting",
+      "17α-Hydroxylase deficiency — increased 17-OHP and androgen excess",
+      "Pheochromocytoma — increased urinary vanillylmandelic acid (VMA)",
+      "Conn syndrome — increased plasma renin with hypokalemia"
+    ],
+    answer: 3,
+    explanation: "Epinephrine and norepinephrine are metabolized to vanillylmandelic acid, measurable in plasma and urine, so increased urinary VMA is the diagnostic marker of a catecholamine-secreting pheochromocytoma. The other options fail: 21-OH deficiency raises 17-OHP with salt wasting and low BP; 11β deficiency raises DOC and causes hypertension; 17α deficiency raises DOC with low androgens and cannot make 17-OHP; Conn syndrome suppresses renin.",
+    ref: "Endo-3 · LO1/LO6 · Markers: 21-OH → ↑ 17-OHP · 11β → ↑ DOC (+ ↑ 11-deoxycortisol) · 17α → ↑ DOC, ↓ androgens · pheochromocytoma → ↑ urinary VMA."
+  }
+);

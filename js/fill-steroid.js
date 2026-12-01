@@ -59,6 +59,62 @@ const SteroidFill = (() => {
   ITEMS.forEach(it => { if (it.kind !== "x") ALL.push(it); if (it.reg) ALL.push(it.reg); });
   const BY = Object.fromEntries(ALL.map(x => [x.id, x]));
 
+  // Progressive hints: [1] broad (zone / class / role), [2] narrower (step or CAH clue).
+  // [3] is generated from the answer (starting letters + masked pattern); [4] reveals it.
+  const H17 = "Zona fasciculata/reticularis enzyme that carries substrates sideways from the mineralocorticoid column into the glucocorticoid column.";
+  const HLY = "Shares one protein (CYP17) with 17α-hydroxylase; it is the only way into the androgen column.";
+  const HHSD = "One enzyme that works in all three columns at the same level, turning Δ5 steroids into Δ4 steroids.";
+  const H21 = "Needed by both the mineralocorticoid and glucocorticoid columns, but not by the androgen column.";
+  const H11 = "Mitochondrial enzyme acting one step before the final glucocorticoid (and before corticosterone).";
+  const HINTS = {
+    chol: ["The parent sterol of the whole chart: every adrenal and gonadal steroid starts here.", "Taken up mostly from circulating lipoproteins; its side chain is cleaved in the mitochondria in the rate-limiting step."],
+    desm: ["Rate-limiting first step of all steroid synthesis, inside the mitochondria.", "Cleaves cholesterol's side chain to make pregnenolone; this is the step ACTH speeds up."],
+    acth: ["Anterior-pituitary trophic hormone that drives the zona fasciculata and reticularis.", "POMC-derived; high levels darken the skin in primary adrenal insufficiency and in classic CAH."],
+    preg: ["The first steroid made: a C21 precursor at the top of the mineralocorticoid column.", "Direct product of cholesterol side-chain cleavage; substrate for both 3β-HSD and 17α-hydroxylase."],
+    h17a: [H17, "Adds an OH at C17 of pregnenolone. Deficiency: no cortisol or sex steroids, DOC piles up → hypertension, hypokalemia, absent puberty."],
+    h17b: [H17, "Adds an OH at C17 of progesterone. Deficiency: no cortisol or sex steroids, DOC piles up → hypertension, hypokalemia, absent puberty."],
+    ohpreg: ["Glucocorticoid-column intermediate on the Δ5 row, before 3β-HSD acts.", "Made from pregnenolone by 17α-hydroxylase; the lyase turns it into DHEA, 3β-HSD into 17-hydroxyprogesterone."],
+    ly1: [HLY, "Cuts the C17–C20 bond (C21 → C19). Here it converts 17-hydroxypregnenolone into DHEA."],
+    ly2: [HLY, "Cuts the C17–C20 bond (C21 → C19). Here it converts 17-hydroxyprogesterone into androstenedione."],
+    dhea: ["Weak adrenal androgen from the zona reticularis, first stop in the androgen column.", "Lyase product of 17-hydroxypregnenolone; its sulfate is the classic marker of adrenal androgen output."],
+    hsd1: [HHSD, "Here: pregnenolone → progesterone. A deficiency blocks all three columns at once."],
+    hsd2: [HHSD, "Here: 17-hydroxypregnenolone → 17-hydroxyprogesterone. A deficiency blocks all three columns at once."],
+    hsd3: [HHSD, "Here: DHEA → androstenedione. A deficiency blocks all three columns at once."],
+    prog: ["Mineralocorticoid-column intermediate; also a major ovarian and placental hormone.", "3β-HSD product of pregnenolone; 21-hydroxylase turns it into 11-deoxycorticosterone."],
+    ohp: ["Glucocorticoid-column intermediate sitting just above the most commonly blocked enzyme.", "The newborn-screening marker: sky-high in 21-hydroxylase deficiency (also raised in 11β-OH deficiency)."],
+    andro: ["C19 androgen-column intermediate: the adrenal's main precursor for testosterone and estrogen in the periphery.", "Made by the lyase from 17-OHP, or by 3β-HSD from DHEA; the testis turns it into testosterone."],
+    h21a: [H21, "Adds an OH at C21 (here progesterone → DOC). Deficiency: salt wasting, ↑17-OHP and virilization, the #1 cause of CAH."],
+    h21b: [H21, "Adds an OH at C21 (here 17-OHP → 11-deoxycortisol). Deficiency: salt wasting, ↑17-OHP and virilization, the #1 cause of CAH."],
+    doc: ["Mineralocorticoid-pathway intermediate with weak aldosterone-like activity of its own.", "Accumulates in 11β- and 17α-hydroxylase deficiency, driving hypertension with low renin."],
+    dcort: ["Glucocorticoid-column intermediate, one step before the final product.", "Made from 17-OHP by 21-hydroxylase; piles up in 11β-hydroxylase deficiency."],
+    testo: ["Androgen-column product made mainly by the Leydig cells of the testis.", "Made from androstenedione; 5α-reductase turns it into DHT and aromatase into estradiol."],
+    h11a: [H11, "Adds an OH at C11 (here DOC → corticosterone). Deficiency: ↓cortisol, but DOC piles up → hypertension plus virilization."],
+    h11b: [H11, "Adds an OH at C11 (here 11-deoxycortisol → cortisol). Deficiency: ↓cortisol, DOC piles up → hypertension plus virilization."],
+    corticost: ["Mineralocorticoid-column intermediate with weak glucocorticoid activity.", "11β-hydroxylase product of DOC; in the zona glomerulosa it is the last stop before aldosterone."],
+    cortisol: ["End product of the zona fasciculata: the main human glucocorticoid.", "Made from 11-deoxycortisol by 11β-hydroxylase; feeds back on CRH and ACTH; low in every classic CAH."],
+    e2: ["Androgen-column end product made mainly in the ovary (granulosa cells).", "Aromatase product of testosterone; the most potent natural estrogen."],
+    aldos: ["Zona glomerulosa-only enzyme: the reason only that zone makes the final mineralocorticoid.", "Converts corticosterone → aldosterone (CYP11B2); driven by angiotensin II and K⁺, not mainly by ACTH."],
+    ang: ["Main hormonal driver of the zona glomerulosa (along with plasma K⁺).", "End product of the renin cascade: ACE converts the inactive decapeptide into this octapeptide."],
+    aldo: ["Zona glomerulosa end product: the main mineralocorticoid.", "Acts on collecting-duct principal cells: ↑ENaC Na⁺ reabsorption, ↑K⁺ and H⁺ secretion; low in 21-OH and 17α-OH deficiency."],
+    catm: ["Class name for the left column's end product (zona glomerulosa).", "Steroids that regulate Na⁺/K⁺ balance and blood volume; aldosterone is the prototype."],
+    catg: ["Class name for the middle column (zona fasciculata).", "Steroids named for raising blood glucose; cortisol is the prototype."],
+    cata: ["Class name for the right column (zona reticularis and gonads), written as a plural.", "The sex steroids: DHEA, androstenedione, testosterone."]
+  };
+  // Hint 3: first letters of the first word, first letter of each later word, rest masked
+  function mask(t) {
+    return t.split(" ").map((w, i) => {
+      const letters = (w.match(/[A-Za-z]/g) || []).length;
+      const keep = i === 0 ? (letters >= 8 ? 3 : letters >= 4 ? 2 : 1) : 1;
+      let shown = 0;
+      return [...w].map(ch => /[A-Za-z]/.test(ch) ? (shown++ < keep ? ch : "_") : ch).join("");
+    }).join(" ");
+  }
+  function pinpoint(t) {
+    const words = t.split(" ").length, letters = (t.match(/[A-Za-z]/g) || []).length;
+    const m = mask(t), lead = m.split(" ")[0].replace(/_.*/, "");
+    return { lead, m, words, letters };
+  }
+
   const norm = s => String(s).toLowerCase()
     .replace(/α/g, "a").replace(/β/g, "b")
     .replace(/alpha/g, "a").replace(/beta/g, "b")
@@ -109,11 +165,8 @@ const SteroidFill = (() => {
   }
   const usedTiles = () => new Set(Object.values(st.place));
   function takeTile(t) { const u = usedTiles(); const i = st.tiles.findIndex((x, k) => x === t && !u.has(k)); return i; }
-  function hintText(id) {
-    const k = st.hint[id] || 0, t = BY[id].t; if (!k) return "?";
-    const n = Math.min(t.length - 1, 1 + 2 * k);
-    return t.slice(0, n) + "…";
-  }
+  // Each blank is sized to its answer so long terms never clip
+  const boxW = id => `width:calc(${BY[id].t.length + 3}ch + 14px)`;
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function slot(x) {
@@ -121,7 +174,7 @@ const SteroidFill = (() => {
     const s = st.state[x.id] || "";
     const drag = st.ans === "drag";
     const filled = drag && st.place[x.id] !== undefined;
-    return `<span class="fx-slot"><input class="fx-in ${s}${drag ? " fx-drop" : ""}${filled ? " fx-filled" : ""}" data-id="${x.id}" value="${esc(st.vals[x.id] || "")}" title="${esc(st.vals[x.id] || "")}" placeholder="${esc(hintText(x.id))}" autocomplete="off" spellcheck="false" aria-label="blank"${drag ? ` readonly${filled && s !== "ok" && s !== "rev" ? ' draggable="true"' : ""}` : ""}><button class="fx-q" data-id="${x.id}" title="Hint: show a few letters" aria-label="Hint">?</button></span>`;
+    return `<span class="fx-slot"><input class="fx-in ${s}${drag ? " fx-drop" : ""}${filled ? " fx-filled" : ""}" data-id="${x.id}" value="${esc(st.vals[x.id] || "")}" title="${esc(st.vals[x.id] || "")}" style="${boxW(x.id)}" placeholder="" autocomplete="off" spellcheck="false" aria-label="blank"${drag ? ` readonly${filled && s !== "ok" && s !== "rev" ? ' draggable="true"' : ""}` : ""}><button class="fx-q${st.hint[x.id] ? " used" : ""}" data-id="${x.id}" title="Hint (click again for a narrower one)" aria-label="Hint">?</button></span>`;
   }
   function cell(it) {
     const pos = `grid-row:${it.r};grid-column:${it.c}`;
@@ -142,6 +195,7 @@ const SteroidFill = (() => {
 
   function render() {
     const root = $("fxRoot");
+    const keep = pop && (st.hint[pop.id] || 0) >= 4 ? pop.id : null; pop = null;
     const bankItems = [...new Set([...st.blanks].map(id => BY[id].t))].sort(() => Math.random() - .5);
     root.innerHTML = `
       <div class="card" style="margin-bottom:14px">
@@ -167,7 +221,15 @@ const SteroidFill = (() => {
     wire(root);
     markBank();
     if (st.ans === "drag") { drawDBank(); wireDrag(root); }
+    fitBoxes(root);
+    root.querySelector(".fx-wrap").addEventListener("scroll", closeHint, { passive: true });
+    if (keep) showHint(keep);
   }
+  // click outside / Escape / resize close the hint
+  document.addEventListener("click", e => { if (!pop || e.target.closest("#fxPop, .fx-q")) return;
+    const sl = e.target.closest(".fx-slot"); if (sl && sl.querySelector(`.fx-in[data-id="${pop.id}"]`)) return; closeHint(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && pop) closeHint(); });
+  addEventListener("resize", () => { if (pop) closeHint(); });
 
   function setState(inp, s) {
     const id = inp.dataset.id;
@@ -181,6 +243,7 @@ const SteroidFill = (() => {
     const id = inp.dataset.id;
     if (v && !exact(id, v) && close(id, v)) { inp.value = BY[id].t; st.vals[id] = inp.value; inp.title = "Close enough: you wrote “" + v + "”"; }
     setState(inp, v ? (ok(id, v) ? "ok" : "bad") : "");
+    if (st.state[id] === "ok" && pop && pop.id === id) closeHint();
   }
   const inputs = () => [...document.querySelectorAll("#fxRoot .fx-in")];
   const upd = () => { $("fxScore").innerHTML = score(); markBank(); };
@@ -247,6 +310,68 @@ const SteroidFill = (() => {
     if (hd && b) b.style.top = (hd.offsetHeight + 6) + "px";
   }
 
+  // Refine each blank's width to the measured width of its answer in the box's own font
+  // (the inline calc(len + 3ch) is the fallback): text + ~2.5ch breathing room + padding/border.
+  const cv = document.createElement("canvas").getContext("2d");
+  function fitBoxes(root) {
+    root.querySelectorAll(".fx-in").forEach(inp => {
+      const cs = getComputedStyle(inp);
+      cv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const ch = cv.measureText("0").width, txt = cv.measureText(BY[inp.dataset.id].t).width;
+      const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+      inp.style.width = Math.ceil(Math.max(txt + 2.5 * ch, 7 * ch) + pad) + "px";
+    });
+  }
+
+  // ---- Progressive hint popover (one at a time, anchored under its blank) ----
+  let pop = null; // { id }
+  function closeHint() { const el = $("fxPop"); if (el) el.remove(); pop = null; }
+  function hintBody(id, k) {
+    const t = BY[id].t;
+    if (k <= 2) return `<p>${esc(HINTS[id][k - 1])}</p>`;
+    if (k === 3) { const p = pinpoint(t); return `<p>Starts with <b>${esc(p.lead)}…</b> · ${p.words} word${p.words > 1 ? "s" : ""}, ${p.letters} letters</p><div class="fx-mask">${esc(p.m)}</div>`; }
+    return `<p class="fx-pans">${esc(t)}</p>`;
+  }
+  function showHint(id) {
+    const root = $("fxRoot"), inp = root.querySelector(`.fx-in[data-id="${id}"]`); if (!inp) return closeHint();
+    const k = st.hint[id];
+    let el = $("fxPop");
+    if (!el) { el = document.createElement("div"); el.id = "fxPop"; el.className = "fx-pop"; el.setAttribute("role", "dialog"); root.appendChild(el); }
+    el.innerHTML = `<div class="fx-phead"><span class="fx-pstep${k > 3 ? " ans" : ""}">${k > 3 ? "Answer" : `Hint ${k}/3`}</span>
+        <span class="fx-pdots">${[1, 2, 3].map(n => `<i class="${n <= k ? "on" : ""}"></i>`).join("")}</span>
+        <button class="fx-px" aria-label="Close hint">×</button></div>
+      ${hintBody(id, k)}
+      ${k < 4 ? `<div class="fx-pfoot"><span>${k < 3 ? "Click ? again for a narrower hint" : "Still stuck? Click ? to reveal"}</span><button class="btn fx-pnext">${k < 3 ? "Narrower" : "Show answer"}</button></div>` : ""}`;
+    el.querySelector(".fx-px").onclick = closeHint;
+    const nx = el.querySelector(".fx-pnext"); if (nx) nx.onclick = e => { e.stopPropagation(); advanceHint(id); };
+    pop = { id };
+    // position under the blank (or above it if there is no room), clamped inside the chart card
+    const rr = root.getBoundingClientRect(), ir = inp.getBoundingClientRect();
+    const wrap = root.querySelector(".fx-wrap").getBoundingClientRect();
+    const w = el.offsetWidth, h = el.offsetHeight;
+    let left = ir.left + ir.width / 2 - w / 2;
+    left = Math.max(Math.max(wrap.left, 0) + 6, Math.min(left, Math.min(wrap.right, innerWidth) - w - 6));
+    const below = ir.bottom + 8 + h < innerHeight || ir.top - h - 8 < 70;
+    el.classList.toggle("up", !below);
+    el.style.left = (left - rr.left) + "px";
+    el.style.top = (below ? ir.bottom + 8 - rr.top : ir.top - 8 - h - rr.top) + "px";
+    el.style.setProperty("--ax", (ir.left + ir.width / 2 - left) + "px");
+  }
+  function advanceHint(id) {
+    if (st.state[id] === "ok" || st.state[id] === "rev") return closeHint();
+    st.hint[id] = Math.min(4, (st.hint[id] || 0) + 1);
+    const q = $("fxRoot").querySelector(`.fx-q[data-id="${id}"]`); if (q) q.classList.add("used");
+    if (st.hint[id] < 4 && st.ans === "type") { const inp = $("fxRoot").querySelector(`.fx-in[data-id="${id}"]`); if (inp) inp.focus({ preventScroll: true }); }
+    if (st.hint[id] === 4) {
+      const inp = $("fxRoot").querySelector(`.fx-in[data-id="${id}"]`);
+      revealOne(inp); upd();
+      if (st.ans === "drag") { render(); }
+      showHint(id);
+      return;
+    }
+    showHint(id);
+  }
+
   function wire(root) {
     root.querySelectorAll("#fxMode button").forEach(b => b.onclick = () => { st.mode = b.dataset.v; pickBlanks(); render(); });
     $("fxCheck").onclick = () => { inputs().forEach(check); upd(); };
@@ -269,12 +394,13 @@ const SteroidFill = (() => {
       render();
     });
     root.querySelectorAll(".fx-q").forEach(q => q.onclick = e => {
-      e.preventDefault();
-      const id = q.dataset.id; if (st.state[id] === "ok" || st.state[id] === "rev") return;
-      st.hint[id] = (st.hint[id] || 0) + 1;
-      const inp = root.querySelector(`.fx-in[data-id="${id}"]`); inp.placeholder = hintText(id);
-      if (st.ans === "type") inp.focus();
-      q.classList.add("used");
+      e.preventDefault(); e.stopPropagation();
+      const id = q.dataset.id;
+      if (st.state[id] === "ok") return closeHint();
+      // same blank: narrow the hint; another blank: switch to it (first click shows Hint 1, a revisit shows where you left off)
+      if (pop && pop.id === id) { if (st.hint[id] >= 4) return closeHint(); return advanceHint(id); }
+      if (!st.hint[id]) return advanceHint(id);
+      showHint(id);
     });
     root.querySelectorAll(".fx-chip").forEach(b => b.onclick = () => {
       const t = st.last && document.body.contains(st.last) ? st.last : inputs().find(i => !i.value);
@@ -284,7 +410,7 @@ const SteroidFill = (() => {
     });
     inputs().forEach((inp, k, all) => {
       inp.addEventListener("focus", () => { st.last = inp; });
-      inp.addEventListener("input", () => { st.vals[inp.dataset.id] = inp.value; if (st.state[inp.dataset.id] && st.state[inp.dataset.id] !== "rev") { setState(inp, ""); upd(); } });
+      inp.addEventListener("input", () => { if (pop && pop.id === inp.dataset.id && exact(inp.dataset.id, inp.value)) closeHint(); st.vals[inp.dataset.id] = inp.value; if (st.state[inp.dataset.id] && st.state[inp.dataset.id] !== "rev") { setState(inp, ""); upd(); } });
       inp.addEventListener("keydown", e => {
         if (e.key !== "Enter") return;
         e.preventDefault(); check(inp); upd();
