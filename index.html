@@ -16,12 +16,10 @@
     <nav class="main" id="mainNav">
       <a href="#home" data-view="home">Home</a>
       <a href="#quiz" data-view="quiz">Practice quiz</a>
-      <a href="#pituitary-lab" data-view="pituitary-lab">Pituitary &amp; GH</a>
-      <a href="#thyroid-lab" data-view="thyroid-lab">Thyroid &amp; receptors</a>
-      <a href="#adrenal-lab" data-view="adrenal-lab">Adrenal &amp; steroids</a>
-      <a href="#calcium-lab" data-view="calcium-lab">Calcium &amp; pancreas</a>
-      <a href="#sexdev-lab" data-view="sexdev-lab">Sex development</a>
-      <a href="#cycle-lab" data-view="cycle-lab">Cycles &amp; gametes</a>
+      <a href="#steroid-chart" data-view="steroid-chart">Steroid pathway</a>
+      <a href="#steroid-flow" data-view="steroid-flow">Steroid blocks</a>
+      <a href="#beta-cell" data-view="beta-cell">Insulin release</a>
+      <a href="#cortisol-loop" data-view="cortisol-loop">Cortisol feedback</a>
       <a href="#hormone-sort" data-view="hormone-sort">Hormone sort</a>
       <a href="#summary" data-view="summary">Summary sheets</a>
     </nav>
@@ -34,7 +32,7 @@
   <section class="view" id="view-home">
     <div class="eyebrow">MBS-5160 · Pathophysiology · Dr. Maiyon Park</div>
     <h2 class="title">Pathophysiology Study Tools</h2>
-    <p class="lede">Clinical-vignette practice questions, interactive models of the key mechanisms, and condensed summary sheets for the endocrine and reproductive lectures. Covering all seven lectures: the four endocrine ones and all three reproductive ones.</p>
+    <p class="lede">Clinical-vignette practice questions, three animated mechanisms, a steroid pathway fill-in chart, a hormone sorting drill and condensed summary sheets for the endocrine and reproductive lectures. Covering all seven lectures: the four endocrine ones and all three reproductive ones.</p>
     <div class="card" id="homeCov" style="margin-bottom:18px"></div>
     <div class="grid g2">
       <div class="card feature">
@@ -50,40 +48,28 @@
         <a class="btn primary" href="#summary">Open the sheets →</a>
       </div>
       <div class="card feature">
-        <h3>🧪 Pituitary &amp; GH Lab <span class="chip n1">Endo 1</span></h3>
-        <p>Break the hypothalamic–pituitary system one piece at a time and predict what happens before you look.</p>
-        <ul><li>Axis lab: thyroid, adrenal or GH axis × lesion level, with a predict-first mode</li><li>Posterior pituitary: knock out ADH/neurophysin II, the stalk, V2, aquaporin 2 or V1 and run water restriction, an ADH injection or a hemorrhage</li><li>GH growth &amp; timing: excess or deficiency with epiphyses open or closed, on a height curve</li><li>GH pulses: 24-hour trace by life stage, sleep, somatostatin and adenoma; draw random samples against IGF-1</li></ul>
-        <a class="btn primary" href="#pituitary-lab">Enter the lab →</a>
+        <h3>⚗️ Steroid Pathway Fill-in <span class="chip n3">Endo 3</span></h3>
+        <p>The adrenal steroidogenesis chart from cholesterol to aldosterone, cortisol and the sex steroids, with the labels blanked out for you to fill in.</p>
+        <ul><li>Blank the enzymes, the intermediates and products, everything, or a random 10</li><li>Check your answers, take a hint or reveal the rest</li><li>Optional word bank; spelling-tolerant (17a / 17α / 17-alpha all count)</li></ul>
+        <a class="btn primary" href="#steroid-chart">Fill in the chart →</a>
       </div>
       <div class="card feature">
-        <h3>🦋 Thyroid &amp; Receptor Lab <span class="chip n2">Endo 2</span></h3>
-        <p>Run a thyroid follicle, watch binding protein change over time, and take the receptor pathways apart.</p>
-        <ul><li>Follicle: block NIS, pendrin, TPO or thyroglobulin, change dietary iodine, add TSI or anti-TPO — and see where the iodide piles up</li><li>TBG time-lapse: play pregnancy or hepatic failure day by day and watch total and free hormone come apart</li><li>Receptor lab: seven hormones across four receptor classes, with any step breakable</li></ul>
-        <a class="btn primary" href="#thyroid-lab">Enter the lab →</a>
+        <h3>🧪 Steroid Blocks <span class="chip n3">Endo 3</span></h3>
+        <p>Precursor dots flow from cholesterol through the adrenal pathway. Knock out one enzyme and watch the flow back up and spill over.</p>
+        <ul><li>21-OH: 17-OHP piles up, androgens rise, salt wasting</li><li>11β-OH: DOC builds up and raises BP</li><li>17α-OH: DOC drives BP while renin and aldosterone stay low</li></ul>
+        <a class="btn primary" href="#steroid-flow">Watch it →</a>
       </div>
       <div class="card feature">
-        <h3>⚗️ Adrenal &amp; Steroid Lab <span class="chip n3">Endo 3</span></h3>
-        <p>Block the steroid pathway enzyme by enzyme, then work up a patient the way the lecture does.</p>
-        <ul><li>Steroid pathway: switch off any enzyme and see which products vanish, which precursor builds up, and the phenotype by karyotype</li><li>Test simulator: pick one of nine patients, then run low- or high-dose dexamethasone or ACTH stimulation on them and read the hormone panel</li><li>Medulla: PNMT, cortisol's role, epinephrine vs norepinephrine, medullectomy and pheochromocytoma</li></ul>
-        <a class="btn primary" href="#adrenal-lab">Enter the lab →</a>
+        <h3>⚡ Insulin Release <span class="chip n4">Endo 4</span></h3>
+        <p>Glucose in, ATP up, K⁺ channel shut, Ca²⁺ in, granules out: the five steps in motion, with a live membrane-voltage trace.</p>
+        <ul><li>Play it through or jump to any step</li><li>Sulfonylurea: release even at low glucose</li><li>Diazoxide: the channel stays open and nothing is released</li></ul>
+        <a class="btn primary" href="#beta-cell">Watch it →</a>
       </div>
       <div class="card feature">
-        <h3>🩸 Calcium &amp; Pancreas Lab <span class="chip n4">Endo 4</span></h3>
-        <p>Run calcium homeostasis, then step through insulin secretion and the fed-to-fasted switch.</p>
-        <ul><li>Calcium: set vitamin D and the parathyroid glands, break 1α-hydroxylase or calcitonin, and watch calcium, phosphate, urine and bone</li><li>Inside the β cell: the five-step secretion chain animated, with sulfonylurea and diazoxide, and a patient switch for type 1, early and late type 2, injected insulin and insulinoma</li><li>Fed vs fasted: 120 minutes in motion — carbohydrate meal, protein meal, fasting or exercise, with what each tissue is doing</li></ul>
-        <a class="btn primary" href="#calcium-lab">Enter the lab →</a>
-      </div>
-      <div class="card feature">
-        <h3>⚧ Sex Development &amp; Puberty Lab <span class="chip r1">Repro 1</span></h3>
-        <p>Build a fetus one hormone at a time, then play the axis that starts puberty.</p>
-        <ul><li>Differentiation: karyotype × SRY/SOX9 × AMH × testosterone × 5α-reductase × receptor → gonad, both duct systems and the external genitalia</li><li>Puberty time-lapse: birth to 18 years in motion, with the pulsatile-vs-continuous GnRH switch</li></ul>
-        <a class="btn primary" href="#sexdev-lab">Enter the lab →</a>
-      </div>
-      <div class="card feature">
-        <h3>🎞 Cycles &amp; Gametes Lab <span class="chip r2">Repro 2</span></h3>
-        <p>Three animations. Press play and watch the process run.</p>
-        <ul><li><b>Menstrual cycle:</b> 28 days in motion — the four hormone curves drawing themselves, the follicle growing and rupturing, the corpus luteum forming and regressing, the endometrium thickening and shedding</li><li><b>Spermatogenesis:</b> one cell travelling from the basal lamina to the lumen, dividing as it goes</li><li><b>Oocyte lifespan:</b> the germ-cell pool falling from 7 million to near zero, with the count ticking down as it plays</li></ul>
-        <a class="btn primary" href="#cycle-lab">Enter the lab →</a>
+        <h3>🔁 Cortisol Feedback <span class="chip n3">Endo 3</span></h3>
+        <p>The HPA loop with pulses on every path and a rolling cortisol/ACTH trace. Pick a patient and run the test.</p>
+        <ul><li>High-dose DXM: Cushing disease vs adrenal adenoma vs ectopic ACTH</li><li>ACTH stimulation: Addison's vs secondary insufficiency</li></ul>
+        <a class="btn primary" href="#cortisol-loop">Watch it →</a>
       </div>
       <div class="card feature">
         <h3>🧩 Hormone Sort</h3>
@@ -122,94 +108,36 @@
     </div>
   </section>
 
-  <!-- ================= PITUITARY & GH LAB ================= -->
-  <section class="view" id="view-pituitary-lab">
-    <div class="eyebrow">Interactive models · Endo 1 · Hypothalamus &amp; pituitary</div>
-    <h2 class="title">Pituitary &amp; GH Lab</h2>
-    <p class="lede">Set a lesion or knock out a component, predict the result, then check it. Each model is built from the Endo 1 learning objectives.</p>
-    <div class="subnav" data-group="n1">
-      <button data-model="n-axis" class="on">① Axis lab</button>
-      <button data-model="n-post">② Posterior pituitary</button>
-      <button data-model="n-gh">③ GH: growth &amp; timing</button>
-      <button data-model="n-pulse">④ A day of GH</button>
-    </div>
-    <div class="model on" id="m-n-axis"></div>
-    <div class="model" id="m-n-post"></div>
-    <div class="model" id="m-n-gh"></div>
-    <div class="model" id="m-n-pulse"></div>
+  <!-- ================= STEROID PATHWAY FILL-IN ================= -->
+  <section class="view" id="view-steroid-chart">
+    <div class="eyebrow">Fill in the blanks · Endo 3 · Adrenal steroidogenesis</div>
+    <h2 class="title">Steroid Pathway Fill-in</h2>
+    <p class="lede">Fill in each blank on the chart, then press Check. Spelling is forgiving: 17a, 17α and 17-alpha all count, and standard abbreviations such as DOC, DHEA and 3β-HSD are accepted. Press Enter to jump to the next blank.</p>
+    <div id="fxRoot"></div>
   </section>
 
-  <!-- ================= THYROID & RECEPTOR LAB ================= -->
-  <section class="view" id="view-thyroid-lab">
-    <div class="eyebrow">Interactive models · Endo 2 · Thyroid &amp; hormone receptors</div>
-    <h2 class="title">Thyroid &amp; Receptor Lab</h2>
-    <p class="lede">Break one component at a time and watch the whole axis respond. Every model is built from the Endo 2 learning objectives.</p>
-    <div class="subnav" data-group="n2">
-      <button data-model="t-foll" class="on">① Follicle: making the hormone</button>
-      <button data-model="t-tbg">② TBG time-lapse</button>
-      <button data-model="t-rec">③ Receptor lab</button>
-    </div>
-    <div class="model on" id="m-t-foll"></div>
-    <div class="model" id="m-t-tbg"></div>
-    <div class="model" id="m-t-rec"></div>
+  <!-- ================= STEROID BLOCKS (motion) ================= -->
+  <section class="view" id="view-steroid-flow">
+    <div class="eyebrow">Motion · Endo 3 · Repro 3 · Congenital adrenal hyperplasia</div>
+    <h2 class="title">Steroid Blocks</h2>
+    <p class="lede">Each dot is a precursor molecule. Pick an enzyme to knock out and watch where the flow backs up, where it spills over, and how losing cortisol speeds the whole pathway up.</p>
+    <div id="sfRoot"></div>
   </section>
 
-  <!-- ================= ADRENAL & STEROID LAB ================= -->
-  <section class="view" id="view-adrenal-lab">
-    <div class="eyebrow">Interactive models · Endo 3 · Adrenal cortex &amp; medulla</div>
-    <h2 class="title">Adrenal &amp; Steroid Lab</h2>
-    <p class="lede">Break the synthesis pathway, read a patient's whole axis, then run the test that would actually settle the diagnosis. The clinic and the test simulator share one patient.</p>
-    <div class="subnav" data-group="n3">
-      <button data-model="a-path" class="on">① Steroid pathway</button>
-      <button data-model="a-test">② Test simulator</button>
-      <button data-model="a-med">③ Medulla &amp; catecholamines</button>
-    </div>
-    <div class="model on" id="m-a-path"></div>
-    <div class="model" id="m-a-test"></div>
-    <div class="model" id="m-a-med"></div>
+  <!-- ================= INSULIN RELEASE (motion) ================= -->
+  <section class="view" id="view-beta-cell">
+    <div class="eyebrow">Motion · Endo 4 · Insulin secretion</div>
+    <h2 class="title">Insulin Release</h2>
+    <p class="lede">Five steps from glucose to insulin. Press play, or click a step to jump to it. Then switch the drug and see where the sequence changes.</p>
+    <div id="bcRoot"></div>
   </section>
 
-  <!-- ================= CALCIUM & PANCREAS LAB ================= -->
-  <section class="view" id="view-calcium-lab">
-    <div class="eyebrow">Interactive models · Endo 4 · Calcium, phosphate &amp; the endocrine pancreas</div>
-    <h2 class="title">Calcium &amp; Pancreas Lab</h2>
-    <p class="lede">Break calcium homeostasis one component at a time, then follow a glucose load through the β cell. The β-cell lab and the diabetes clinic share one patient.</p>
-    <div class="subnav" data-group="n4">
-      <button data-model="c-ca" class="on">① Calcium &amp; phosphate</button>
-      <button data-model="c-beta">② Inside the β cell</button>
-      <button data-model="c-meal">③ Fed vs fasted</button>
-    </div>
-    <div class="model on" id="m-c-ca"></div>
-    <div class="model" id="m-c-beta"></div>
-    <div class="model" id="m-c-meal"></div>
-  </section>
-
-  <!-- ================= SEX DEVELOPMENT LAB ================= -->
-  <section class="view" id="view-sexdev-lab">
-    <div class="eyebrow">Interactive models · Repro 1 · Sexual differentiation, HPG axis &amp; puberty</div>
-    <h2 class="title">Sex Development &amp; Puberty Lab</h2>
-    <p class="lede">Each hormone acts on a different structure, so breaking one at a time separates them cleanly. Start with the fetus, then follow the axis that restarts at puberty.</p>
-    <div class="subnav" data-group="r1">
-      <button data-model="s-diff" class="on">① Differentiation</button>
-      <button data-model="s-hpg">② Puberty time-lapse</button>
-    </div>
-    <div class="model on" id="m-s-diff"></div>
-    <div class="model" id="m-s-hpg"></div>
-  </section>
-
-  <!-- ================= CYCLES & GAMETES LAB ================= -->
-  <section class="view" id="view-cycle-lab">
-    <div class="eyebrow">Animated models · Repro 2 · Gametes and the ovarian cycle</div>
-    <h2 class="title">Cycles &amp; Gametes Lab</h2>
-    <p class="lede">These three run as time-lapses. Press play, or drag the scrubber to any point and read what is happening at that moment.</p>
-    <div class="subnav" data-group="r2">
-      <button data-model="y-cyc" class="on">① Menstrual cycle</button>
-      <button data-model="y-sperm">② Spermatogenesis</button>
-      <button data-model="y-life">③ Oocyte lifespan</button>
-    </div>
-    <div class="model on" id="m-y-cyc"></div>
-    <div class="model" id="m-y-sperm"></div>
-    <div class="model" id="m-y-life"></div>
+  <!-- ================= CORTISOL FEEDBACK (motion) ================= -->
+  <section class="view" id="view-cortisol-loop">
+    <div class="eyebrow">Motion · Endo 3 · The HPA axis and the two adrenal tests</div>
+    <h2 class="title">Cortisol Feedback</h2>
+    <p class="lede">Pick a patient, then run the test. Watch whether the feedback signal can stop the ACTH and cortisol pulses, or whether extra ACTH gets a response from the adrenal.</p>
+    <div id="hpRoot"></div>
   </section>
 
   <!-- ================= HORMONE SORT ================= -->
@@ -756,12 +684,11 @@
 <script src="js/lec-tbl8.js"></script>
 <script src="js/lec-tbl9.js"></script>
 <script src="js/lec-tbl10.js"></script>
-<script src="js/lab-pituitary.js"></script>
-<script src="js/lab-thyroid.js"></script>
-<script src="js/lab-adrenal.js"></script>
-<script src="js/lab-pancreas.js"></script>
-<script src="js/lab-sexdev.js"></script>
-<script src="js/lab-cycle.js"></script>
+<script src="js/fill-steroid.js"></script>
+<script src="js/anim-common.js"></script>
+<script src="js/anim-steroid.js"></script>
+<script src="js/anim-beta.js"></script>
+<script src="js/anim-hpa.js"></script>
 <script src="js/sort.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/app.js"></script>

@@ -1,6 +1,6 @@
 /* Routing, theme, sub-navigation, home coverage */
 (() => {
-  const views = ["home", "quiz", "pituitary-lab", "thyroid-lab", "adrenal-lab", "calcium-lab", "sexdev-lab", "cycle-lab", "hormone-sort", "summary"];
+  const views = ["home", "quiz", "steroid-chart", "steroid-flow", "beta-cell", "cortisol-loop", "hormone-sort", "summary"];
   function route() {
     if (window.Timeline) Timeline.stopAll();
     const h = location.hash.replace("#", "");
@@ -8,6 +8,7 @@
     document.body.dataset.view = v;
     views.forEach(x => document.getElementById("view-" + x).classList.toggle("active", x === v));
     document.querySelectorAll("#mainNav a").forEach(a => a.classList.toggle("active", a.dataset.view === v));
+    if (typeof Anim !== "undefined") Anim.activate(v);
     window.scrollTo({ top: 0 });
   }
   window.addEventListener("hashchange", route);
@@ -44,12 +45,10 @@
       <p class="note" style="margin-bottom:0">${QUESTIONS.length} questions so far, ${figs} built around a figure (graphs, lab panels, data tables). Lectures are added in batches of about ten.</p>`;
   })();
 
-  PituitaryLab.init();
-  ThyroidLab.init();
-  AdrenalLab.init();
-  PancreasLab.init();
-  SexDevLab.init();
-  CycleLab.init();
+  SteroidFill.init();
+  SteroidFlow.init();
+  BetaCell.init();
+  HpaLoop.init();
   Sort.init();
   Quiz.init();
   route();

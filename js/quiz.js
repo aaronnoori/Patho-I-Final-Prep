@@ -10,6 +10,22 @@ const Quiz = (() => {
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const byId = id => QUESTIONS.find(q => q.id === id);
   const $ = id => document.getElementById(id);
+
+  // ref = "TBL8 Q14 · Endo-3 · LO3/LO4 · <takeaway>": leading source/lecture/LO tags are metadata, the rest is the takeaway
+  const META = /^(TBL\d+ Q\d+|(Endo|Repro)-\d+|LO[0-9a-z]+([\/–,\-] ?(LO)?[0-9a-z]+)*)$/i;
+  function splitRef(ref) {
+    const parts = String(ref || "").split(" · ");
+    let i = 0;
+    while (i < parts.length - 1 && META.test(parts[i].trim())) i++;
+    return { meta: parts.slice(0, i).join(" · "), take: parts.slice(i).join(" · ") };
+  }
+  // Split off the rule-out sentences only where the explanation clearly marks them; otherwise keep one paragraph
+  const RULE = /\b(Options? \([a-e]\)|The (other|remaining|two other|three other|four other)\b|The (first|second|third|fourth|fifth)( and \w+)? options?\b|Each of the other|None of the other|is the trap|the trap\b|[Dd]istractor|The wrong (answers|options))/;
+  function splitExplain(t) {
+    const sents = String(t).match(/[^.!?]+(?:[.!?]+["”’)]*|$)\s*/g) || [t];
+    for (let i = 1; i < sents.length; i++) if (RULE.test(sents[i])) return [sents.slice(0, i).join("").trim(), sents.slice(i).join("").trim()];
+    return [t, null];
+  }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   function optOrder(q) {
@@ -61,7 +77,11 @@ const Quiz = (() => {
     h += "</div>";
     if (done) {
       const ok = chosen === q.answer;
-      h += `<div class="callout ${ok ? "ok" : "bad"} explain"><b>${ok ? "✓ Correct" : "✗ Incorrect. Answer: " + String.fromCharCode(65 + order.indexOf(q.answer)) + ". " + esc(q.options[q.answer])}</b><div style="margin-top:6px">${esc(q.explanation)}</div><div class="ref">📎 ${esc(q.ref)}</div></div>`;
+      const { meta, take } = splitRef(q.ref), [why, rule] = splitExplain(q.explanation);
+      h += `<div class="callout ${ok ? "ok" : "bad"} explain"><b>${ok ? "✓ Correct" : "✗ Incorrect. Answer: " + String.fromCharCode(65 + order.indexOf(q.answer)) + ". " + esc(q.options[q.answer])}</b>`
+        + (take ? `<p class="takeaway">${esc(take)}</p>` : "")
+        + `<details class="breakdown"${ok ? "" : " open"}><summary>Full breakdown &amp; rule-outs</summary><p>${esc(why)}</p>${rule ? `<p class="ruleouts"><b>Rule-outs:</b> ${esc(rule)}</p>` : ""}</details>`
+        + (meta ? `<div class="ref">📎 ${esc(meta)}</div>` : "") + `</div>`;
     }
     h += `<div class="qnav"><button class="btn" id="prevBtn" ${cur === 0 ? "disabled" : ""}>← Previous</button>${done ? '<button class="btn" id="retryBtn">↻ Retry</button>' : ""}<button class="btn primary" id="nextBtn" ${cur >= list.length - 1 ? "disabled" : ""}>Next →</button></div>`;
     card.innerHTML = h;
