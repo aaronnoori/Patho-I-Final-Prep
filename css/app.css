@@ -349,10 +349,10 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px 0 40px}
 .chip.bo-no{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
 @media (max-width:520px){.bo-row{grid-template-columns:1fr;gap:2px}}
 /* SVG parts */
-.bo-svg{--bo-skin:color-mix(in srgb,var(--ink) 26%,var(--panel2))}
+.bo-svg,.bo-in{--bo-skin:color-mix(in srgb,var(--ink) 26%,var(--panel2))}
 .bo-svg[data-st="hashi"]{--bo-skin:color-mix(in srgb,var(--accent) 30%,color-mix(in srgb,var(--ink) 22%,var(--panel2)))}
 .bo-m{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .7s,fill .7s,stroke .7s,stroke-width .7s;transform-box:fill-box;transform-origin:center}
-.bo-skin{fill:var(--bo-skin)}
+.bo-skin{fill:url(#boSkinG);stroke:color-mix(in srgb,var(--ink) 50%,var(--bo-skin));stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .bo-t{font-size:11.5px;fill:var(--muted);font-weight:600}
 .bo-fx{font-size:12px;fill:var(--ink);font-weight:800}
 .bo-hx{font-size:12px;fill:var(--accent);font-weight:800}
@@ -361,11 +361,14 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px 0 40px}
 .bo-dot{fill:var(--muted)}
 .bo-div{stroke:var(--line);stroke-width:1}
 .bo-blind .bo-hx,.bo-blind .bo-fx,.bo-blind .bo-hxg{visibility:hidden}
-.bo-brain{fill:none;stroke:var(--e);stroke-width:1.5;opacity:.45}
+.bo-brain{fill:none;stroke:var(--e);stroke-width:1.2;opacity:.4;stroke-linecap:round}
 .bo-brow{fill:none;stroke:#1b2130;stroke-width:2;stroke-linecap:round;opacity:.7}
 .bo-mouth{fill:none;stroke:#1b2130;stroke-width:1.5;stroke-linecap:round}
-.bo-iris{fill:#1b2130}
+.bo-iris{fill:#3b5a7a;stroke:#1b2130;stroke-width:.8}
 .bo-scl{fill:#fff;opacity:0}
+.bo-eyew{fill:#f4f1ea;stroke:#1b2130;stroke-width:.8}
+.bo-lid{fill:none;stroke:#1b2130;stroke-width:1.4;stroke-linecap:round}
+.bo-nose{fill:none;stroke:color-mix(in srgb,#1b2130 55%,var(--bo-skin));stroke-width:1.2;stroke-linecap:round}
 .bo-puff{fill:color-mix(in srgb,var(--accent) 55%,transparent);opacity:0}
 .bo-pig{fill:#7a4a2e;opacity:0}
 .bo-pad{opacity:0;transform:scale(.2)}
@@ -379,7 +382,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px 0 40px}
 .bo-kid{fill:var(--h);opacity:.85}
 .bo-adr{fill:var(--apc);transform-origin:50% 100%}
 .bo-stone{fill:var(--warn);stroke:#fff;stroke-width:.8;opacity:0;transform:scale(.3)}
-.bo-femur{fill:#e8e0c8;stroke:#b8ab88;stroke-width:1}
+.bo-femur{fill:url(#boBoneB);stroke:#a8956a;stroke-width:1.2}
 .bo-blad{fill:color-mix(in srgb,var(--warn) 45%,transparent);transform-origin:50% 100%}
 .bo-pros{fill:var(--b)}
 .bo-jaw{transform-origin:50% 0}
@@ -441,17 +444,71 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px 0 40px}
 .bo-trab{stroke:#d9cfb4;stroke-linecap:round}
 .bo-cortex{fill:none;stroke:#d9cfb4}
 .bo-cap{fill:none;stroke:var(--muted);stroke-width:1.5}
-.bo-field{fill:var(--panel);stroke:var(--muted);stroke-width:1.5}
-.bo-blk{fill:#000}
+.bo-field{fill:#f3f5f9;stroke:var(--muted);stroke-width:1.5}
+.bo-blk{fill:#111}
 [data-theme="dark"] .bo-blk{fill:#000}
 .bo-badge{fill:var(--panel);stroke:var(--accent);stroke-width:1.5}
 .bo-pelvis{fill:color-mix(in srgb,var(--warn) 35%,var(--panel))}
-.bo-ureter{stroke:var(--h);stroke-width:5;stroke-linecap:round}
-.bo-stoneI{fill:var(--warn);stroke:#fff;stroke-width:1.2}
+.bo-ureter{fill:none;stroke:color-mix(in srgb,var(--warn) 35%,#fff4d6);stroke-width:6;stroke-linecap:round}
+.bo-stoneI{fill:#d8b04a;stroke:#5e4718;stroke-width:1.5;stroke-linejoin:round}
 .bo-bladder{fill:color-mix(in srgb,var(--warn) 22%,var(--panel));stroke:var(--warn)}
 .bo-ureth{fill:color-mix(in srgb,var(--warn) 60%,var(--panel))}
 .bo-drip{fill:var(--warn);animation:boDrip 1.2s linear infinite}
 [data-theme="light"] .bo-trab,[data-theme="light"] .bo-cortex,[data-theme="light"] .bo-bone{stroke:#a8956a}
+/* Body & Organs artwork (textbook vector style) */
+.bo-sk0{stop-color:color-mix(in srgb,var(--bo-skin) 72%,#000)}
+.bo-sk1{stop-color:color-mix(in srgb,var(--bo-skin) 84%,#fff)}
+.bo-abd{stroke-opacity:0;fill-opacity:0;transition:transform .9s cubic-bezier(.4,0,.2,1),stroke-opacity .7s,fill-opacity .7s}
+[data-st="cushing"] .bo-abd{stroke-opacity:1;fill-opacity:1}
+.bo-jawf{fill:color-mix(in srgb,var(--bo-skin) 92%,#fff)}
+.bo-jawl{fill:none;stroke:color-mix(in srgb,var(--ink) 50%,var(--bo-skin));stroke-width:1.5}
+.bo-lm,.bo-lm path{fill:none;stroke:color-mix(in srgb,var(--muted) 75%,var(--bo-skin));stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.bo-ol{stroke:rgba(0,0,0,.42);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.bo-shd,.bo-lm,.bo-pig:not(.bo-hot),.bo-stri,.bo-puff,.bo-brain{pointer-events:none}
+.bo-groove{fill:none;stroke:rgba(0,0,0,.3);stroke-width:2;stroke-linecap:round}
+.bo-ves{fill:none;stroke-linecap:round}
+.bo-in text{paint-order:stroke;stroke:var(--panel2);stroke-width:3px;stroke-linejoin:round}
+.bo-iskin{fill:url(#boSkinI);stroke:color-mix(in srgb,var(--ink) 50%,var(--bo-skin));stroke-width:1.6;stroke-linejoin:round}
+.bo-lmk{fill:color-mix(in srgb,var(--muted) 20%,var(--panel));stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round}
+.bo-lmkT{fill:color-mix(in srgb,var(--muted) 22%,transparent);stroke:none}
+.bo-lmring{fill:none;stroke:color-mix(in srgb,var(--muted) 65%,var(--panel));stroke-width:4;stroke-linecap:round}
+.bo-lmln{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round;opacity:.8}
+.bo-lob{fill:none;stroke:rgba(0,0,0,.22);stroke-width:1.2;stroke-linecap:round}
+.bo-boneS{fill:none;stroke:#cdbd92;stroke-width:11;stroke-linecap:round}
+.bo-boneF{fill:url(#boBoneG);stroke:#a8956a;stroke-width:1.5;stroke-linejoin:round}
+.bo-rim{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.bo-nerve{fill:none;stroke:#e9dfc0;stroke-width:8;stroke-linecap:round}
+.bo-musc{fill:none;stroke:color-mix(in srgb,var(--bad) 55%,#7a2a2a);stroke-linecap:round;opacity:.85}
+.bo-globeF{fill:#f7f5f0}
+.bo-cornea{fill:color-mix(in srgb,var(--accent) 25%,#fff);fill-opacity:.5;stroke:#7a8ea8;stroke-width:1.3}
+.bo-irisL{stroke:#3b6ea5;stroke-width:4;stroke-linecap:round}
+.bo-lens{fill:#dfe9f2;stroke:#8aa0b8;stroke-width:1}
+.bo-lidS{fill:none;stroke:color-mix(in srgb,var(--ink) 40%,var(--bo-skin));stroke-width:5;stroke-linecap:round}
+.bo-lymph{fill:var(--accent);stroke:#fff;stroke-width:.8}
+.bo-kidF{fill:color-mix(in srgb,var(--h) 45%,var(--panel2))}
+.bo-ureterO{fill:none;stroke:color-mix(in srgb,var(--muted) 60%,var(--panel));stroke-width:6;stroke-linecap:round}
+.bo-zoom{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.bo-vein{fill:color-mix(in srgb,var(--accent) 50%,#223)}
+.bo-veinl{stroke:color-mix(in srgb,var(--accent) 50%,#223);stroke-width:2.5;stroke-linecap:round}
+.bo-brainI{fill:color-mix(in srgb,var(--muted) 18%,var(--panel));stroke:var(--muted);stroke-width:1.4}
+.bo-dia{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.bo-stalk{fill:none;stroke:color-mix(in srgb,var(--e) 60%,var(--panel));stroke-width:8;stroke-linecap:round}
+.bo-stalkH{fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:2;stroke-linecap:round}
+.bo-pthF{fill:var(--t)}
+.bo-kidC{fill:color-mix(in srgb,var(--h) 75%,var(--panel2))}
+.bo-kidM{fill:color-mix(in srgb,var(--h) 45%,var(--panel2))}
+.bo-pyr{fill:color-mix(in srgb,var(--h) 85%,#5a1a10);stroke:rgba(0,0,0,.3);stroke-width:1}
+.bo-calyxO{fill:none;stroke:rgba(0,0,0,.35);stroke-width:9;stroke-linecap:round}
+.bo-calyx{fill:none;stroke:color-mix(in srgb,var(--warn) 35%,#fff4d6);stroke-width:6;stroke-linecap:round}
+.bo-calyxC{fill:none;stroke:color-mix(in srgb,var(--warn) 35%,#fff4d6);stroke-width:3;stroke-linecap:round}
+.bo-pelvisF{fill:color-mix(in srgb,var(--warn) 35%,#fff4d6);stroke:rgba(0,0,0,.35);stroke-width:1.2}
+.bo-striI{fill:none;stroke:#a05ac8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bo-lumen{fill:color-mix(in srgb,var(--warn) 10%,var(--panel))}
+.bo-urine{fill:color-mix(in srgb,var(--warn) 50%,#fff2c4);fill-opacity:.85}
+.bo-bladW{fill:none;stroke:color-mix(in srgb,var(--h) 60%,var(--b))}
+.bo-trabB{fill:none;stroke:color-mix(in srgb,var(--h) 60%,var(--b));stroke-width:4;stroke-linecap:round}
+.bo-sulc{fill:none;stroke:rgba(0,0,0,.4);stroke-width:1.3;stroke-linecap:round}
+.bo-prosF{fill:color-mix(in srgb,var(--b) 70%,var(--panel2))}
 /* Steroid fill-in: hint button, drag & drop */
 .fx-slot{display:flex;align-items:center;gap:4px;width:100%}
 .fx-slot .fx-in{flex:1;min-width:0}

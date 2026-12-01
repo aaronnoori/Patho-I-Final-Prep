@@ -77,57 +77,152 @@ const BodyOrgans = (() => {
   const REL = { graves: ["thy", "eye", "heart"], hashi: ["thy", "heart"], cushing: ["abd", "bone"], addison: ["adr", "mouth"],
     acro: ["pit", "hand", "foot"], cah: ["adr"], hpth: ["pth", "kid", "bone"], bph: ["pros"] };
 
-  // ---------- Body SVG ----------
+  // ---------- Drawing helpers (textbook vector style) ----------
+  const f1 = v => +(+v).toFixed(1);
+  // mirror an absolute M/L/C/Q path across x = ax (no arcs, no H/V)
+  const mirX = (d, ax = 220) => d.replace(/([MLCQ])([^MLCQZ]*)/g, (m, c, nums) =>
+    c + nums.trim().split(/[\s,]+/).filter(Boolean).map((v, i) => i % 2 ? v : f1(2 * ax - +v)).join(" ") + " ");
+  const ellD = (cx, cy, rx, ry) => `M${f1(cx - rx)} ${cy} C${f1(cx - rx)} ${f1(cy - ry * .55)} ${f1(cx - rx * .55)} ${f1(cy - ry)} ${cx} ${f1(cy - ry)} C${f1(cx + rx * .55)} ${f1(cy - ry)} ${f1(cx + rx)} ${f1(cy - ry * .55)} ${f1(cx + rx)} ${cy} C${f1(cx + rx)} ${f1(cy + ry * .55)} ${f1(cx + rx * .55)} ${f1(cy + ry)} ${cx} ${f1(cy + ry)} C${f1(cx - rx * .55)} ${f1(cy + ry)} ${f1(cx - rx)} ${f1(cy + ry * .55)} ${f1(cx - rx)} ${cy} Z`;
+  const SH = (d, id) => `<path d="${d}" fill="url(#${id || "boShd"})" class="bo-shd"/>`;
+  // shaded organ: base path (inherits / takes fill) + soft 3-D overlay
+  const ORG = (d, cls, extra, id) => `<path d="${d}" class="bo-ol ${cls || ""}" ${extra || ""}/>${SH(d, id)}`;
+  // label with a thin leader line. a = text-anchor. Lines "a|b" become two rows.
+  const lines = (x, s) => s.split("|").map((t, i) => `<tspan x="${x}" dy="${i ? 12 : 0}">${t}</tspan>`).join("");
+  // leader starts just past the end of the text nearest the target (width estimated from the longest row)
+  const tw = (s, cw) => Math.max(...s.split("|").map(t => t.length)) * cw;
+  const lead = (x, y, a, tx, ty, cls, w) => {
+    w = w || 0;
+    let lx = a === "end" ? (tx > x ? x + 4 : x - w - 4) : a === "start" ? (tx < x ? x - 4 : x + w + 4) : x, ly = a === "middle" ? y + 4 : y - 4;
+    // target sits above/below the text rather than beside it: leave from the text's top or bottom edge
+    const x0 = a === "end" ? x - w : a === "start" ? x : x - w / 2, x1 = x0 + w;
+    if (a !== "middle" && tx > x0 - 2 && tx < x1 + 2) { lx = Math.min(Math.max(tx, x0 + 4), x1 - 4); ly = ty < y ? y - 13 : y + 4; }
+    return `<line x1="${lx}" y1="${ly}" x2="${tx}" y2="${ty}" class="bo-lead ${cls || ""}"/><circle cx="${tx}" cy="${ty}" r="1.8" class="bo-dot ${cls || ""}"/>`;
+  };
+  // landmark label (always visible). Optional second target pt = where the leader goes in the pathology state
+  const LB = (x, y, s, a, tx, ty, ptx, pty) => {
+    const w = tw(s, 6.3);
+    const ln = ptx === undefined ? lead(x, y, a, tx, ty, "", w)
+      : `<g class="bo-m" data-n="opacity:1" data-p="opacity:0">${lead(x, y, a, tx, ty, "", w)}</g><g class="bo-m" data-n="opacity:0" data-p="opacity:1">${lead(x, y, a, ptx, pty, "", w)}</g>`;
+    return `${tx === null ? "" : ln}<text x="${x}" y="${y}" class="bo-t" text-anchor="${a}">${lines(x, s)}</text>`;
+  };
+  // finding label (pathology only, hidden in Blind mode)
+  const FXL = (x, y, s, a, tx, ty) => `<g class="bo-fx bo-m" data-n="opacity:0" data-p="opacity:1">${tx === undefined ? "" : lead(x, y, a, tx, ty, "", tw(s, 7))}<text x="${x}" y="${y}" text-anchor="${a}">${lines(x, s)}</text></g>`;
+  const T = (x, y, s, cls, a) => `<text x="${x}" y="${y}" class="${cls || "bo-t"}" text-anchor="${a || "middle"}">${lines(x, s)}</text>`;
+  const FX = (x, y, s, a) => `<text x="${x}" y="${y}" class="bo-fx bo-m" data-n="opacity:0" data-p="opacity:1" text-anchor="${a || "middle"}">${lines(x, s)}</text>`;
+  const HX = (x, y, s, a) => `<text x="${x}" y="${y}" class="bo-hx bo-m" data-n="opacity:0" data-p="opacity:1" text-anchor="${a || "middle"}">${lines(x, s)}</text>`;
+  const DIV = x => `<line x1="${x}" y1="10" x2="${x}" y2="230" class="bo-div"/>`;
+  const VB = (x, y) => `style="transform-box:view-box;transform-origin:${x}px ${y}px"`;
+  const dots = (path, n, color, dur, pn, pp) => Array.from({ length: n }, (_, i) =>
+    `<circle r="3.2" fill="${color}" class="bo-m" data-n="opacity:${pn}" data-p="opacity:${pp}"><animateMotion dur="${dur}s" begin="${(-i * dur / n).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`).join("");
+
+  // shared gradients for the inset (ids are unique to the inset svg)
+  const DEFS = () => `<defs>
+      <radialGradient id="boShd" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
+      <linearGradient id="boCyl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".38" stop-color="#fff" stop-opacity=".28"/><stop offset=".62" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+      <linearGradient id="boBoneG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4eedc"/><stop offset="1" stop-color="#cdbd92"/></linearGradient>
+      <linearGradient id="boSkinI" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="bo-sk0"/><stop offset=".45" class="bo-sk1"/><stop offset="1" class="bo-sk0"/></linearGradient>
+      <radialGradient id="boFatG" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e0b44c"/></radialGradient>
+      <radialGradient id="boHot" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+    </defs>`;
+
+  // ---------- Body SVG (front view, anatomical position; organs at true positions) ----------
   const SKIN = `class="bo-skin bo-m"`;
+  const B_ARM = "M168 148 C158 152 154 168 154 186 C152 206 150 222 150 240 C148 266 142 292 139 318 L156 320 C159 296 165 270 167 244 C169 222 172 204 176 188 Z";
+  const B_HAND = "M139 314 C133 320 130 332 132 342 C133 350 137 357 143 358 C149 359 155 355 156 347 C158 337 160 329 162 323 C163 319 160 317 157 320 L156 316 Z";
+  const B_LEG = "M177 318 C175 352 179 392 185 430 C187 458 189 486 191 512 L207 512 C208 486 210 458 212 430 C216 398 220 368 220 344 Z";
+  const B_FOOT = "M191 508 C188 518 181 524 180 530 C180 536 188 538 197 538 C205 538 210 535 209 528 L207 508 Z";
+  const B_TORSO = "M208 132 C198 138 182 139 171 144 C160 149 155 162 156 176 C157 184 164 188 172 190 C174 214 180 240 184 262 C185 282 177 300 176 320 C176 336 190 348 204 351 L220 354 L236 351 C250 348 264 336 264 320 C263 300 255 282 256 262 C260 240 266 214 268 190 C276 188 283 184 284 176 C285 162 280 149 269 144 C258 139 242 138 232 132 Z";
+  const B_HEAD = "M220 30 C239 30 248 45 248 63 C248 79 243 91 233 98 C229 101 225 103 220 103 C215 103 211 101 207 98 C197 91 192 79 192 63 C192 45 201 30 220 30 Z";
+  const B_EAR = "M193 60 C187 57 185 70 190 77 C192 79 194 78 194 74 Z";
+  const HEART = "M-6 -18 C-24 -22 -35 -6 -31 10 C-27 26 -8 40 16 48 C28 34 35 15 30 0 C27 -14 14 -22 4 -18 Z";
+  const heartVessels = sw => `<path d="M-14 -16 L-16 -38" class="bo-ves" style="stroke:color-mix(in srgb,var(--accent) 60%,var(--bad));stroke-width:${sw}"/>
+      <path d="M-4 -18 C-6 -36 8 -44 18 -38 C26 -34 27 -25 25 -19" class="bo-ves" style="stroke:color-mix(in srgb,var(--bad) 80%,#000);stroke-width:${sw}"/>
+      <path d="M5 -16 C3 -28 -6 -32 -12 -30" class="bo-ves" style="stroke:color-mix(in srgb,var(--accent) 45%,var(--bad));stroke-width:${sw * .85}"/>`;
+  // thyroid butterfly (anterior/posterior silhouette) — right half described, left half mirrored
+  function thyD(cx, cy, k) {
+    const S = [[[0, 13]], [[9, 9], [12, -20], [16, -38]], [[19, -50], [34, -52], [38, -36]], [[46, -12], [48, 22], [40, 38]], [[34, 50], [18, 50], [12, 36]], [[9, 28], [5, 26], [0, 26]]];
+    const p = ([x, y]) => `${f1(cx + x * k)} ${f1(cy + y * k)}`, q = ([x, y]) => `${f1(cx - x * k)} ${f1(cy + y * k)}`;
+    let d = `M${p(S[0][0])}`;
+    for (let i = 1; i < S.length; i++) d += ` C${S[i].map(p).join(" ")}`;
+    for (let i = S.length - 1; i >= 1; i--) { const [c1, c2] = S[i]; const start = i === 1 ? S[0][0] : S[i - 1][2]; d += ` C${[c2, c1, start].map(q).join(" ")}`; }
+    return d + " Z";
+  }
+  // kidney bean; hilum faces -x when dir = 1, +x when dir = -1
+  function beanD(cx, cy, w, h, dir) {
+    const P = (x, y) => `${f1(cx + x * w * dir)} ${f1(cy + y * h)}`;
+    return `M${P(0, -1)} C${P(.9, -1)} ${P(1, -.45)} ${P(1, 0)} C${P(1, .5)} ${P(.82, 1)} ${P(0, 1)} C${P(-.72, 1)} ${P(-.86, .6)} ${P(-.5, .3)} C${P(-.26, .14)} ${P(-.26, -.14)} ${P(-.5, -.3)} C${P(-.86, -.6)} ${P(-.72, -1)} ${P(0, -1)} Z`;
+  }
+
   function bodySVG() {
-    const arm = (rot, px, rx) => `
-      <g transform="rotate(${rot} ${px} 150)">
-        <rect class="bo-skin bo-m bo-limb" x="${rx}" y="148" width="18" height="176" rx="9"/>
-        <ellipse class="bo-skin bo-m bo-hand bo-hot" data-o="hand" cx="${rx + 9}" cy="334" rx="10" ry="15"/>
-        <circle class="bo-pig bo-m" cx="${rx + 9}" cy="240" r="6"/>
-        <ellipse class="bo-pig bo-m" cx="${rx + 9}" cy="337" rx="4" ry="8"/>
-      </g>`;
-    const stria = x => [0, 9, 18].map(d => `<path class="bo-stri bo-m" d="M${x} ${278 + d} q${x > 220 ? 6 : -6} 4 ${x > 220 ? 3 : -3} 11"/>`).join("");
+    const L = d => d, R = d => mirX(d);
+    const ribs = [0, 1, 2, 3, 4].map(i => { const y = 152 + i * 12; const d = `M217 ${y} C204 ${y - 4} 186 ${y} 178 ${y + 14}`; return `<path d="${d}"/><path d="${R(d)}"/>`; }).join("");
+    const trRings = Array.from({ length: 8 }, (_, i) => `M216 ${118 + i * 6} L224 ${118 + i * 6}`).join(" ");
+    const stria = x => [0, 9, 18].map(d => `<path class="bo-stri bo-m" d="M${x} ${278 + d} l${x > 220 ? 3 : -3} 3 l${x > 220 ? -1 : 1} 3 l${x > 220 ? 4 : -4} 4"/>`).join("");
+    const pig = (x, y, rx, ry) => `<ellipse class="bo-pig bo-m" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
     return `<svg class="bo-svg" id="boBody" viewBox="-40 0 520 560" role="img" aria-label="Body silhouette with endocrine organs">
       <defs>
         <marker id="boArE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="var(--e)"/></marker>
         <marker id="boArA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="var(--apc)"/></marker>
+        <linearGradient id="boSkinG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="bo-sk0"/><stop offset=".42" class="bo-sk1"/><stop offset="1" class="bo-sk0"/></linearGradient>
+        <radialGradient id="boBShd" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+        <linearGradient id="boBoneB" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#cdbd92"/><stop offset=".45" stop-color="#f6f0de"/><stop offset="1" stop-color="#c3b185"/></linearGradient>
       </defs>
-      <rect class="bo-skin bo-m bo-limb" x="186" y="330" width="28" height="190" rx="13"/>
-      <rect class="bo-skin bo-m bo-limb" x="226" y="330" width="28" height="190" rx="13"/>
-      <ellipse class="bo-skin bo-m bo-foot bo-hot" data-o="foot" cx="195" cy="528" rx="17" ry="8"/>
-      <ellipse class="bo-skin bo-m bo-foot bo-hot" data-o="foot" cx="245" cy="528" rx="17" ry="8"/>
-      <circle class="bo-pig bo-m" cx="200" cy="432" r="6"/><circle class="bo-pig bo-m" cx="240" cy="432" r="6"/>
-      ${arm(8, 172, 163)}${arm(-8, 268, 259)}
-      <ellipse class="bo-skin bo-m bo-pad" cx="220" cy="134" rx="20" ry="9"/>
-      <path ${SKIN} d="M208 136 L232 136 Q262 140 272 152 L266 230 Q258 270 256 300 L260 345 L180 345 L184 300 Q182 270 174 230 L168 152 Q178 140 208 136 Z"/>
-      <ellipse class="bo-skin bo-m bo-abd bo-hot" data-o="abd" cx="220" cy="288" rx="34" ry="34"/>
+      <!-- limbs -->
+      <path class="bo-skin bo-m bo-limb" d="${L(B_LEG)}"/><path class="bo-skin bo-m bo-limb" d="${R(B_LEG)}"/>
+      <path class="bo-skin bo-m bo-foot bo-hot" data-o="foot" d="${L(B_FOOT)}"/><path class="bo-skin bo-m bo-foot bo-hot" data-o="foot" d="${R(B_FOOT)}"/>
+      <g class="bo-lm"><path d="M193 428 Q199 436 205 428"/><path d="${R("M193 428 Q199 436 205 428")}"/></g>
+      ${pig(200, 432, 6, 5)}${pig(240, 432, 6, 5)}
+      <path class="bo-skin bo-m bo-limb" d="${L(B_ARM)}"/><path class="bo-skin bo-m bo-limb" d="${R(B_ARM)}"/>
+      <path class="bo-skin bo-m bo-hand bo-hot" data-o="hand" d="${L(B_HAND)}"/><path class="bo-skin bo-m bo-hand bo-hot" data-o="hand" d="${R(B_HAND)}"/>
+      <g class="bo-lm"><path d="M139 346 L140 356 M144 348 L145 358 M149 348 L150 357"/><path d="${R("M139 346 L140 356 M144 348 L145 358 M149 348 L150 357")}"/></g>
+      ${pig(159, 240, 5, 6)}${pig(281, 240, 5, 6)}${pig(146, 337, 4, 8)}${pig(294, 337, 4, 8)}
+      <!-- trunk -->
+      <ellipse class="bo-skin bo-m bo-pad" cx="220" cy="133" rx="22" ry="9"/>
+      <path ${SKIN} d="${B_TORSO}"/>
+      <g class="bo-lm">
+        <path d="M211 139 C200 142 190 137 176 142"/><path d="${R("M211 139 C200 142 190 137 176 142")}"/>
+        <path d="M216 142 L224 142 L223 204 L220 210 L217 204 Z"/>
+        ${ribs}
+        <path d="M217 210 C206 226 192 240 184 250"/><path d="${R("M217 210 C206 226 192 240 184 250")}"/>
+        <path d="M184 304 C186 292 198 290 206 300 C210 312 212 324 214 334 L226 334 C228 324 230 312 234 300 C242 290 254 292 256 304"/>
+        <path d="M217 286 Q220 290 223 286"/>
+      </g>
+      <path class="bo-skin bo-m bo-abd bo-hot" data-o="abd" d="${ellD(220, 288, 34, 34)}"/>
       ${stria(256)}${stria(184)}
       <ellipse class="bo-skin bo-m bo-pad" cx="197" cy="140" rx="13" ry="8"/>
       <ellipse class="bo-skin bo-m bo-pad" cx="243" cy="140" rx="13" ry="8"/>
-      <rect ${SKIN} x="208" y="96" width="24" height="46"/>
-      <ellipse class="bo-skin bo-m bo-head" cx="220" cy="66" rx="28" ry="34"/>
-      <ellipse class="bo-skin bo-m bo-jaw" cx="220" cy="92" rx="18" ry="10"/>
-      <path class="bo-brain" d="M197 50 Q220 28 243 50"/>
-      <path class="bo-brow bo-m" d="M202 61 Q209 57 216 61 M224 61 Q231 57 238 61"/>
-      <g class="bo-m bo-eye bo-hot" data-o="eye"><circle class="bo-scl bo-m" cx="209" cy="70" r="5.5"/><circle class="bo-iris" cx="209" cy="70" r="2.8"/></g>
-      <g class="bo-m bo-eye bo-hot" data-o="eye"><circle class="bo-scl bo-m" cx="231" cy="70" r="5.5"/><circle class="bo-iris" cx="231" cy="70" r="2.8"/></g>
+      <path ${SKIN} d="M209 94 L209 126 C207 132 202 135 196 137 L244 137 C238 135 233 132 231 126 L231 94 Z"/>
+      <g class="bo-lm"><path d="M212 104 L217 134 M228 104 L223 134"/></g>
+      <!-- head -->
+      <g class="bo-m bo-head"><path ${SKIN} d="${B_EAR}"/><path ${SKIN} d="${R(B_EAR)}"/><path ${SKIN} d="${B_HEAD}"/></g>
+      <g class="bo-m bo-jaw"><path class="bo-jawf" d="M206 86 C207 96 213 103 220 104 C227 103 233 96 234 86 C229 92 225 95 220 95 C215 95 211 92 206 86 Z"/><path class="bo-jawl" d="M206 88 C208 97 213 103 220 104 C227 103 232 97 234 88"/></g>
+      <path class="bo-brain" d="M200 62 C196 48 206 38 220 38 C234 38 244 48 240 62 C234 58 226 58 220 60 C214 58 206 58 200 62 Z M214 60 L218 52 M226 60 L222 52"/>
+      <path class="bo-brow bo-m" d="M202 62 Q209 58 216 62 M224 62 Q231 58 238 62"/>
+      <g class="bo-m bo-eye bo-hot" data-o="eye"><path class="bo-eyew" d="M202 70 Q209 64.5 216 70 Q209 75 202 70 Z"/><circle class="bo-scl bo-m" cx="209" cy="70" r="4"/><circle class="bo-iris" cx="209" cy="70" r="2.6"/><path class="bo-lid" d="M202 70 Q209 64.5 216 70"/></g>
+      <g class="bo-m bo-eye bo-hot" data-o="eye"><path class="bo-eyew" d="M224 70 Q231 64.5 238 70 Q231 75 224 70 Z"/><circle class="bo-scl bo-m" cx="231" cy="70" r="4"/><circle class="bo-iris" cx="231" cy="70" r="2.6"/><path class="bo-lid" d="M224 70 Q231 64.5 238 70"/></g>
       <ellipse class="bo-puff bo-m" cx="209" cy="78" rx="6.5" ry="3"/><ellipse class="bo-puff bo-m" cx="231" cy="78" rx="6.5" ry="3"/>
+      <path class="bo-nose" d="M220 72 L217.5 83 Q220 85.5 222.5 83"/>
       <ellipse class="bo-pig bo-m bo-hot" data-o="mouth" cx="220" cy="91" rx="7" ry="2.6"/>
-      <path class="bo-mouth" d="M212 90 Q220 94 228 90"/>
+      <path class="bo-mouth" d="M213 90.5 Q220 94 227 90.5"/>
       <circle class="bo-ring" cx="220" cy="56" r="5"/>
       <circle class="bo-m bo-pit bo-hot" data-o="pit" cx="220" cy="56" r="4"/>
-      <g class="bo-m bo-thy bo-hot" data-o="thy"><ellipse cx="213" cy="124" rx="6" ry="9"/><ellipse cx="227" cy="124" rx="6" ry="9"/><rect x="213" y="125" width="14" height="5" rx="2"/></g>
-      <circle class="bo-pth" cx="211" cy="119" r="1.8"/><circle class="bo-pth" cx="229" cy="119" r="1.8"/><circle class="bo-pth" cx="211" cy="130" r="1.8"/>
-      <circle class="bo-pth bo-m bo-pth4 bo-hot" data-o="pth" cx="229" cy="130" r="1.8"/>
-      <path class="bo-m bo-heart bo-hot" data-o="heart" d="M232 196 C212 182 220 170 228 174 C230 175 232 177 232 179 C232 177 234 175 236 174 C244 170 252 182 232 196 Z"/>
-      <ellipse class="bo-panc bo-hot" data-o="panc" cx="222" cy="228" rx="17" ry="5" transform="rotate(-10 222 228)"/>
-      <ellipse class="bo-kid bo-hot" data-o="kid" cx="202" cy="266" rx="8" ry="13"/><ellipse class="bo-kid bo-hot" data-o="kid" cx="238" cy="266" rx="8" ry="13"/>
-      <path class="bo-m bo-adr bo-hot" data-o="adr" d="M195 254 L202 243 L209 254 Z"/><path class="bo-m bo-adr bo-hot" data-o="adr" d="M231 254 L238 243 L245 254 Z"/>
-      <path class="bo-m bo-stone" d="M237 268 l3 -3 l3 2 l-1 4 l-4 0 z"/>
-      <rect class="bo-m bo-femur bo-hot" data-o="bone" x="196" y="352" width="8" height="78" rx="4"/>
-      <ellipse class="bo-m bo-blad bo-hot" data-o="pros" cx="220" cy="320" rx="10" ry="8"/>
-      <circle class="bo-m bo-pros bo-hot" data-o="pros" cx="220" cy="335" r="5.5"/>
+      <!-- airway + organs -->
+      <g class="bo-lm"><path d="M214 103 L226 103 L223.5 112 Q220 115 216.5 112 Z"/><path d="M216 114 L216 166 Q212 174 204 180 M224 114 L224 166 Q228 174 236 180"/><path d="${trRings}"/></g>
+      <g class="bo-m bo-thy bo-hot" data-o="thy">${ORG(thyD(220, 124, .27), "", "", "boBShd")}</g>
+      <circle class="bo-pth bo-ol" cx="211" cy="119" r="1.8"/><circle class="bo-pth bo-ol" cx="229" cy="119" r="1.8"/><circle class="bo-pth bo-ol" cx="211" cy="130" r="1.8"/>
+      <circle class="bo-pth bo-m bo-pth4 bo-hot bo-ol" data-o="pth" cx="229" cy="130" r="1.8"/>
+      <g transform="translate(229 188) scale(.42)"><g class="bo-m bo-heart bo-hot" data-o="heart">${heartVessels(6)}${ORG(HEART, "", "", "boBShd")}<path d="M3 -15 C2 4 6 26 14 44" class="bo-groove"/></g></g>
+      <g class="bo-panc bo-hot" data-o="panc">${ORG("M204 226 C204 220 212 218 218 222 C226 224 236 220 242 222 C246 224 244 230 238 231 C228 232 220 232 212 234 C206 235 203 231 204 226 Z", "", "", "boBShd")}</g>
+      <g class="bo-lm"><path d="M207 271 C210 290 212 304 214 316"/><path d="${R("M207 271 C210 290 212 304 214 316")}"/></g>
+      <g class="bo-kid bo-hot" data-o="kid">${ORG(beanD(202, 266, 8, 13, -1), "", "", "boBShd")}</g>
+      <g class="bo-kid bo-hot" data-o="kid">${ORG(beanD(238, 266, 8, 13, 1), "", "", "boBShd")}</g>
+      <g class="bo-m bo-adr bo-hot" data-o="adr">${ORG("M194 255 C196 249 199 244 202 241 C205 244 208 249 210 255 C205 257 199 257 194 255 Z", "", "", "boBShd")}</g>
+      <g class="bo-m bo-adr bo-hot" data-o="adr">${ORG(R("M194 255 C196 249 199 244 202 241 C205 244 208 249 210 255 C205 257 199 257 194 255 Z"), "", "", "boBShd")}</g>
+      <path class="bo-m bo-stone" d="M231 268 l3 -3 l3 2 l-1 4 l-4 0 z"/>
+      <path class="bo-m bo-femur bo-hot" data-o="bone" d="M201 352 C207 348 211 353 208 359 L204 420 C209 423 209 432 200 432 C191 432 191 423 196 420 L197 361 C195 355 196 352 201 352 Z"/>
+      <g class="bo-m bo-blad bo-hot" data-o="pros">${ORG("M220 311 C228 311 232 316 231 321 C230 326 224 329 222 330 L218 330 C216 329 210 326 209 321 C208 316 212 311 220 311 Z", "", "", "boBShd")}</g>
+      <g class="bo-m bo-pros bo-hot" data-o="pros">${ORG("M220 330 C225 329 227.5 333 226.5 336 C225.5 339.5 222.5 341 220 341 C217.5 341 214.5 339.5 213.5 336 C212.5 333 215 329 220 330 Z", "", "", "boBShd")}</g>
+      <path class="bo-lm" d="M220 341 L220 352"/>
       <path class="bo-arw tsh flow" d="M220 62 L220 112" marker-end="url(#boArE)"/>
       <path class="bo-arw acth flow" d="M218 62 Q212 160 203 240" marker-end="url(#boArA)"/>
       <path class="bo-arw acth flow" d="M222 62 Q228 160 237 240" marker-end="url(#boArA)"/>
@@ -135,161 +230,296 @@ const BodyOrgans = (() => {
     </svg>`;
   }
 
-  // ---------- Insets (viewBox 0 0 420 240). data-n / data-p = style for Normal / Pathology ----------
-  const T = (x, y, s, cls, a) => `<text x="${x}" y="${y}" class="${cls || "bo-t"}" text-anchor="${a || "middle"}">${s}</text>`;
-  const FX = (x, y, s, a) => `<text x="${x}" y="${y}" class="bo-fx bo-m" data-n="opacity:0" data-p="opacity:1" text-anchor="${a || "middle"}">${s}</text>`;
-  const HX = (x, y, s, a) => `<text x="${x}" y="${y}" class="bo-hx bo-m" data-n="opacity:0" data-p="opacity:1" text-anchor="${a || "middle"}">${s}</text>`;
-  const DIV = x => `<line x1="${x}" y1="14" x2="${x}" y2="226" class="bo-div"/>`;
-  const dots = (path, n, color, dur, pn, pp) => Array.from({ length: n }, (_, i) =>
-    `<circle r="3.2" fill="${color}" class="bo-m" data-n="opacity:${pn}" data-p="opacity:${pp}"><animateMotion dur="${dur}s" begin="${(-i * dur / n).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`).join("");
-  const thyroid = (cx, cy, n, p, extra) => `<g class="bo-m" style="transform-box:view-box;transform-origin:${cx}px ${cy}px" data-n="${n}" data-p="${p}">
-      <ellipse cx="${cx - 24}" cy="${cy}" rx="20" ry="40"/><ellipse cx="${cx + 24}" cy="${cy}" rx="20" ry="40"/><rect x="${cx - 24}" y="${cy + 4}" width="48" height="14" rx="6"/>${extra || ""}</g>`;
-  const trachea = (cx, y0, y1) => `<rect x="${cx - 12}" y="${y0}" width="24" height="${y1 - y0}" rx="8" class="bo-trach"/>` +
-    Array.from({ length: Math.floor((y1 - y0) / 16) }, (_, i) => `<line x1="${cx - 12}" x2="${cx + 12}" y1="${y0 + 10 + i * 16}" y2="${y0 + 10 + i * 16}" class="bo-div"/>`).join("");
+  // ---------- Inset building blocks ----------
+  // anterior neck: thyroid cartilage, cricoid, ringed trachea (muted landmarks)
+  function airway(cx, top, bot, w) {
+    const ring = y => `<path d="M${cx - w / 2 + 1} ${y} Q${cx} ${y + 5} ${cx + w / 2 - 1} ${y}" class="bo-lmring"/>`;
+    let s = `<path d="M${cx - w / 2} ${top + 62} L${cx - w / 2} ${bot} L${cx + w / 2} ${bot} L${cx + w / 2} ${top + 62} Z" class="bo-lmk"/><path d="M${cx - w / 2} ${top + 62} L${cx - w / 2} ${bot} L${cx + w / 2} ${bot} L${cx + w / 2} ${top + 62} Z" fill="url(#boCyl)" class="bo-shd"/>`;
+    for (let y = top + 72; y < bot - 4; y += 13) s += ring(y);
+    // cricoid ring
+    s += `<path d="M${cx - w / 2 - 3} ${top + 50} Q${cx} ${top + 58} ${cx + w / 2 + 3} ${top + 50} L${cx + w / 2 + 3} ${top + 60} Q${cx} ${top + 68} ${cx - w / 2 - 3} ${top + 60} Z" class="bo-lmk"/>`;
+    // thyroid cartilage (shield with V-notch / laryngeal prominence)
+    s += `<path d="M${cx - 30} ${top} L${cx - 7} ${top} L${cx} ${top + 9} L${cx + 7} ${top} L${cx + 30} ${top} L${cx + 26} ${top + 28} C${cx + 18} ${top + 42} ${cx + 8} ${top + 46} ${cx} ${top + 46} C${cx - 8} ${top + 46} ${cx - 18} ${top + 42} ${cx - 26} ${top + 28} Z" class="bo-lmk"/>
+      <path d="M${cx} ${top + 9} L${cx} ${top + 44}" class="bo-lmln"/>`;
+    return s;
+  }
+  // nested pyramid (adrenal) outline: rounded triangle, optional cerebriform waviness
+  function triPts(cx, cy, w, h, s, wav, k) {
+    let v = [[0, -1], [1.15, .6], [-1.15, .6]].map(([x, y]) => [x * w, y * h]);
+    for (let it = 0; it < 3; it++) {                       // corner-cutting (rounded corners)
+      const n = [];
+      for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length]; n.push([a[0] * .86 + b[0] * .14, a[1] * .86 + b[1] * .14], [a[0] * .14 + b[0] * .86, a[1] * .14 + b[1] * .86]); }
+      v = n;
+    }
+    const d = [];
+    for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length]; for (let t = 0; t < 6; t++) d.push([a[0] + (b[0] - a[0]) * t / 6, a[1] + (b[1] - a[1]) * t / 6]); }
+    return d.map(([x, y]) => { const th = Math.atan2(y, x); const r = s * (1 + (wav || 0) * (0.55 - Math.abs(Math.sin(th * (k || 9) / 2))) * 2); return [cx + x * r, cy + y * r]; });
+  }
+  const polyD = pts => "M" + pts.map(p => p.map(f1).join(" ")).join(" L") + " Z";
+  const rayHit = (pts, cx, cy, ang) => { let best = null, bd = 9; pts.forEach(([x, y]) => { const a = Math.atan2(y - cy, x - cx); const dd = Math.abs(Math.atan2(Math.sin(a - ang), Math.cos(a - ang))); if (dd < bd) { bd = dd; best = Math.hypot(x - cx, y - cy); } }); return best; };
+  // adrenal cross-section. mode: "add" (cortex thins) | "cah" (cortex swells into cerebriform folds)
+  function adrenalXS(cx, cy, w, h, mode) {
+    const Z = [["Capsule", null, 1.05], ["Glomerulosa", "color-mix(in srgb,var(--a) 72%,var(--panel2))", 1], ["Fasciculata", "color-mix(in srgb,var(--warn) 80%,var(--panel2))", .84],
+      ["Reticularis", "color-mix(in srgb,var(--h) 70%,var(--panel2))", .66], ["Medulla", "color-mix(in srgb,var(--e) 80%,#5a2a4a)", .42]];
+    const tgt = mode === "add" ? [.6, .6, .55, .5, .42] : [1.27, 1.22, 1.06, .86, .42];
+    const oy = cy + 10;                                    // scale origin (medulla centre)
+    let s = "";
+    Z.forEach(([name, col, sc], i) => {
+      const k = tgt[i] / sc, smooth = polyD(triPts(cx, oy, w, h, sc));
+      const wavy = polyD(triPts(cx, oy, w, h, sc, i === 4 ? 0 : [.06, .06, .055, .045][i], [18, 18, 18, 14][i]));
+      const fill = col ? `fill:${col}` : "fill:none";
+      const stroke = i === 0 ? ";stroke:var(--muted);stroke-width:1.5" : "";
+      const sulci = mode === "cah" && (i === 1 || i === 2) ? (() => { const b = triPts(cx, oy, w, h, sc); let d = "";
+          for (let n = 0; n < 18; n++) { const a = -Math.PI + n * Math.PI / 9 + .001, R0 = rayHit(b, cx, oy, a) / sc;
+            const r1 = sc * (1 - .06 * 1.1), r2 = sc - (i === 1 ? .1 : .12);
+            d += `M${f1(cx + Math.cos(a) * R0 * r1)} ${f1(oy + Math.sin(a) * R0 * r1)} L${f1(cx + Math.cos(a) * R0 * r2)} ${f1(oy + Math.sin(a) * R0 * r2)} `; }
+          return `<path d="${d}" class="bo-sulc bo-m" data-n="opacity:0" data-p="opacity:1"/>`; })() : "";
+      if (mode === "cah" && i < 4)
+        s += `<g class="bo-m" ${VB(cx, oy)} data-n="transform:scale(1)" data-p="transform:scale(${f1(k * 100) / 100})">
+          <path d="${smooth}" class="bo-ol bo-m" style="${fill}${stroke}" data-n="opacity:1" data-p="opacity:0"/>
+          <path d="${wavy}" class="bo-ol bo-m" style="${fill}${stroke}" data-n="opacity:0" data-p="opacity:1"/>${sulci}</g>`;
+      else
+        s += `<path d="${smooth}" class="bo-ol bo-m" style="transform-box:view-box;transform-origin:${cx}px ${oy}px;${fill}${stroke}" data-n="transform:scale(1)" data-p="transform:scale(${f1(k * 100) / 100})${mode === "add" && i && i < 4 ? ";opacity:.8" : ""}"/>`;
+      if (i === 4) s += SH(smooth);
+    });
+    s += `<circle cx="${cx}" cy="${oy}" r="3.5" class="bo-vein"/><path d="M${cx} ${oy} L${cx + 6} ${oy + h * .5}" class="bo-veinl"/>`;
+    // labels on the right: leader lands mid-band in each state
+    const base = triPts(cx, oy, w, h, 1);
+    const mid = (a, b) => (a + b) / 2;
+    const bandN = [1.05, mid(1, .84), mid(.84, .66), mid(.66, .42), .2], bandP = [tgt[0] * 1.02, mid(tgt[1], tgt[2]), mid(tgt[2], tgt[3]), mid(tgt[3], tgt[4]), .2];
+    const lx = cx + w * 1.15 * (mode === "cah" ? 1.3 : 1.05) + 14;
+    Z.forEach(([name], i) => {
+      const y = oy - h * .62 + i * 22 + (i === 4 ? 6 : 0);
+      const ang = i === 4 ? 0.2 : -0.95 + i * 0.3, R1 = rayHit(base, cx, oy, ang);
+      const pt = r => [f1(cx + Math.cos(ang) * R1 * r), f1(oy + Math.sin(ang) * R1 * r)];
+      const [nx, ny] = pt(bandN[i]), [px, py] = pt(bandP[i]);
+      s += LB(lx, y, name, "start", nx, ny, px, py);
+    });
+    return s;
+  }
+  // kidney with adrenal on top (overview, muted kidney)
+  function kidAdr(cx, cy, mode) {
+    const adr = "M-30 0 C-22 -16 -10 -32 0 -40 C10 -32 22 -16 30 0 C18 6 -18 6 -30 0 Z";
+    const at = (d, x, y) => d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => `${f1(+a + x)} ${f1(+b + y)}`);
+    const ay = cy - 44;
+    const ad = at(adr, cx - 4, ay);
+    const wav = polyD(triPts(cx - 4, ay - 12, 26, 28, 1, .05, 16));
+    const pT = mode === "add" ? "transform:scale(.55);opacity:.7" : "transform:scale(1.3)";
+    return `${ORG(beanD(cx, cy, 30, 46, -1), "bo-kidF")}
+      <path d="M${cx + 14} ${cy + 4} C${cx + 30} ${cy + 10} ${cx + 34} ${cy + 30} ${cx + 30} ${cy + 60}" class="bo-ureterO"/>
+      <g class="bo-m" ${VB(cx - 4, ay + 2)} data-n="transform:scale(1)" data-p="${pT}">
+        <g class="bo-m" data-n="opacity:1" data-p="opacity:${mode === "cah" ? 0 : 1}"><path d="${ad}" class="bo-ol" style="fill:color-mix(in srgb,var(--apc) 80%,var(--panel2))"/>${SH(ad)}</g>
+        ${mode === "cah" ? `<g class="bo-m" data-n="opacity:0" data-p="opacity:1"><path d="${wav}" class="bo-ol" style="fill:color-mix(in srgb,var(--apc) 80%,var(--panel2))"/>${SH(wav)}</g>` : ""}</g>`;
+  }
+  // honeycomb trabecular bone; some struts vanish in the pathology state
   let clipN = 0;
-  const trab = (x0, y0, w, h, nW, pW, k) => {
+  function honey(x0, y0, w, h, r, nW, pW, lossFrac, seed) {
     const id = "boClip" + (++clipN);
-    let s = `<clipPath id="${id}"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="12"/></clipPath><g clip-path="url(#${id})">`;
-    for (let i = 0; i < k; i++) {
-      const x = x0 + 10 + i * (w - 20) / (k - 1);
-      const lose = i % 3 === 1 ? ";opacity:.12" : "";
-      s += `<line x1="${x - 14}" y1="${y0 + 10}" x2="${x + 14}" y2="${y0 + h - 10}" class="bo-trab bo-m" data-n="stroke-width:${nW}" data-p="stroke-width:${pW}${lose}"/>`;
-      s += `<line x1="${x + 14}" y1="${y0 + 10}" x2="${x - 14}" y2="${y0 + h - 10}" class="bo-trab bo-m" data-n="stroke-width:${nW}" data-p="stroke-width:${pW}${i % 3 === 2 ? ";opacity:.12" : ""}"/>`;
+    const hash = (a, b) => { const t = Math.sin(a * 12.9898 + b * 78.233 + seed * 3.17) * 43758.5453; return t - Math.floor(t); };
+    const V = new Map(), E = new Map();
+    const vk = (x, y) => Math.round(x * 2) + "," + Math.round(y * 2);
+    const jit = (x, y) => { const k = vk(x, y); if (!V.has(k)) V.set(k, [f1(x + (hash(x, y) - .5) * r * .45), f1(y + (hash(y, x) - .5) * r * .45)]); return V.get(k); };
+    const dx = Math.sqrt(3) * r, dy = 1.5 * r;
+    for (let row = -1; row * dy < h + r; row++) for (let col = -1; col * dx < w + dx; col++) {
+      const cx = x0 + col * dx + (row % 2 ? dx / 2 : 0), cy = y0 + row * dy;
+      const vs = Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 180 * (60 * i - 30); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+      for (let i = 0; i < 6; i++) { const a = vs[i], b = vs[(i + 1) % 6]; const k = [vk(...a), vk(...b)].sort().join("|"); if (!E.has(k)) E.set(k, [jit(...a), jit(...b)]); }
     }
-    return s + "</g>";
-  };
-  const heartPath = "M0 22 C-26 4 -16 -14 -6 -9 C-3 -7 0 -4 0 -1 C0 -4 3 -7 6 -9 C16 -14 26 4 0 22 Z";
-  const wavyDome = (cx, by, w, h) => {
-    const pts = []; const N = 40;
-    for (let i = 0; i <= N; i++) {
-      const t = i / N, a = Math.PI * t;
-      const r = 1 + 0.09 * Math.sin(t * Math.PI * 14);
-      pts.push([cx - Math.cos(a) * w * r, by - Math.sin(a) * h * r]);
+    let s = `<clipPath id="${id}"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="14"/></clipPath>
+      <rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="14" class="bo-marrow"/><g clip-path="url(#${id})">`;
+    for (const [a, b] of E.values()) {
+      const lose = hash(a[0] + b[0], a[1] * 1.3 + b[1]) < lossFrac;
+      s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="bo-trab bo-m" data-n="stroke-width:${nW}" data-p="stroke-width:${pW}${lose ? ";opacity:0" : ""}"/>`;
     }
-    return "M" + pts.map(p => p.map(v => v.toFixed(1)).join(" ")).join(" L") + " Z";
-  };
+    return s + `</g><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="14" class="bo-cortex bo-m" data-n="stroke-width:${Math.max(8, nW * 2.6)}" data-p="stroke-width:${Math.max(2.5, pW * 1.8)}"/>`;
+  }
+  // anatomical heart for the inset
+  const heartBig = (x, y, sc, n, p) => `<g transform="translate(${x} ${y}) scale(${sc})"><g class="bo-beat bo-m" data-n="${n}" data-p="${p}">
+      ${heartVessels(6)}${ORG(HEART)}<path d="M3 -15 C2 4 6 26 14 44" class="bo-groove"/><path d="M-26 -4 C-20 6 -10 10 0 8" class="bo-groove"/></g></g>`;
 
+  // ---------- Insets (viewBox 0 0 420 240). data-n / data-p = style for Normal / Pathology ----------
   const INSET = {
     normal: { title: "Zoom", svg: () => `${T(210, 112, "Pick a condition, or click a glowing organ on the body.", "bo-t")}${T(210, 134, "The close-up of the affected organ appears here.", "bo-t")}` },
 
-    graves: { title: "Zoom · thyroid + orbit (side view)", svg: () => `
-      ${T(110, 20, "Thyroid")}${trachea(110, 32, 212)}
-      ${thyroid(110, 122, "transform:scale(1);fill:var(--a)", "transform:scale(1.42);fill:color-mix(in srgb,var(--bad) 55%,var(--a))")}
-      ${[[22, 60], [198, 62], [22, 180], [198, 182]].map(([x, y]) => `<g transform="translate(${x} ${y})"><g class="bo-m" data-n="opacity:0" data-p="opacity:1"><path class="bo-ab" d="M0 9 L0 1 M0 1 L-6 -7 M0 1 L6 -7"/></g></g>`).join("")}
-      ${HX(22, 44, "TSI")}${HX(198, 44, "↑T₃/T₄")}
-      ${FX(110, 232, "Diffuse goiter")}
-      ${DIV(232)}
-      ${T(326, 20, "Orbit (side view)")}
-      <path d="M296 62 Q252 124 296 186" class="bo-bone" stroke-width="9"/>
-      <ellipse cx="292" cy="124" rx="16" ry="30" class="bo-fat bo-m" style="transform-box:view-box;transform-origin:276px 124px" data-n="transform:scale(1)" data-p="transform:scale(2,1.2)"/>
-      <g class="bo-m" data-n="transform:translateX(0)" data-p="transform:translateX(24px)">
-        <circle cx="320" cy="124" r="26" class="bo-globe"/><circle cx="343" cy="124" r="8" class="bo-irisin"/></g>
-      <path d="M352 92 Q362 108 354 116 M354 132 Q362 140 352 156" class="bo-lid"/>
-      ${FX(326, 232, "Exophthalmos")}` },
+    graves: { title: "Zoom · thyroid (front) + orbit (side view)", svg: () => `${DEFS()}
+      ${airway(150, 22, 236, 32)}
+      <g class="bo-m" ${VB(150, 136)} data-n="transform:scale(1);fill:var(--a)" data-p="transform:scale(1.36);fill:color-mix(in srgb,var(--bad) 55%,var(--a))">
+        ${ORG(thyD(150, 136, 1))}
+        <path d="M128 110 Q122 130 126 150 M172 110 Q178 130 174 150" class="bo-lob"/></g>
+      ${[[228, 92, 200], [226, 172, 160]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><g class="bo-m" data-n="opacity:0" data-p="opacity:1"><path class="bo-ab" d="M0 9 L0 1 M0 1 L-6 -7 M0 1 L6 -7"/></g></g>`).join("")}
+      ${LB(6, 30, "Thyroid|cartilage", "start", 124, 40)}${LB(6, 80, "Cricoid", "start", 132, 78)}
+      ${LB(6, 122, "Lobe", "start", 112, 128)}${LB(6, 164, "Isthmus", "start", 140, 150)}${LB(6, 214, "Trachea", "start", 136, 216)}
+      ${HX(236, 76, "TSI", "end")}${HX(236, 206, "↑T₃/T₄", "end")}
+      ${FX(150, 236, "Diffuse goiter")}
+      ${DIV(244)}
+      <path d="M380 14 C378 34 380 48 374 60 C346 54 300 76 262 118" class="bo-boneS"/>
+      <path d="M384 236 C380 214 382 200 374 190 C346 196 300 176 262 130" class="bo-boneS"/>
+      <path d="M372 52 L372 196" class="bo-rim"/>
+      <path d="M264 124 C280 122 296 122 312 124" class="bo-nerve"/>
+      <g class="bo-m" ${VB(266, 124)} data-n="transform:scale(1)" data-p="transform:scale(1.45,1.2)">
+        <path d="M262 124 C282 98 310 86 326 98 C316 116 316 132 326 150 C310 162 282 150 262 124 Z" fill="url(#boFatG)" class="bo-ol"/></g>
+      <path d="M266 118 C288 102 312 90 330 92" class="bo-m bo-musc" data-n="stroke-width:6" data-p="stroke-width:11"/>
+      <path d="M266 130 C288 146 312 158 330 156" class="bo-m bo-musc" data-n="stroke-width:6" data-p="stroke-width:11"/>
+      <g class="bo-m" data-n="transform:translateX(0)" data-p="transform:translateX(28px)">
+        ${ORG(ellD(334, 124, 32, 32), "bo-globeF")}
+        <path d="M362 106 C372 112 374 136 362 142" class="bo-cornea"/>
+        <path d="M360 110 L360 138" class="bo-irisL"/><ellipse cx="356" cy="124" rx="4" ry="9" class="bo-lens"/></g>
+      <path d="M368 86 C378 92 382 102 374 109" class="bo-lidS bo-m" data-n="transform:translate(0,0)" data-p="transform:translate(8px,-8px)"/>
+      <path d="M374 139 C382 146 378 156 368 162" class="bo-lidS"/>
+      ${LB(414, 44, "Orbital rim", "end", 373, 56)}${LB(252, 204, "Retro-orbital fat", "start", 296, 134)}
+      ${LB(252, 30, "Rectus m.", "start", 296, 98)}${LB(252, 226, "Globe", "start", 330, 152, 358, 152)}
+      ${FXL(414, 228, "Exophthalmos", "end")}` },
 
-    hashi: { title: "Zoom · thyroid + heart", svg: () => `
-      <circle cx="34" cy="38" r="11" fill="var(--e)"/>${T(34, 18, "Pituitary")}
-      <path d="M46 44 Q92 50 98 88" class="bo-arwin flow bo-m" stroke="var(--e)" data-n="stroke-width:2;opacity:.5" data-p="stroke-width:4.5;opacity:1"/>
-      ${dots("M46 44 Q92 50 98 88", 4, "var(--e)", 1.4, 0, 1)}
-      ${HX(34, 70, "↑TSH")}
-      ${T(150, 20, "Thyroid")}${trachea(150, 32, 212)}
-      ${thyroid(150, 128, "transform:scale(1);fill:var(--a)", "transform:scale(1.32);fill:color-mix(in srgb,var(--a) 40%,var(--panel2))",
-        [[-30, -20], [-18, 8], [-28, 26], [-20, -2], [24, -18], [30, 6], [18, 24], [26, 32], [-6, 10], [6, 12]].map(([dx, dy]) =>
-          `<circle cx="${150 + dx}" cy="${128 + dy}" r="3.2" fill="var(--accent)" class="bo-m" data-n="opacity:0" data-p="opacity:.9"/>`).join(""))}
-      ${FX(150, 232, "Non-tender goiter · lymphocytes")}
-      ${DIV(280)}
-      ${T(350, 20, "Heart")}
-      <g transform="translate(350 112) scale(2.8)"><path d="${heartPath}" class="bo-beat bo-m" data-n="animation-duration:.9s;fill:var(--bad)" data-p="animation-duration:1.9s;fill:color-mix(in srgb,var(--bad) 50%,var(--accent))"/></g>
-      ${FX(350, 214, "↓HR · ↓CO")}${FX(350, 232, "Cold intolerance")}` },
+    hashi: { title: "Zoom · pituitary → thyroid · heart", svg: () => `${DEFS()}
+      ${ORG(ellD(34, 40, 12, 10), "", 'style="fill:var(--e)"')}${T(34, 20, "Pituitary")}
+      <path d="M46 46 Q92 52 104 92" class="bo-arwin flow bo-m" stroke="var(--e)" data-n="stroke-width:2;opacity:.5" data-p="stroke-width:4.5;opacity:1"/>
+      ${dots("M46 46 Q92 52 104 92", 4, "var(--e)", 1.4, 0, 1)}
+      ${HX(34, 72, "↑TSH")}
+      ${airway(160, 26, 236, 28)}
+      <g class="bo-m" ${VB(160, 138)} data-n="transform:scale(.88);fill:var(--a)" data-p="transform:scale(1.16);fill:color-mix(in srgb,var(--a) 45%,#e9e6dc)">
+        ${ORG(thyD(160, 138, 1))}
+        ${[[-30, -20], [-18, 8], [-28, 26], [-20, -4], [24, -18], [30, 6], [18, 24], [26, 34], [-34, 4], [34, -6], [-10, 18], [12, 18]].map(([dx, dy]) =>
+          `<circle cx="${160 + dx}" cy="${138 + dy}" r="3.4" class="bo-lymph bo-m" data-n="opacity:0" data-p="opacity:.95"/>`).join("")}</g>
+      ${LB(6, 124, "Lobe", "start", 128, 132)}${LB(6, 208, "Trachea", "start", 148, 214)}
+      ${FX(160, 236, "Pale goiter · lymphocytes")}
+      ${DIV(270)}
+      ${T(346, 22, "Heart")}
+      ${heartBig(344, 126, 1.65, "animation-duration:.9s;fill:var(--bad)", "animation-duration:1.9s;fill:color-mix(in srgb,var(--bad) 50%,var(--accent))")}
+      ${FX(346, 218, "↓HR · ↓CO")}${FX(346, 234, "Cold intolerance")}` },
 
-    cushing: { title: "Zoom · trabecular bone", svg: () => `
-      ${T(210, 20, "Trabecular bone (vertebra)")}
-      <rect x="40" y="34" width="340" height="150" rx="18" class="bo-marrow"/>
-      ${trab(40, 34, 340, 150, 5, 1.6, 10)}
-      <rect x="40" y="34" width="340" height="150" rx="18" class="bo-cortex bo-m" data-n="stroke-width:14" data-p="stroke-width:4"/>
-      ${FX(110, 208, "Thin cortex")}${FX(310, 208, "Lost trabeculae")}
-      ${HX(210, 232, "↑Cortisol → ↓bone formation, ↑resorption")}` },
+    cushing: { title: "Zoom · body profile + trabecular bone", svg: () => {
+      const HEADF = "M118 18 C140 18 156 32 157 52 C158 58 160 62 162 66 C163 70 168 78 170 84 C168 87 164 88 161 88 C162 91 163 93 161 95 C162 97 162 99 159 100";
+      const BACK = "L100 240 C96 226 96 212 98 200";
+      const N = `${HEADF} C160 104 159 108 154 110 C148 112 142 112 138 114 C138 120 139 126 142 132 C150 138 160 144 164 156 C168 172 166 186 160 194 C160 204 161 214 162 222 C163 230 160 236 156 240 ${BACK} C100 180 96 160 94 146 C92 134 96 124 104 116 C104 106 100 96 96 84 C90 62 92 40 100 28 C106 21 112 18 118 18 Z`;
+      const C = `${HEADF} C166 106 166 116 156 120 C150 124 146 124 144 126 C146 128 150 132 152 136 C162 142 168 150 170 162 C176 176 184 192 185 206 C186 222 178 234 166 240 ${BACK} C100 180 98 164 96 152 C84 142 80 124 92 114 C98 106 100 96 96 84 C90 62 92 40 100 28 C106 21 112 18 118 18 Z`;
+      const stri = [0, 1, 2, 3].map(i => `M${170 + i * 3} ${192 + i * 9} l4 2 l-3 3 l5 2 l-3 3 l5 2`).join(" ");
+      return `${DEFS()}
+      <path class="bo-iskin bo-m" d="${N}" data-n="opacity:1" data-p="opacity:0"/>
+      <path class="bo-iskin bo-m" d="${C}" data-n="opacity:0" data-p="opacity:1"/>
+      <path d="M144 70 C164 76 168 102 152 114" class="bo-lmln bo-m" style="stroke-width:1.6" data-n="opacity:0" data-p="opacity:1"/>
+      <path d="M112 52 C104 52 103 68 111 69" class="bo-lmln"/><path d="M146 60 Q150 58 154 61" class="bo-lmln"/><path d="M140 52 Q148 49 156 53" class="bo-lmln"/>
+      <path d="${stri}" class="bo-striI bo-m" data-n="opacity:0" data-p="opacity:1"/>
+      <path class="bo-iskin bo-m" ${VB(114, 186)} data-n="transform:scaleX(1)" data-p="transform:scaleX(.6)" d="M104 132 C100 152 102 178 105 200 C107 214 109 226 110 240 L124 240 C123 222 123 200 124 184 C125 162 125 144 122 134 Z"/>
+      ${LB(118, 12, "Side view", "middle", null)}
+      ${FXL(6, 100, "Buffalo|hump", "start", 86, 128)}${FXL(182, 116, "Moon|face", "start", 162, 100)}
+      ${FXL(192, 166, "Central|obesity", "start", 182, 190)}${FXL(192, 218, "Purple|striae", "start", 180, 212)}
+      ${FXL(6, 184, "Thin arms", "start", 108, 196)}
+      ${DIV(244)}
+      ${T(332, 18, "Trabecular bone (vertebra)")}
+      ${honey(258, 28, 148, 144, 11, 3.4, 1.4, .3, 7)}
+      ${FXL(258, 196, "Thin cortex", "start", 262, 172)}${FXL(408, 196, "Wide porous|gaps", "end", 352, 110)}
+      ${HX(332, 234, "↑Cortisol → bone loss")}`; } },
+    addison: { title: "Zoom · kidney + adrenal · cortex cross-section", svg: () => `${DEFS()}
+      <path d="M22 28 L60 66" class="bo-arwin flow" stroke="var(--apc)" stroke-width="3"/>
+      ${dots("M22 28 L60 66", 3, "var(--apc)", 1.1, .35, 1)}
+      ${HX(8, 18, "↑ACTH", "start")}
+      ${kidAdr(80, 154, "add")}
+      ${LB(80, 234, "Kidney", "middle", null)}${LB(8, 86, "Adrenal", "start", 60, 100)}
+      <path d="M92 78 L156 40 M104 110 L156 186" class="bo-zoom"/>
+      ${adrenalXS(226, 120, 64, 72, "add")}
+      ${triPts(226, 130, 64, 72, .575).filter((_, i) => i % 26 === 5).map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.4" class="bo-lymph bo-m" data-n="opacity:0" data-p="opacity:.95"/>`).join("")}
+      ${HX(150, 212, "↓Cortisol · ↓Aldosterone", "start")}${FX(150, 230, "Cortex atrophied · medulla spared", "start")}` },
 
-    addison: { title: "Zoom · adrenal cross-section", svg: () => `
-      ${T(140, 20, "Adrenal gland")}
-      <path d="M14 34 L54 76" class="bo-arwin flow" stroke="var(--apc)" stroke-width="3"/>
-      ${dots("M14 34 L54 76", 3, "var(--apc)", 1.1, .35, 1)}
-      ${HX(18, 26, "↑ACTH", "start")}
-      <ellipse cx="140" cy="132" rx="122" ry="80" class="bo-cap"/>
-      <ellipse cx="140" cy="132" rx="120" ry="78" class="bo-m" style="transform-box:view-box;transform-origin:140px 132px;fill:color-mix(in srgb,var(--a) 70%,var(--panel2))" data-n="transform:scale(1);opacity:1" data-p="transform:scale(.62);opacity:.45"/>
-      <ellipse cx="140" cy="132" rx="106" ry="68" class="bo-m" style="transform-box:view-box;transform-origin:140px 132px;fill:var(--warn)" data-n="transform:scale(1);opacity:1" data-p="transform:scale(.6);opacity:.45"/>
-      <ellipse cx="140" cy="132" rx="72" ry="46" class="bo-m" style="transform-box:view-box;transform-origin:140px 132px;fill:var(--b)" data-n="transform:scale(1);opacity:1" data-p="transform:scale(.72);opacity:.45"/>
-      <ellipse cx="140" cy="132" rx="48" ry="28" fill="var(--e)"/>
-      ${[[60, 100], [80, 178], [210, 92], [226, 166], [40, 140], [160, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--accent)" class="bo-m" data-n="opacity:0" data-p="opacity:.9"/>`).join("")}
-      ${[["color-mix(in srgb,var(--a) 70%,var(--panel2))", "Glomerulosa"], ["var(--warn)", "Fasciculata"], ["var(--b)", "Reticularis"], ["var(--e)", "Medulla"]]
-        .map(([c, s], i) => `<rect x="286" y="${46 + i * 22}" width="11" height="11" rx="2" fill="${c}"/>${T(304, 56 + i * 22, s, "bo-t", "start")}`).join("")}
-      ${HX(350, 160, "↓Cortisol")}${HX(350, 180, "↓Aldosterone")}
-      ${FX(140, 232, "Cortex destroyed (autoimmune)")}` },
-
-    acro: { title: "Zoom · pituitary (side view) + visual fields", svg: () => `
-      ${T(150, 20, "Pituitary (side view)")}
-      ${T(150, 58, "Hypothalamus")}
-      <line x1="150" y1="66" x2="150" y2="172" stroke="var(--e)" stroke-width="5"/>
-      <g class="bo-m" data-n="transform:translateY(0);stroke:var(--t)" data-p="transform:translateY(-12px);stroke:var(--bad)">
-        <path d="M108 104 L192 132 M108 132 L192 104" stroke-width="7" fill="none" stroke-linecap="round"/></g>
-      ${T(8, 98, "Optic chiasm", "bo-t", "start")}
-      <path d="M8 170 L62 170 Q62 220 150 220 Q238 220 238 170 L284 170" class="bo-bone" stroke-width="9"/>
-      ${T(8, 236, "Sella turcica", "bo-t", "start")}
-      <ellipse cx="150" cy="192" rx="42" ry="22" fill="var(--e)" opacity=".55"/>
-      <circle cx="150" cy="196" r="16" class="bo-m" style="transform-box:view-box;transform-origin:150px 212px;fill:color-mix(in srgb,var(--bad) 70%,var(--e))" data-n="transform:scale(.55)" data-p="transform:scale(2.9)"/>
-      ${FX(8, 128, "Adenoma", "start")}${HX(8, 144, "↑GH", "start")}
+    acro: { title: "Zoom · sella turcica (side view) + visual fields", svg: () => `${DEFS()}
+      <path d="M60 40 C100 20 230 20 272 40 L272 80 C246 90 226 96 200 94 C186 93 176 96 168 100 C150 98 130 90 110 84 C92 78 74 78 60 82 Z" class="bo-brainI" style="stroke:none"/>
+      <path d="M60 82 C74 78 92 78 110 84 C130 90 150 98 168 100 C176 96 186 93 200 94 C226 96 246 90 272 80" class="bo-lmln"/>
+      <path d="M110 60 C130 52 150 60 170 54 M200 52 C220 46 236 54 256 48" class="bo-lmln" opacity=".45"/>
+      <path d="M62 160 L86 160 C96 156 104 160 106 166 C106 196 122 216 148 216 C174 216 190 204 192 176 L194 146 C196 138 206 136 208 144 L210 160 L272 160 L272 218 C200 228 120 228 62 218 Z" class="bo-boneF"/>
+      <path d="M100 166 L196 166" class="bo-dia"/>
+      <path d="M162 98 C162 120 160 150 166 176" class="bo-stalk"/><path d="M162 98 C162 120 160 150 166 176" class="bo-stalkH"/>
+      ${ORG("M112 182 C112 170 126 166 142 168 C152 169 157 176 157 186 C157 200 148 210 134 210 C120 210 112 198 112 182 Z", "", 'style="fill:color-mix(in srgb,var(--e) 85%,#7a3a6a)"')}
+      ${ORG("M158 176 C168 171 182 176 184 188 C186 200 176 208 164 206 C158 204 156 196 157 188 Z", "", 'style="fill:color-mix(in srgb,var(--e) 45%,var(--panel))"')}
+      <g class="bo-m" ${VB(134, 206)} data-n="transform:scale(.45);opacity:.0" data-p="transform:scale(2.85);opacity:1">
+        ${ORG(ellD(134, 192, 14, 14), "", 'style="fill:color-mix(in srgb,var(--bad) 70%,var(--e))"', "boHot")}</g>
+      <g class="bo-m" data-n="transform:translateY(0)" data-p="transform:translateY(-24px)">
+        <g class="bo-m" data-n="stroke:#9c8f6a" data-p="stroke:color-mix(in srgb,var(--bad) 70%,#000)"><path d="M84 124 L172 150 M84 150 L172 124" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+        <g class="bo-m" data-n="stroke:#efe8d2" data-p="stroke:color-mix(in srgb,var(--bad) 55%,#fff)"><path d="M84 124 L172 150 M84 150 L172 124" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+        <path d="M86 122 L170 147" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+      ${LB(6, 112, "Optic chiasm", "start", 88, 132, 88, 108)}${LB(6, 194, "Anterior|lobe", "start", 116, 190)}
+      ${LB(268, 50, "Hypothalamus", "end", 220, 70)}${LB(268, 118, "Stalk", "end", 162, 118)}${LB(268, 148, "Posterior|lobe", "end", 176, 194)}
+      ${LB(167, 238, "Sella turcica", "middle", null)}
+      ${FXL(6, 150, "Adenoma", "start", 104, 160)}${HX(6, 236, "↑GH → ↑IGF-1", "start")}
       ${DIV(292)}
       ${T(356, 52, "Visual fields")}
-      <circle cx="326" cy="100" r="25" class="bo-field"/><circle cx="386" cy="100" r="25" class="bo-field"/>
-      <path d="M326 75 A25 25 0 0 0 326 125 Z" class="bo-m bo-blk" data-n="opacity:0" data-p="opacity:.85"/>
-      <path d="M386 75 A25 25 0 0 1 386 125 Z" class="bo-m bo-blk" data-n="opacity:0" data-p="opacity:.85"/>
+      ${[326, 386].map(x => `<circle cx="${x}" cy="100" r="25" class="bo-field"/><path d="M${x - 25} 100 L${x + 25} 100 M${x} 75 L${x} 125" class="bo-lmln"/>`).join("")}
+      <path d="M326 75 A25 25 0 0 0 326 125 Z" class="bo-m bo-blk" data-n="opacity:0" data-p="opacity:.88"/>
+      <path d="M386 75 A25 25 0 0 1 386 125 Z" class="bo-m bo-blk" data-n="opacity:0" data-p="opacity:.88"/>
       ${T(326, 142, "L eye")}${T(386, 142, "R eye")}
-      ${FX(356, 176, "Bitemporal")}${FX(356, 192, "hemianopia")}` },
+      ${FX(356, 176, "Bitemporal|hemianopia")}` },
 
-    cah: { title: "Zoom · both adrenals", svg: () => `
-      <circle cx="210" cy="28" r="11" fill="var(--e)"/>${T(228, 32, "Pituitary", "bo-t", "start")}
-      ${["M200 40 Q130 46 106 74", "M220 40 Q290 46 314 74"].map(d => `<path d="${d}" class="bo-arwin flow bo-m" stroke="var(--apc)" data-n="stroke-width:2;opacity:.5" data-p="stroke-width:4;opacity:1"/>${dots(d, 4, "var(--apc)", 1, .3, 1)}`).join("")}
-      ${HX(210, 64, "↑ACTH")}
-      ${[100, 320].map(cx => `
-        <ellipse cx="${cx}" cy="152" rx="34" ry="44" fill="var(--h)" opacity=".75"/>
-        <g class="bo-m" style="transform-box:view-box;transform-origin:${cx}px 110px" data-n="transform:scale(1)" data-p="transform:scale(1.8)">
-          <path d="M${cx - 30} 110 Q${cx} 78 ${cx + 30} 110 Z" fill="var(--apc)" class="bo-m" data-n="opacity:1" data-p="opacity:0"/>
-          <path d="${wavyDome(cx, 110, 30, 30)}" fill="var(--apc)" class="bo-m" data-n="opacity:0" data-p="opacity:1"/>
-        </g>`).join("")}
-      ${T(8, 16, "Adrenals on kidneys", "bo-t", "start")}
-      ${FX(210, 128, "Cerebriform")}${FX(210, 144, "hyperplasia")}
+    cah: { title: "Zoom · kidney + adrenal · cortex cross-section", svg: () => `${DEFS()}
+      ${ORG(ellD(22, 22, 11, 9), "", 'style="fill:var(--e)"')}${T(38, 26, "Pituitary", "bo-t", "start")}
+      <path d="M26 32 Q40 50 52 70" class="bo-arwin flow bo-m" stroke="var(--apc)" data-n="stroke-width:2;opacity:.5" data-p="stroke-width:4;opacity:1"/>${dots("M26 32 Q40 50 52 70", 4, "var(--apc)", 1, .3, 1)}
+      ${HX(8, 74, "↑ACTH", "start")}
+      ${kidAdr(80, 150, "cah")}
+      ${LB(8, 196, "Kidney", "start", 56, 176)}${LB(122, 104, "Adrenal", "start", 98, 98)}
+      <path d="M96 82 L148 40 M104 108 L148 182" class="bo-zoom"/>
+      ${adrenalXS(222, 116, 56, 64, "cah")}
+      ${FX(222, 196, "Cerebriform hyperplasia (both glands)")}
       ${[[80, "↑17-OHP"], [210, "↓Na⁺ · ↑K⁺"], [340, "↑Androgens"]].map(([x, s]) =>
-        `<g class="bo-m bo-hxg" data-n="opacity:0" data-p="opacity:1"><rect x="${x - 50}" y="208" width="100" height="24" rx="12" class="bo-badge"/>${T(x, 225, s, "bo-hx")}</g>`).join("")}` },
+        `<g class="bo-m bo-hxg" data-n="opacity:0" data-p="opacity:1"><rect x="${x - 50}" y="210" width="100" height="24" rx="12" class="bo-badge"/>${T(x, 226, s, "bo-hx")}</g>`).join("")}` },
 
-    hpth: { title: "Zoom · parathyroid · kidney · bone", svg: () => `
-      ${T(75, 20, "Parathyroids (back)")}
-      <ellipse cx="53" cy="110" rx="18" ry="42" fill="var(--a)" opacity=".4"/><ellipse cx="97" cy="110" rx="18" ry="42" fill="var(--a)" opacity=".4"/>
-      ${[[53, 82], [97, 82], [53, 140]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="var(--t)"/>`).join("")}
-      <circle cx="97" cy="140" r="6" class="bo-m" style="transform-box:view-box;transform-origin:97px 140px" data-n="transform:scale(1);fill:var(--t)" data-p="transform:scale(2.6);fill:color-mix(in srgb,var(--bad) 60%,var(--t))"/>
-      ${FX(75, 200, "Adenoma")}${HX(75, 218, "↑PTH")}
-      ${DIV(150)}
-      ${T(212, 20, "Kidney")}
-      <ellipse cx="212" cy="104" rx="34" ry="54" fill="var(--h)" opacity=".75"/><ellipse cx="222" cy="112" rx="12" ry="20" class="bo-pelvis"/>
-      <path d="M224 158 L232 196" class="bo-ureter"/>
-      ${dots("M224 132 L224 158 L232 196", 4, "var(--warn)", 1.3, 0, 1)}
-      <path d="M216 112 l7 -7 l8 4 l-2 9 l-9 1 z" class="bo-m bo-stoneI" style="transform-box:view-box;transform-origin:222px 112px" data-n="transform:scale(.2);opacity:0" data-p="transform:scale(1);opacity:1"/>
-      ${FX(212, 218, "Ca²⁺ stone")}
-      ${DIV(276)}
-      ${T(346, 20, "Bone")}
-      <rect x="302" y="40" width="88" height="130" rx="12" class="bo-marrow"/>${trab(302, 40, 88, 130, 4, 1.4, 4)}
-      <rect x="302" y="40" width="88" height="130" rx="12" class="bo-cortex bo-m" data-n="stroke-width:10" data-p="stroke-width:3"/>
-      ${FX(346, 200, "Resorption")}${HX(346, 218, "↑Ca²⁺ · ↓PO₄³⁻")}` },
+    hpth: { title: "Zoom · thyroid (back view) · kidney cut · bone", svg: () => {
+      const kx = 252, ky = 112;
+      const pyr = [-80, -42, -4, 34, 72].map(a => {
+        const r = Math.PI / 180, o = (aa, rx, ry) => [f1(kx + 6 + Math.cos(aa * r) * rx), f1(ky + Math.sin(aa * r) * ry)];
+        const [b1x, b1y] = o(a - 13, 33, 60), [b2x, b2y] = o(a + 13, 33, 60), [px, py] = o(a, 14, 28);
+        return { d: `M${b1x} ${b1y} Q${f1((b1x + b2x) / 2 + Math.cos(a * r) * 4)} ${f1((b1y + b2y) / 2 + Math.sin(a * r) * 4)} ${b2x} ${b2y} L${px} ${py} Z`, px, py, a };
+      });
+      return `${DEFS()}
+      ${T(80, 16, "Thyroid · back view")}
+      <g style="fill:color-mix(in srgb,var(--a) 70%,var(--panel2))">${ORG(thyD(80, 124, .86))}</g>
+      <path d="M68 24 L68 236 M92 24 L92 236" class="bo-lmln"/><rect x="68" y="24" width="24" height="212" class="bo-lmkT"/>
+      ${[[58, 102], [102, 102], [57, 148]].map(([x, y]) => ORG(ellD(x, y, 6.5, 5.5), "bo-pthF")).join("")}
+      <g class="bo-m" ${VB(103, 148)} data-n="transform:scale(1)" data-p="transform:scale(2.5);animation:boGlow 1.6s ease-in-out infinite">
+        ${ORG(ellD(103, 148, 6.5, 5.5), "bo-m", 'style="fill:var(--t)" data-n="fill:var(--t)" data-p="fill:color-mix(in srgb,var(--bad) 60%,var(--t))"', "boHot")}</g>
+      ${LB(6, 70, "Superior|parathyroids", "start", 56, 98)}${LB(6, 196, "Inferior|parathyroids", "start", 55, 152)}
+      ${LB(80, 238, "Esophagus / trachea", "middle", null)}
+      ${FXL(152, 192, "Adenoma", "end", 112, 162)}${HX(152, 210, "↑PTH", "end")}
+      ${DIV(164)}
+      ${ORG(beanD(kx, ky, 46, 82, 1), "bo-kidC")}
+      ${ORG(beanD(kx + 4, ky, 36, 66, 1), "bo-kidM")}
+      ${pyr.map(p => `<path d="${p.d}" class="bo-pyr"/>`).join("")}
+      <path d="${pyr.map(p => `M${p.px} ${p.py} L${f1(kx - 6)} ${ky}`).join(" ")}" class="bo-calyxO"/>
+      <path d="${pyr.map(p => `M${p.px} ${p.py} L${f1(kx - 6)} ${ky}`).join(" ")}" class="bo-calyx"/>
+      ${pyr.map(p => `<path d="M${f1(p.px - 5)} ${f1(p.py - 3)} Q${p.px} ${f1(p.py + 4)} ${f1(p.px + 5)} ${f1(p.py - 3)}" class="bo-calyxC"/>`).join("")}
+      <path d="M${kx - 2} ${ky - 28} Q${kx - 22} ${ky - 14} ${kx - 30} ${ky + 8} Q${kx - 16} ${ky + 8} ${kx - 2} ${ky + 30} Q${kx + 8} ${ky} ${kx - 2} ${ky - 28} Z" class="bo-pelvisF"/>
+      <path d="M${kx - 30} ${ky + 8} C${kx - 46} ${ky + 16} ${kx - 58} ${ky + 34} ${kx - 60} ${ky + 64} L${kx - 60} ${ky + 128}" class="bo-ureter"/>
+      ${dots(`M${kx - 6} ${ky} L${kx - 30} ${ky + 8} C${kx - 46} ${ky + 16} ${kx - 58} ${ky + 34} ${kx - 60} ${ky + 64} L${kx - 60} ${ky + 128}`, 4, "var(--warn)", 1.4, 0, 1)}
+      <path d="M${kx - 24} ${ky + 4} l5 -9 l5 5 l7 -7 l2 9 l6 3 l-6 6 l2 8 l-9 -2 l-5 7 l-3 -9 l-7 -3 z" class="bo-m bo-stoneI" ${VB(kx - 15, ky + 5)} data-n="transform:scale(.15);opacity:0" data-p="transform:scale(1);opacity:1"/>
+      ${LB(296, 18, "Cortex", "end", kx + 32, 46)}${LB(176, 18, "Pyramid", "start", kx - 4, 56)}
+      ${LB(184, 236, "Ureter", "start", kx - 60, 214)}${LB(296, 236, "Calyx", "end", kx, 140)}${LB(296, 208, "Pelvis", "end", kx - 4, ky + 22)}
+      ${FXL(170, 62, "Stone", "start", kx - 16, ky)}
+      ${DIV(302)}
+      ${T(362, 16, "Bone")}
+      ${honey(312, 28, 100, 150, 9, 2.8, 1.2, .3, 3)}
+      ${FX(362, 204, "Resorption")}${HX(362, 222, "↑Ca²⁺ · ↓PO₄³⁻")}`; } },
 
-    bph: { title: "Zoom · bladder neck + prostate", svg: () => `
-      <ellipse cx="200" cy="66" rx="72" ry="44" class="bo-bladder bo-m" data-n="stroke-width:3" data-p="stroke-width:9"/>
-      <ellipse cx="200" cy="150" rx="46" ry="34" class="bo-m" style="transform-box:view-box;transform-origin:200px 150px;fill:color-mix(in srgb,var(--b) 70%,var(--panel2))" data-n="transform:scale(1)" data-p="transform:scale(1.6,1.45)"/>
-      <rect x="193" y="104" width="14" height="128" class="bo-m bo-ureth" style="transform-box:view-box;transform-origin:200px 168px" data-n="transform:scaleX(1)" data-p="transform:scaleX(.3)"/>
-      ${[0, 1, 2, 3].map(i => `<circle cx="200" cy="110" r="3" class="bo-drip bo-m" style="animation-delay:${-i * .3}s" data-n="animation-duration:1.2s;opacity:1" data-p="animation-duration:3.4s;opacity:${i % 2 ? 0 : 1}"/>`).join("")}
-      ${T(8, 70, "Bladder", "bo-t", "start")}<line x1="62" y1="66" x2="126" y2="66" class="bo-lead"/>
-      ${T(8, 154, "Prostate", "bo-t", "start")}<line x1="66" y1="150" x2="150" y2="150" class="bo-lead"/>
-      ${T(412, 226, "Urethra", "bo-t", "end")}<line x1="360" y1="222" x2="208" y2="222" class="bo-lead"/>
-      ${FX(412, 60, "Thick bladder wall", "end")}${FX(412, 150, "Urethra narrowed", "end")}${FX(412, 168, "Weak stream", "end")}
-      ${HX(8, 200, "T → DHT", "start")}${HX(8, 216, "(5α-reductase)", "start")}` }
+    bph: { title: "Zoom · bladder + prostate (frontal section)", svg: () => {
+      const blad = "M210 14 C262 14 290 46 288 78 C286 108 254 130 226 146 L194 146 C166 130 134 108 132 78 C130 46 158 14 210 14 Z";
+      const lobe = "M203 146 C180 144 164 158 166 178 C168 198 186 208 203 206 Z";
+      return `${DEFS()}
+      <clipPath id="boBlCl"><path d="${blad}"/></clipPath>
+      <path d="M112 8 C124 22 134 34 150 42" class="bo-ureterO"/><path d="${mirX("M112 8 C124 22 134 34 150 42", 210)}" class="bo-ureterO"/>
+      <path d="${blad}" class="bo-lumen"/>
+      <g clip-path="url(#boBlCl)"><rect x="120" y="96" width="180" height="150" class="bo-urine bo-m" data-n="transform:translateY(0)" data-p="transform:translateY(-70px)"/>
+        <rect x="120" y="96" width="180" height="150" class="bo-m" fill="url(#boCyl)" opacity=".4" data-n="transform:translateY(0)" data-p="transform:translateY(-70px)"/></g>
+      <path d="${blad}" class="bo-bladW bo-m" data-n="stroke-width:5" data-p="stroke-width:13"/>
+      <path d="M164 60 Q172 56 176 64 M246 64 Q250 56 258 60 M150 96 Q156 90 162 96 M258 96 Q264 90 270 96" class="bo-trabB bo-m" data-n="opacity:0" data-p="opacity:1"/>
+      <path d="M196 132 L210 120 L224 132" class="bo-lmln"/>
+      <g class="bo-m" ${VB(160, 178)} data-n="transform:scale(1)" data-p="transform:scale(1.28,1.22)">${ORG(lobe, "bo-prosF")}<path d="M178 164 Q186 176 180 192 M192 156 Q198 176 194 198" class="bo-lob"/></g>
+      <g class="bo-m" ${VB(260, 178)} data-n="transform:scale(1)" data-p="transform:scale(1.28,1.22)">${ORG(mirX(lobe, 210), "bo-prosF")}<path d="${mirX("M178 164 Q186 176 180 192 M192 156 Q198 176 194 198", 210)}" class="bo-lob"/></g>
+      <g class="bo-m" ${VB(210, 150)} data-n="transform:scale(0)" data-p="transform:scale(1)">${ORG(ellD(210, 144, 14, 10), "bo-prosF")}</g>
+      <rect x="203" y="138" width="14" height="102" class="bo-m bo-ureth" ${VB(210, 190)} data-n="transform:scaleX(1)" data-p="transform:scaleX(.22)"/>
+      <rect x="203" y="138" width="14" height="102" fill="url(#boCyl)" class="bo-m bo-shd" ${VB(210, 190)} data-n="transform:scaleX(1)" data-p="transform:scaleX(.22)"/>
+      <rect x="196" y="216" width="28" height="8" rx="3" class="bo-lmk"/>
+      ${[0, 1, 2, 3].map(i => `<circle cx="210" cy="120" r="3" class="bo-drip bo-m" style="animation-delay:${-i * .3}s" data-n="animation-duration:1.2s;opacity:1" data-p="animation-duration:3.4s;opacity:${i % 2 ? 0 : 1}"/>`).join("")}
+      ${LB(8, 22, "Ureter", "start", 122, 20)}${LB(8, 62, "Bladder wall", "start", 134, 66)}${LB(8, 104, "Urine", "start", 170, 116, 170, 60)}
+      ${LB(8, 172, "Prostate", "start", 172, 176)}${LB(412, 150, "Bladder|neck", "end", 222, 142)}${LB(412, 222, "Urethra", "end", 216, 230)}
+      ${LB(412, 196, "Ext. sphincter", "end", 224, 220)}
+      ${FXL(412, 30, "Urine backs up", "end", 268, 40)}${FXL(412, 76, "Thick, trabeculated|bladder wall", "end", 290, 82)}
+      ${FXL(412, 118, "Lobes pinch urethra|to a slit", "end", 214, 178)}
+      ${HX(8, 214, "T → DHT", "start")}${HX(8, 230, "(5α-reductase)", "start")}`; } }
   };
 
   // ---------- State ----------
