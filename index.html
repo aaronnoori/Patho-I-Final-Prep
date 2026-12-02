@@ -94,7 +94,9 @@
       <label>Difficulty <select id="fDiff"><option value="all">All</option><option value="medium">Medium</option><option value="hard">Hard (vignette)</option></select></label>
       <label>Order <select id="fOrder"><option value="shuffle">Shuffled</option><option value="seq">In order</option><option value="prio">Must know first</option></select></label>
       <button class="btn" id="clearFilters">Clear filters</button>
+      <button class="btn primary ri-start" id="rand25" title="Draw a fresh random 25-question set from the current Lecture + type filters. Your full-bank progress is kept separately.">🎲 Start Random 25</button>
     </div>
+    <div class="ri-bar" id="riBar" hidden></div>
     <div class="qlayout">
       <div class="card" id="qCard"></div>
       <aside class="card qside">
@@ -105,7 +107,7 @@
         <button class="btn" id="retryMissed" style="width:100%;justify-content:center;margin-top:8px">↻ Retry missed</button>
         <div class="map" id="qMap"></div>
         <div class="key"><span><i style="background:var(--okbg);border-color:var(--ok)"></i>correct</span><span><i style="background:var(--badbg);border-color:var(--bad)"></i>incorrect</span><span><i style="background:var(--warn)"></i>flagged</span><span><i></i>unanswered</span></div>
-        <p class="note" style="margin-top:12px"><span class="kbd">1–5</span> answer · <span class="kbd">Enter</span> reveal · <span class="kbd">1</span>/<span class="kbd">2</span> got / missed · <span class="kbd">←</span><span class="kbd">→</span> move · <span class="kbd">F</span> flag · <span class="kbd">R</span> retry · <span class="kbd">Shift</span>+click cross out</p>
+        <p class="note" style="margin-top:12px"><span class="kbd">A–E</span>/<span class="kbd">1–5</span> answer · <span class="kbd">Enter</span> reveal / next · <span class="kbd">1</span>/<span class="kbd">2</span> got / missed · <span class="kbd">←</span><span class="kbd">→</span> move · <span class="kbd">F</span> flag · <span class="kbd">R</span> retry · <span class="kbd">Shift</span>+click cross out</p>
         <button class="btn" id="clearAll" style="width:100%;justify-content:center;margin-top:6px">Clear all answers &amp; flags</button>
       </aside>
     </div>
